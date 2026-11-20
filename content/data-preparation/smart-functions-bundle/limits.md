@@ -78,6 +78,8 @@ When a limit is exceeded, the function is terminated mid-execution, the message 
 
 These limits are designed to protect the platform, not as a target to build towards. You should not expect to be able to consume the full limits on every function invocation within the resources deployed to the platform.
 
+Test runs in the rule editor have additional limits. For details, see [Test run limits](/data-preparation/rule-editor/#test-run-limits).
+
 ### Sandboxing {#sandboxing}
 
 Smart functions run in a sandboxed Javascript environment. Within Data Preparation specifically:

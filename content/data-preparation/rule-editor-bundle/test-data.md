@@ -95,6 +95,16 @@ To protect your test suite, the AI assistant cannot delete tests.
 
 The platform executes your smart function against every test input. The outputs from each invocation of the smart function are displayed for you to inspect, but are not sent to the platform itself. 
 
+#### Test run limits {#test-run-limits}
+
+A test run has the following limits:
+
+- A test run contains at most 1000 messages across all tests. The platform rejects a test run with more messages and runs none of them.
+- A test run makes at most 1000 `onDeviceCreate` calls. The platform does not make further calls, and shows each of them as failed with the message "Not called".
+- A test run takes at most 20 seconds. The platform does not run messages or `onDeviceCreate` calls that have not started by then, and shows each of them as failed with the message "Not run".
+
+Each invocation of the smart function in a test run also has the [resource limits](/data-preparation/smart-functions/#resource-limits) of a deployed rule. If an invocation exceeds them, the test run shows the error in its output. It does not raise an alarm.
+
 #### To inspect outputs {#inspecting-outputs}
 
 The **Outputs** section displays the results for each test after a test run. Each test produces its own output, so you can review results individually. The output includes:
