@@ -22,15 +22,11 @@ layout: redirect
 
 The installation is complete when the operation shows the status `successful`. If it fails, see [Troubleshooting](/device-integration/protocol-gateway/#troubleshooting).
 
-### To start, stop, or restart Protocol Gateway {#to-start-stop-or-restart-protocol-gateway}
-
-Open the device and click **Services**. Click the restart icon of the Protocol Gateway service, or open the menu of the service to start or stop it.
+{{< c8y-admon-info >}}
+The **Services** tab of the device lists Protocol Gateway. Click the restart icon of the service to restart Protocol Gateway, or open its menu to start or stop it. These commands need thin-edge.io 2.1.0 or later.
+{{< /c8y-admon-info >}}
 
 ![Services tab](/images/device-protocols/protocol-gateway/services-tab.png)
-
-{{< c8y-admon-info >}}
-The start, stop, and restart commands need thin-edge.io 2.1.0 or later. With an earlier version, the Services tab lists the service without commands.
-{{< /c8y-admon-info >}}
 
 ### To update Protocol Gateway {#to-update-protocol-gateway}
 
@@ -44,15 +40,3 @@ Before you update, see the [Takebishi release notes](https://www.faweb.net/en/pr
 
 2. Add the new version to the software item and install it on the device. The bind mounts keep the license and the configuration.
 3. If the new version fails, install the previous version again and restore the folder from the backup.
-
-### To run Protocol Gateway directly with Docker Compose {#to-run-protocol-gateway-directly-with-docker-compose}
-
-For a single device without the container plugin, save the *docker-compose.yml* file from [Container definition](/device-integration/protocol-gateway/#container-definition) without the `x-tedge` block as *~/protocol-gateway/docker-compose.yml* on the device, and start it:
-
-```bash
-cd ~/protocol-gateway
-sudo docker compose up -d
-sudo docker compose ps
-```
-
-The status shows `Up`. Restart Protocol Gateway with `sudo docker compose restart`.

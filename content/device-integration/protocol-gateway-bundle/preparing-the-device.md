@@ -12,11 +12,9 @@ Prepare the device once, after you install Docker and thin-edge.io. Run the comm
 The commands in this documentation use Debian-based distributions. On other Linux distributions, adapt the commands to your package manager and file locations.
 {{< /c8y-admon-info >}}
 
-1. Install the container plugin from the thin-edge.io community repository, and restart the agent so that the device offers the software type `container-group`:
+1. Install the thin-edge.io container plugin as described in the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin). Then restart the agent, so that the device offers the software type `container-group`:
 
    ```bash
-   curl -1sLf 'https://dl.cloudsmith.io/public/thinedge/community/setup.deb.sh' | sudo -E bash
-   sudo apt-get install -y tedge-container-plugin-ng
    sudo systemctl restart tedge-agent
    ```
 
@@ -81,6 +79,8 @@ services:
 {{< c8y-admon-important >}}
 Do not set a top-level `name:` in the file. The container plugin uses the name of the software item as the Compose project name.
 {{< /c8y-admon-important >}}
+
+To run Protocol Gateway on a single device without the container plugin, remove the `x-tedge` block, save the file on the device, and run `sudo docker compose up -d` in its folder. Restart Protocol Gateway with `sudo docker compose restart`.
 
 ### Additional customizations {#additional-customizations}
 

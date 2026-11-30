@@ -1,5 +1,5 @@
 ---
-weight: 90
+weight: 80
 title: Troubleshooting
 layout: redirect
 ---
@@ -8,7 +8,6 @@ layout: redirect
 |---------|---------------|
 | The software installation fails with `no image detected in file` | The software item has the type `container`. Change the type to `container-group`. |
 | The software type `container-group` is not offered for the device | Restart `tedge-agent` after you install the container plugin. |
-| The Services tab shows the service without commands | The device runs a thin-edge.io version earlier than 2.1.0. Upgrade thin-edge.io, restart `tedge-container-plugin`, and refresh the browser. |
 | The installation succeeds, but the web interface does not respond | Check the container on the device with `sudo docker ps --format '{{.Names}} {{.Status}}'`. The Protocol Gateway container has the status `Up`. |
 | {{< product-c8y-iot >}} shows a series without values | **Message to send** is empty, or the macro names a data source or tag that does not exist. Check the payload with `tedge mqtt sub 'te/device/plc01/#'`. Every 10 seconds, a message like `[te/device/plc01///m/simulated] {"simulator": {"sine_wave": 25488}}` appears. The values are raw register values, not engineering units. |
 | The child device has no type | The registration event is not running, or its topic has the wrong number of slashes. The topic is `te/device/plc01//` with 2 slashes. Check with `tedge mqtt sub 'te/device/plc01/#' --duration 3s`. |

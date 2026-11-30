@@ -58,7 +58,7 @@ The measurement carries the time at which thin-edge.io received the message. If 
 
 ### To set the type of a child device {#to-set-the-type-of-a-child-device}
 
-thin-edge.io creates the child device with a name only. To give every machine the type `ProtocolGateway`, let Protocol Gateway publish a registration message for it:
+thin-edge.io creates the child device with a name only. To give every machine the type `ProtocolGateway`, add a registration event:
 
 1. Open **Event**, click the plus, click **Event**, and enter the name “register-plc01”.
 2. Add a trigger of type **Cycle** with **Cycle(msec)** “3600000”, and enable **Force Initial Activating**. The event runs when Protocol Gateway starts and then every hour.
@@ -73,7 +73,7 @@ thin-edge.io creates the child device with a name only. To give every machine th
 
 ![Registration event](/images/device-protocols/protocol-gateway/gateway-register-event.png)
 
-The registration topic has 2 slashes after the device name, while the measurement topic has 3. `device/main//` identifies the thin-edge.io device, so keep it exactly like this. **Retain** keeps the message in the broker, so thin-edge.io applies it even if it starts after Protocol Gateway. For each additional machine, add an action with its own topic and name, such as `te/device/plc02//`.
+The registration topic has 2 slashes after the device name. For each additional machine, add an action with its own topic and name. For the message format, see the [thin-edge.io MQTT API](https://thin-edge.github.io/thin-edge.io/references/mqtt-api/).
 
 In Device Management, open *plc01* and click **Info**. **Type** shows `ProtocolGateway`.
 

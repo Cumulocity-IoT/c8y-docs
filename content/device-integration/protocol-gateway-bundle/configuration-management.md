@@ -19,7 +19,7 @@ The thin-edge.io configuration plugin retrieves and replaces files on the device
 
 1. Click **Get snapshot from device** for “protocol-gateway.dxg”. {{< product-c8y-iot >}} stores a copy in the configuration repository.
 2. Download the file, edit it, and send the new version back to the device.
-3. Restart Protocol Gateway as described in [To start, stop, or restart Protocol Gateway](/device-integration/protocol-gateway/#to-start-stop-or-restart-protocol-gateway), because the container reads the file only at start.
+3. Restart Protocol Gateway from the **Services** tab, because the container reads the file only at start.
 
 The container does not overwrite the file when it stops, so a delivered file stays in place. **Save** in the web interface writes the same file, so a snapshot shows the current configuration.
 
