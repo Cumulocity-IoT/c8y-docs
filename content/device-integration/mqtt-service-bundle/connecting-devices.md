@@ -46,7 +46,7 @@ In all cases it is important to ensure that the MQTT username is set correctly s
     The credentials of any user on the tenant can be used to authenticate a device to the MQTT Service.
     The username in the MQTT `CONNECT` packet **must** include the tenant ID and username in the format `<tenantID>/<username>`.
     The password in the `CONNECT` packet **must** be the unencrypted password of the user.
-    The user associated with this authentication method must be assigned to the **ADMIN** permission for the **Mqtt service** permission type.
+    The user associated with this authentication method must have at least one of the permissions described in [Topic permissions](#topic-permissions). Otherwise, the MQTT Service rejects the connection.
     <br><br>
 
 *   **X.509 device certificates (certificate authentication)**<br>
@@ -54,6 +54,65 @@ In all cases it is important to ensure that the MQTT username is set correctly s
     The Common Name (CN) field of the certificate **must** match the client ID field in the MQTT `CONNECT` packet.
     The device **should** specify the tenant ID in the username field of the MQTT `CONNECT` packet.
     See the [Using TLS certificates](#using-tls-certificates) section below for more details on creating and managing trust anchors and device certificates.
+    The topics that the device can use depend on its registration, see [Topic permissions](#topic-permissions).
+
+### Topic permissions {#topic-permissions}
+
+The MQTT Service distinguishes two kinds of topic:
+
+* **Core MQTT topics**: the SmartREST and JSON via MQTT topics listed in [Core MQTT topics](/device-integration/mqtt-service/#core-mqtt-topics).
+* **Generic topics**: all other topics.
+
+When a client connects, the MQTT Service determines which kinds of topic the client can use.
+Any change to the permissions of a client takes effect only after the client reconnects.
+
+#### Basic authentication {#topic-permissions-basic-authentication}
+
+A client that uses basic authentication can use the kinds of topic granted by the permissions of its user:
+
+| Permission type | Permission level | Topics |
+|-----------------|------------------|--------|
+| **Mqtt service** | **Admin** | Generic topics |
+| **Mqtt service smartrest** | **Admin** | Core MQTT topics |
+
+To grant a permission, open a [global role](/standard-tenant/managing-permissions/#global-roles) of the user in the Administration application and select the **Admin** checkbox next to the permission type.
+
+A client that uses both kinds of topic needs both permissions.
+If the user has neither permission, the MQTT Service rejects the connection.
+
+The **Mqtt service smartrest** permission is part of the "devices" [global role](/standard-tenant/managing-permissions/#global-roles), in new and in existing tenants.
+Devices that already use Core MQTT can therefore connect to the MQTT Service without any change to their permissions.
+To prevent devices from using Core MQTT topics through the MQTT Service, remove the permission from the "devices" role.
+
+The **Mqtt service** permission is not part of any global role by default.
+Assign it only to users that need generic topics.
+
+#### Certificate authentication {#topic-permissions-certificate-authentication}
+
+A client that uses certificate authentication can use all topics if one of the following applies:
+
+* The device user already exists.
+* Auto-registration is enabled for the trust anchor of the device certificate.
+
+Otherwise, the client can use generic topics only.
+
+#### Wildcard subscriptions {#topic-permissions-wildcards}
+
+A [wildcard subscription](/device-integration/mqtt-service/#wildcard-subscriptions) that only matches topics below a Core MQTT topic, such as `s/ds/+`, needs the Core MQTT topic permission.
+The MQTT Service treats a broader wildcard subscription, such as `#`, `s/#`, or `+/ds`, as a generic topic, so it needs the generic topic permission.
+A client that can only use Core MQTT topics therefore cannot subscribe to `#`.
+
+#### Requests outside the permission {#topic-permissions-enforcement}
+
+The MQTT Service cannot determine at connect time which topics a client will use, so it accepts the connection and checks each request.
+If a client does not have the permission for a topic, the MQTT Service handles it as follows:
+
+* **Publish and subscribe**: the MQTT Service rejects the request as not authorized (reason code `0x87`).
+  How the client is notified depends on the MQTT version and QoS level, see [Error reporting](/device-integration/mqtt-service/#mqtt-error-reporting).
+  For certificate authentication, the MQTT Service also raises an alarm, see [Alarms](/device-integration/mqtt-service/#mqtt-alarms).
+* **Will Message**: unlike other requests, the Will Message is checked at connect time.
+  If its topic is outside the permission, the MQTT Service rejects the connection as not authorized.
+* **Messages to the device**: a message on a topic outside the permission, for example one matched by a wildcard subscription, is dropped without notice to the client.
 
 ### Using TLS certificates {#using-tls-certificates}
 
@@ -90,6 +149,7 @@ Conversely, if the intermediate certificate has been configured as a trust ancho
 Trust anchors can be configured through the [**Trusted certificates**](/device-certificate-authentication/managing-trusted-certificates/) page in the UI, or through the [REST](https://{{< domain-c8y >}}/api/core/#tag/Trusted-certificates) API.
 
 Additionally, ensure that the _Auto registration_ option is enabled when adding certificates. This allows any device presenting a valid certificate to be automatically registered on the platform when it first connects.
+If auto-registration is disabled, a device can only use Core MQTT topics after its device user has been created, see [Certificate authentication](#topic-permissions-certificate-authentication).
 
 #### Creating self-signed certificates {#creating-self-signed-certificates}
 
