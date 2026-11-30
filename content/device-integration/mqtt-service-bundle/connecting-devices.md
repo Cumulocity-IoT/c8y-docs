@@ -98,8 +98,8 @@ Otherwise, the client can use generic topics only.
 
 #### Wildcard subscriptions {#topic-permissions-wildcards}
 
-A [wildcard subscription](/device-integration/mqtt-service/#wildcard-subscriptions) that only matches topics below a Core MQTT topic, such as `s/ds/+`, needs the Core MQTT topic permission.
-The MQTT Service treats a broader wildcard subscription, such as `#`, `s/#`, or `+/ds`, as a generic topic, so it needs the generic topic permission.
+The MQTT Service classifies the topic filter of a [wildcard subscription](/device-integration/mqtt-service/#wildcard-subscriptions) in the same way as a topic name, using the rules in [Core MQTT topics](/device-integration/mqtt-service/#core-mqtt-topics).
+For example, `s/ds/+` is a Core MQTT topic, while `#`, `s/#`, `+/ds`, and `error/+` are generic topics.
 A client that can only use Core MQTT topics therefore cannot subscribe to `#`.
 
 #### Requests outside the permission {#topic-permissions-enforcement}
