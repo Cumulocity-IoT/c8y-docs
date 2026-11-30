@@ -6,26 +6,20 @@ layout: redirect
 
 ### Set up the license and configuration files {#set-up-the-license-and-configuration-files}
 
-Prepare the device once, after you install Docker and thin-edge.io. Run the commands in a local console or in a Secure Shell (SSH) session.
+Prepare the device once, after you install the components listed in the requirements. Run the commands in a local console or in a Secure Shell (SSH) session.
 
 {{< c8y-admon-info >}}
 The commands in this documentation use Debian-based distributions. On other Linux distributions, adapt the commands to your package manager and file locations.
 {{< /c8y-admon-info >}}
 
-1. Install the thin-edge.io container plugin as described in the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin). Then restart the agent, so that the device offers the software type `container-group`:
-
-   ```bash
-   sudo systemctl restart tedge-agent
-   ```
-
-2. Create the folders for the license and the Protocol Gateway data, and copy the license file to the license folder. Use the target file name from the command exactly:
+1. Create the folders for the license and the Protocol Gateway data, and copy the license file to the license folder. Use the target file name from the command exactly:
 
    ```bash
    sudo mkdir -p /etc/takebishi/sd_card /etc/takebishi/data
    sudo cp DeviceGateway.lic /etc/takebishi/sd_card/
    ```
 
-3. Register the license file and the Protocol Gateway configuration file as configuration types. Open */etc/tedge/plugins/tedge-configuration-plugin.toml* and add the entries to the existing `files` list, before the closing bracket:
+2. Register the license file and the Protocol Gateway configuration file as configuration types. Open */etc/tedge/plugins/tedge-configuration-plugin.toml* and add the entries to the existing `files` list, before the closing bracket:
 
    ```toml
    files = [

@@ -56,7 +56,7 @@ Protocol Gateway requires a license. One license supports up to 64 data source c
 - A device that runs Linux with a 64-bit processor (arm64 or x86_64) and at least 2 GB RAM.
 - Docker Engine and Docker Compose on the device. See the [Docker documentation](https://docs.docker.com/engine/install/).
 - thin-edge.io on the device, connected to your tenant. See [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge) and the [thin-edge.io installation guide](https://thin-edge.github.io/thin-edge.io/install/).
-- The thin-edge.io container plugin on the device. The first step of [Set up the license and configuration files](/device-integration/protocol-gateway/#set-up-the-license-and-configuration-files) installs it.
+- The thin-edge.io container plugin on the device. See the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin).
 - A Protocol Gateway license. Protocol Gateway licenses are part of the {{< product-c8y-iot >}} product catalog. For a license or a trial license, contact your {{< product-c8y-iot >}} sales representative.
 - For remote access to the web interface, the Cloud Remote Access microservice on your tenant.
 
