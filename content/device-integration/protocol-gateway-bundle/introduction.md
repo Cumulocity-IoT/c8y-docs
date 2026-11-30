@@ -6,7 +6,7 @@ layout: redirect
 
 Industrial machines speak many vendor-specific protocols. Protocol Gateway reads them at the edge through native drivers and sends the values to {{< product-c8y-iot >}}, without custom code. It supports more than 320 device series from more than 80 manufacturers, including programmable logic controllers (PLCs), computer numerical control (CNC) machines, and robots.
 
-You configure data sources, tags, and events in a web interface, and Protocol Gateway buffers the messages on the device during network interruptions.
+You configure data sources, tags, and events in a web interface.
 
 Protocol Gateway is managed through thin-edge.io, which runs on the same device. thin-edge.io connects the device to your {{< product-c8y-iot >}} tenant, installs and updates Protocol Gateway as a software item, and manages its configuration files. For details, see [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge).
 
