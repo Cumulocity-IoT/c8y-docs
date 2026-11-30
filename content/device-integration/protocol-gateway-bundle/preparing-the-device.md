@@ -74,7 +74,7 @@ services:
 Do not set a top-level `name:` in the file. The container plugin uses the name of the software item as the Compose project name.
 {{< /c8y-admon-important >}}
 
-To run Protocol Gateway on a single device without the container plugin, remove the `x-tedge` block, save the file on the device, and run `sudo docker compose up -d` in its folder. Restart Protocol Gateway with `sudo docker compose restart`.
+To run Protocol Gateway on a device without the container plugin, remove the `x-tedge` block, save the file on the device, and run `sudo docker compose up -d` in its folder. Restart Protocol Gateway with `sudo docker compose restart`.
 
 ### Additional customizations {#additional-customizations}
 
