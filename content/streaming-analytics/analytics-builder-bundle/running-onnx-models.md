@@ -62,8 +62,12 @@ Use a Smart Function block after the ONNX block to read several outputs, or the 
 </thead>
 <tbody>
   <tr>
-    <td><code>float</code>, <code>double</code></td>
+    <td><code>float</code></td>
     <td>Float. A value that is outside the range of <code>float</code> makes the run fail.</td>
+  </tr>
+  <tr>
+    <td><code>double</code></td>
+    <td>Float.</td>
   </tr>
   <tr>
     <td><code>int8</code>, <code>int16</code>, <code>int32</code>, <code>int64</code>, <code>uint16</code>, <code>uint32</code>, <code>uint64</code></td>
@@ -80,7 +84,7 @@ Use a Smart Function block after the ONNX block to read several outputs, or the 
 </tbody>
 </table>
 
-Other data types, such as `uint8` and `float16`, are not supported. An input or output that is a sequence or a map instead of a tensor is not supported either, and the analytic model does not activate.
+Other data types, such as `uint8` and `float16`, are not supported. An input or output that is a sequence or a map instead of a tensor is not supported either. If the ONNX model has an input or output that is not supported, the analytic model does not activate.
 
 ### Limits {#onnx-limits}
 
