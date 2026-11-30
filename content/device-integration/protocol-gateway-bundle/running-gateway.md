@@ -28,7 +28,7 @@ The **Services** tab of the device lists Protocol Gateway. Click the restart ico
 
 ### To update Protocol Gateway {#to-update-protocol-gateway}
 
-Before you update, see the [Takebishi release notes](https://www.faweb.net/en/product/devicegateway/releasenote) for changes. The version in this documentation is 3.7.0.2490.
+To update, you back up the data, set the new version in the Compose file, and install the file as a new version of the software item. If the update fails, you return to the previous version.
 
 1. Back up the data folder on the device:
 
