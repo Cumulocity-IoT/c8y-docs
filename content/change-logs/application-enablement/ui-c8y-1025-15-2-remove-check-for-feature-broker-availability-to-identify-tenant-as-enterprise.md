@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Tenant identification as enterprise no longer depends on feature broker availability
+title: Tenant identification as Enterprise tenant no longer depends on feature-broker availability
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
@@ -14,6 +14,6 @@ build_artifact:
 ticket: MTM-68878
 version: 1025.15.2
 ---
-Cumulocity previously indentified a tenant as an enterprise tenant by checking the availability of the feature-broker application. This has now been changed and Cumulocity no longer checks the availability of the feature-broker application when it tries to identify a tenant as an enterprise tenant.
+{{< product-c8y-iot >}} previously identified a tenant as an {{< enterprise-tenant >}} by checking for the availability of a set of applications. This set included the feature-broker application. This has now been changed, and {{< product-c8y-iot >}} no longer checks the availability of the feature-broker application when trying to identify a tenant as an {{< enterprise-tenant >}}.
 
-This change has no impact on existing enterprise tenants and you do not need to take any action.
+This change has no impact on existing {{< enterprise-tenant >}}s, and you do not need to take any action.
