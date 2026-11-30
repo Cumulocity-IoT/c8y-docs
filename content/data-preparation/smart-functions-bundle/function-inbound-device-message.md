@@ -66,7 +66,7 @@ A device chooses the payload and the topic of every message that it sends. A dev
 Build each external ID as follows:
 
 - **The device that sent the message**: use `msg.clientID` as the external ID.
-- **A device behind the sender**, for example a sensor that reports through a gateway, or a device that names itself with a serial number in the payload or topic: use the client ID, a separator, and the ID from the message.
+- **A device behind the sender**, for example a sensor or child device that reports through a gateway, or a device that names itself with a serial number in the payload or topic: use the client ID, a separator, and the ID from the message.
 
 ```javascript
 // The device that sent the message
@@ -76,11 +76,9 @@ externalSource: [{ externalId: msg.clientID, type: "c8y_Serial" }]
 externalSource: [{ externalId: `${msg.clientID}:${data.deviceId}`, type: "c8y_Serial" }]
 ```
 
-With this pattern, a connection can only write to devices whose external ID starts with the client ID of that connection. Choose a separator that does not occur in your client IDs. If the client ID `gw-1:a` exists and the separator is a colon, the client `gw-1` can produce the external ID `gw-1:a:7`, which belongs to the client `gw-1:a`.
+With this pattern, a connection only writes to devices whose external ID starts with the client ID of that connection. This holds only if the separator does not occur in your client IDs. The examples on this page use a colon. If your client IDs can contain a colon, use a separator that they cannot contain, for example `${msg.clientID}|${data.deviceId}`. Otherwise, the client `gw-1` can produce the external ID `gw-1:a:7`, which also matches the devices of a client with the ID `gw-1:a`.
 
-The same rule applies to sub-devices and child devices. An ID that a gateway reports for one of its sensors is payload content, so the external ID of the sensor must also start with the client ID of the gateway.
-
-If you change the external IDs of a rule that is already deployed, the new external IDs do not match the existing devices, and the platform creates a new device for each of them. Plan how to move the existing devices to the new external IDs before you change a deployed rule.
+If you change the external IDs of a rule that is already deployed, the new external IDs do not match the existing devices, and the platform creates a new device for each of them. To keep the existing devices, add the new external ID to each of them before you deploy the changed rule, for example with the [Identity API](https://{{< domain-c8y >}}/api/core/#tag/Identity-API).
 
 {{< c8y-admon-info >}}
 The client ID identifies a device only if the transport binds the client ID to the credentials of the device. The MQTT Service does this when a device connects with a certificate: the Common Name of the certificate must match the client ID. With basic authentication, the MQTT Service does not check which user connects with which client ID, so a device can connect with the client ID of another device. See [Client identifiers](/device-integration/mqtt-service/#client-id) and [Authentication](/device-integration/mqtt-service/#authentication) in the MQTT Service documentation.
@@ -88,7 +86,7 @@ The client ID identifies a device only if the transport binds the client ID to t
 
 ### When devices are created {#when-devices-created}
 
-If a returned object specifies an `externalSource` that does not match an existing device, that device is created automatically with a default configuration. This is one reason why the external ID must contain the client ID: otherwise any device can create a device under any external ID.
+If a returned object specifies an `externalSource` that does not match an existing device, that device is created automatically with a default configuration. A smart function that builds the external ID only from the payload or the topic therefore allows any device that can publish to the topic of the rule to create devices under any external ID. See [External IDs must contain the client ID](#external-ids).
 
 ### Behavior notes {#behavior-notes}
 

@@ -66,6 +66,8 @@ The test output panel appears alongside the input data. To check that the smart 
 5. (Optional) Once the output is correct, click **Save expected output** to record the correct output for this test. If you make further changes that produce different output when you run the tests in future, this will be flagged as an error. This automated verification avoids regressions without the need to manually check the output every time. 
 6. (Optional) You can now add more tests to check for edge cases such as missing values, out of range values, and other inputs that might require special handling in your rule. To do this, open the tests drop-down, and duplicate the existing test to a new one that describes what it's for. You can also generate tests using the AI assistant. For any edge cases where it's not possible to generate a valid {{< product-c8y-iot >}} object, raise a Javascript exception so that an alarm is created to notify you about the problem. 
 
+Before you deploy the rule, check that every external ID in the smart function contains `msg.clientID`. For the example payload, the external ID is the client ID alone, or the client ID combined with the `deviceId` field, and never the `deviceId` field alone. See [External IDs must contain the client ID](/data-preparation/smart-functions/#external-ids).
+
 While working on the draft rule, click **Save** regularly to ensure your changes are persisted. 
 
 ### Step 5: Deploy the rule {#deploy-rule}
@@ -76,8 +78,6 @@ When you have finished editing your smart function, click **Save and deploy**. T
 - Starts the rule running against live device traffic, so that incoming messages will be transformed into {{< product-c8y-iot >}} objects using your smart function.
 
 If a measurement or alarm is produced for a device the platform has not seen before, a new device is created automatically based on the `externalSource` in the object returned by the smart function. For details, see [Device onboarding](/data-preparation/device-onboarding/).
-
-Check that every external ID in the smart function contains `msg.clientID`. For the example payload, the external ID is the client ID alone, or the client ID combined with the `deviceId` field, and never the `deviceId` field alone. See [External IDs must contain the client ID](/data-preparation/smart-functions/#external-ids).
 
 ### Draft and deployed states {#draft-deployed}
 
