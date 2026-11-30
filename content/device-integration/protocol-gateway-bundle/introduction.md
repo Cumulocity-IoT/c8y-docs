@@ -62,4 +62,4 @@ Protocol Gateway requires a license. One license supports up to 64 data source c
 - A Protocol Gateway license. Protocol Gateway licenses are part of the {{< product-c8y-iot >}} product catalog. For a license or a trial license, contact your {{< product-c8y-iot >}} sales representative.
 - For remote access to the web interface, the Cloud Remote Access microservice on your tenant.
 
-This documentation describes the installation from {{< product-c8y-iot >}} with the container plugin. To run Protocol Gateway on a single device without the container plugin, see [Container definition](/device-integration/protocol-gateway/#container-definition).
+This documentation describes the installation from {{< product-c8y-iot >}} with the container plugin. To run Protocol Gateway on a device without the container plugin, see [Container definition](/device-integration/protocol-gateway/#container-definition).
