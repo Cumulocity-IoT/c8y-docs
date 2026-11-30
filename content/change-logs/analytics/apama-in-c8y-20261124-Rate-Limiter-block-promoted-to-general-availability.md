@@ -12,7 +12,7 @@ build_artifact:
   - value: tc-KXXmo2SUR
     label: apama-in-c8y
 ticket: PAB-5478
-version: TODO
+version: 27.329.0
 ---
 
 The [Rate Limiter](/streaming-analytics/block-reference/#rate-limiter) block, previously released in [Public Preview](/change-logs/?component=.component-M5-cepIIS#apama-in-c8y-20260129-add-quash-messages-block-in-public-preview), is now Generally Available (GA).
