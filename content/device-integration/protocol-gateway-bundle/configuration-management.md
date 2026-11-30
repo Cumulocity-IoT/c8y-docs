@@ -15,15 +15,7 @@ The thin-edge.io configuration plugin retrieves and replaces files on the device
 
 ![Configuration tab](/images/device-protocols/protocol-gateway/configuration-tab.png)
 
-### To change the Protocol Gateway configuration {#to-change-the-protocol-gateway-configuration}
-
-1. Click **Get snapshot from device** for “protocol-gateway.dxg”. {{< product-c8y-iot >}} stores a copy in the configuration repository.
-2. Download the file, edit it, and send the new version back to the device.
-3. Restart Protocol Gateway from the **Services** tab, because the container reads the file only at start.
-
-The container does not overwrite the file when it stops, so a delivered file stays in place. **Save** in the web interface writes the same file, so a snapshot shows the current configuration.
-
-**Get snapshot from device** also saves a copy of the license file in the configuration repository.
+You change the Protocol Gateway configuration with the standard file-based configuration management of {{< product-c8y-iot >}}, as described in [Managing configurations](https://cumulocity.com/docs/device-management-application/managing-device-data/#managing-configurations), and then restart Protocol Gateway from the **Services** tab, because the container reads the file only at start.
 
 ### To deploy the same configuration to many devices {#to-deploy-the-same-configuration-to-many-devices}
 
