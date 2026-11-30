@@ -26,8 +26,6 @@ The installation is complete when the operation shows the status `successful`. I
 The **Services** tab of the device lists Protocol Gateway. Click the restart icon of the service to restart Protocol Gateway, or open its menu to start or stop it. These commands need thin-edge.io 2.1.0 or later.
 {{< /c8y-admon-info >}}
 
-![Services tab](/images/device-protocols/protocol-gateway/services-tab.png)
-
 ### To update Protocol Gateway {#to-update-protocol-gateway}
 
 Before you update, see the [Takebishi release notes](https://www.faweb.net/en/product/devicegateway/releasenote) for changes. The version in this documentation is 3.7.0.2490.
