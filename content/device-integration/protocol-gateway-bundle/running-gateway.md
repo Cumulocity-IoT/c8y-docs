@@ -36,5 +36,6 @@ Before you update, see the [Takebishi release notes](https://www.faweb.net/en/pr
    sudo cp -a /etc/takebishi /etc/takebishi.backup
    ```
 
-2. Add the new version to the software item and install it on the device. The bind mounts keep the license and the configuration.
-3. If the new version fails, install the previous version again and restore the folder from the backup.
+2. In *docker-compose.yml*, change the image tag to the new version, for example `image: public.ecr.aws/takebishi/tkbs-dgwd20:<new version>`. The [Amazon ECR Public Gallery](https://gallery.ecr.aws/takebishi/tkbs-dgwd20) lists the available tags. The tag in the file defines the Protocol Gateway version that the device runs.
+3. In the software repository, add a version with the same number to the software item, upload the changed file, and install this version on the device. The bind mounts keep the license and the configuration. Without the container plugin, run `sudo docker compose up -d` in the folder of the file instead.
+4. If the new version fails, install the previous version again and restore the folder from the backup.
