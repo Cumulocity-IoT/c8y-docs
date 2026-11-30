@@ -4,9 +4,7 @@ title: Introduction
 layout: redirect
 ---
 
-Industrial machines speak many vendor-specific protocols. Protocol Gateway reads them at the edge through native drivers and sends the values to {{< product-c8y-iot >}}, without custom code. It supports more than 320 device series from more than 80 manufacturers, including programmable logic controllers (PLCs), computer numerical control (CNC) machines, and robots.
-
-You configure data sources, tags, and events in a web interface.
+Industrial machines speak many vendor-specific protocols. Protocol Gateway reads them at the edge through native drivers and sends the values to {{< product-c8y-iot >}}, without custom code. It supports more than 320 device series from more than 80 manufacturers, including programmable logic controllers (PLCs), computer numerical control (CNC) machines, and robots. You configure data sources, tags, and events in a graphical user interface (GUI). Protocol Gateway exchanges the data locally with the thin-edge.io framework through MQTT, and thin-edge.io can transform the data for {{< product-c8y-iot >}} and buffer it during network interruptions.
 
 Protocol Gateway is managed through thin-edge.io, which runs on the same device. thin-edge.io connects the device to your {{< product-c8y-iot >}} tenant, installs and updates Protocol Gateway as a software item, and manages its configuration files. For details, see [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge).
 
@@ -16,7 +14,7 @@ The architecture diagram shows the data path from left to right:
 
 1. **Read.** The protocol adapter of Protocol Gateway reads the machines through native drivers and stores the values as tags.
 2. **Publish.** An event with a **Send MQTT** action publishes the values through the MQTT client to the thin-edge.io MQTT broker.
-3. **Deliver.** The {{< product-c8y-iot >}} mapper of thin-edge.io converts the message, and the bridge sends it to {{< product-c8y-iot >}} as a measurement of the child device. The connection between Protocol Gateway and thin-edge.io stays on the device and uses plain MQTT. thin-edge.io secures the connection to {{< product-c8y-iot >}} with TLS.
+3. **Deliver.** The {{< product-c8y-iot >}} mapper of thin-edge.io converts the message, and the bridge sends it to {{< product-c8y-iot >}} as a measurement of the child device. The local MQTT connection stays on the device, and thin-edge.io secures the connection to {{< product-c8y-iot >}} with TLS.
 
 ### Supported assets and protocols {#supported-assets-and-protocols}
 
