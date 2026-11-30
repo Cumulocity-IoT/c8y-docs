@@ -1,5 +1,5 @@
 ---
-date:
+date: 2026-11-30
 title: Enabling and disabling support user access requires ADMIN permission
 product_area: Platform services
 change_type:

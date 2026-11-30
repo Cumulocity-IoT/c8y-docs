@@ -1,5 +1,5 @@
 ---
-date: ""
+date: 2026-11-30
 title:  Software and firmware versions are shown in full in selection dialogs
 product_area: Device management & connectivity
 change_type:
