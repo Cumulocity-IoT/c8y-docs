@@ -6,7 +6,7 @@ layout: redirect
 
 ### To manage the DTM Data Service {#enable-measurement-propagation}
 
-In the default mode `auto`, the first data point linked to a source device enables the service for your tenant. It stays enabled while your tenant has at least one data points linked to a source device, and turns off a few minutes after the last link is removed. You can disable or enable it at any time. The setting applies to all assets of your tenant.
+In the default mode `auto`, the first data point linked to a source device enables the service for your tenant. It stays enabled while your tenant has at least one data point linked to a source device, and turns off a few minutes after the last link is removed. You can disable or enable it at any time. The setting applies to all assets of your tenant.
 
 To view or change the state of the DTM Data Service:
 
@@ -30,7 +30,7 @@ The **Data points** tab shows the **Manage DTM Data Service** button if the serv
 - You do not have the permission to get the state of the service, see [To manage the DTM Data Service using the REST API](#manage-rest-api).
 - The platform operator has set the service for all tenants. In this case, you cannot change the setting for your tenant.
 
-When you link the first data point of your tenant to a source device and the service is not enabled yet, the dialog opens automatically after you save the link, see [On creating the first linked data point](/dtm/asset-hierarchy/#first-link-dialog). If you disabled the service before, the dialog asks you to enable it. You can create data point links while the service is disabled, but no measurements are propagated until you enable it.
+When you link the first data point of your tenant to a source device and the service is not enabled yet, the dialog opens automatically after you save the link, see [On creating the first linked data point](/dtm/asset-hierarchy/#first-link-dialog). If you disabled the service before, the dialog asks you to enable it. Click **Skip for now** to keep the service disabled. You can enable it later with **Manage DTM Data Service**. You can create data point links while the service is disabled, but no measurements are propagated until you enable it.
 
 ![Enable DTM Data Service](/images/dtm/data-points/asset-data-points-enable-data-service.png)
 

@@ -62,6 +62,10 @@ These permissions are categorized under two main permissions: "Digital twin asse
 {{< /c8y-admon-req >}}
 
 
+### Measurement propagation {#measurement-propagation}
+
+The DTM Data Service propagates the measurements of source devices to the linked data points on assets. For details, see [DTM Data Service](/dtm/dtm-data-service/).
+
 ### To view data points {#view-datapoints}
 
 To view the data points for a specific asset, select an asset from the hierarchy on the **Assets** page. In the asset details view, select the **Data points** tab.
