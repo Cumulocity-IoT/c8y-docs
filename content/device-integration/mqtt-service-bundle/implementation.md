@@ -246,7 +246,7 @@ The table below describes the alarms that will be raised for problems related to
 | `c8y_MqttService_IncomingPublishRateLimitExceeded`  | The number of incoming (from device) messages per second has exceeded the allowed maximum.                                                                                               |
 | `c8y_MqttService_OutgoingPublishRateLimitExceeded`  | The number of outgoing (to device) messages per second has exceeded the allowed maximum.                                                                                                 |
 | `c8y_MqttService_SubscriptionNotAllowed`            | A device subscribed to a topic it is not allowed to receive messages on, see [Subscriptions to not allowed topics](#core-mqtt-not-allowed-subscriptions).                                |
-| `c8y_MqttService_AutoRegistrationDisabled`          | A device was disconnected because it used a Core MQTT topic, but auto-registration is disabled for its trusted certificate, see [Device disconnection](#core-mqtt-device-disconnection). |
+| `c8y_MqttService_AutoRegistrationDisabled`          | A device authenticated with a certificate was not allowed to publish or subscribe to a Core MQTT topic, because auto-registration is disabled for its trust anchor and its device user does not exist, see [Requests outside the permission](#topic-permissions-enforcement). |
 
 ### Core MQTT device support {#core-mqtt-support}
 
@@ -308,8 +308,8 @@ A connection is therefore always accepted, even in cases where Core MQTT would r
 
 * The device sends a message that cannot be processed.
 * The device is authenticated with username and password, and its user is not the owner of the device identified by the client ID.
-* The device is authenticated with a certificate, auto-registration is disabled for the trusted certificate, and the device user does not exist yet.
-  A `c8y_MqttService_AutoRegistrationDisabled` alarm is also created in this case.
+
+A device that is not allowed to use Core MQTT topics is handled as described in [Topic permissions](#topic-permissions).
 
 ##### Subscriptions to not allowed topics {#core-mqtt-not-allowed-subscriptions}
 

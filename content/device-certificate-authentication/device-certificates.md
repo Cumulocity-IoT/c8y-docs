@@ -49,7 +49,8 @@ In order to follow this tutorial, check if the following prerequisites are met:
 ### Registering devices using certificates {#registering-devices-using-certificates}
 
 {{< c8y-admon-info >}}
-Device registration does not occur when using the [MQTT Service](/device-integration/mqtt-service/).
+With the [MQTT Service](/device-integration/mqtt-service/), device registration only occurs for devices that use [Core MQTT topics](/device-integration/mqtt-service/#core-mqtt-topics).
+See [Topic permissions](/device-integration/mqtt-service/#topic-permissions-certificate-authentication) for how auto-registration affects these devices.
 {{< /c8y-admon-info >}}
 
 {{< product-c8y-iot >}} supports two ways to register devices which will be able to connect using certificates:
