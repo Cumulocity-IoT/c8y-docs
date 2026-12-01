@@ -59,7 +59,7 @@ Protocol Gateway requires a license. One license supports up to 64 data source c
 - Docker Engine and Docker Compose on the device. See the [Docker documentation](https://docs.docker.com/engine/install/).
 - thin-edge.io on the device, connected to your tenant. See [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge) and the [thin-edge.io installation guide](https://thin-edge.github.io/thin-edge.io/install/).
 - The thin-edge.io container plugin on the device. See the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin).
-- A Protocol Gateway license. Protocol Gateway licenses are part of the {{< product-c8y-iot >}} product catalog. For a license or a trial license, contact your {{< product-c8y-iot >}} sales representative.
+- A Protocol Gateway license. Protocol Gateway licenses are part of the {{< product-c8y-iot >}} product catalog. For a license, contact your {{< product-c8y-iot >}} sales representative. A production license needs the license management server CodeMeter Runtime on the device or on another computer in your network. See [To set up the license management server](/device-integration/protocol-gateway/#to-set-up-the-license-management-server).
 - For remote access to the web interface, the Cloud Remote Access microservice on your tenant.
 
 This documentation describes the installation from {{< product-c8y-iot >}} with the container plugin. To run Protocol Gateway on a device without the container plugin, see [Container definition](/device-integration/protocol-gateway/#container-definition).

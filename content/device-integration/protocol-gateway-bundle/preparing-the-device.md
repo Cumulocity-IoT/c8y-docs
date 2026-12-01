@@ -4,27 +4,43 @@ title: Preparing the device
 layout: redirect
 ---
 
-### Set up the license and configuration files {#set-up-the-license-and-configuration-files}
-
 Prepare the device once, after you install the components listed in the requirements. Run the commands in a local console or in a Secure Shell (SSH) session.
 
 {{< c8y-admon-info >}}
 The commands in this documentation use Debian-based distributions. On other Linux distributions, adapt the commands to your package manager and file locations.
 {{< /c8y-admon-info >}}
 
-1. Create the folders for the license and the Protocol Gateway data, and copy the license file to the license folder. Use the target file name from the command exactly:
+### To set up the license management server {#to-set-up-the-license-management-server}
+
+Protocol Gateway checks a production license through the license management server CodeMeter Runtime. Install it on the device or on another computer in your network.
+
+1. Download the CodeMeter User Runtime package for your operating system and processor from the [Protocol Gateway download page](https://www.faweb.net/en/download/download/#devicegateway), section "License Management Server", and install it, for example:
+
+   ```bash
+   sudo apt install ./codemeter*_arm64.deb
+   ```
+
+2. Activate your license. On the same computer, open the [license registration page](http://license.faweb.net/), enter the ticket ID of your license, and click **Next**. Then click **Activate License** and **Activate Selected Licenses Now**, and wait until the transfer is complete.
+3. Open CodeMeter WebAdmin at `http://localhost:22352/dashboard.html` and check that the license is listed.
+4. In WebAdmin, go to **Configuration > Server > Server Access**, set **Network Server** to **Enable** (port 22350), and click **Apply**. Then go to **Configuration > Basic > Server Search List**, delete **Automatic server search**, and click **Apply**, so that Protocol Gateway does not use licenses from other servers in your network.
+
+{{< c8y-admon-info >}}
+For an evaluation, you can get a temporary license file from your {{< product-c8y-iot >}} sales representative. It is valid for one month and needs no license management server. Copy it as *DeviceGateway.lic* to */etc/takebishi/sd_card* and restart Protocol Gateway. Without a license, Protocol Gateway runs in demo mode with 1 data source and 32 tags for one hour.
+{{< /c8y-admon-info >}}
+
+### Set up the configuration file {#set-up-the-configuration-file}
+
+1. Create the folders for the Protocol Gateway data:
 
    ```bash
    sudo mkdir -p /etc/takebishi/sd_card /etc/takebishi/data
-   sudo cp DeviceGateway.lic /etc/takebishi/sd_card/
    ```
 
-2. Register the license file and the Protocol Gateway configuration file as configuration types. Open */etc/tedge/plugins/tedge-configuration-plugin.toml* and add the entries to the existing `files` list, before the closing bracket:
+2. Register the Protocol Gateway configuration file as a configuration type. Open */etc/tedge/plugins/tedge-configuration-plugin.toml* and add the entry to the existing `files` list, before the closing bracket:
 
    ```toml
    files = [
        # ... existing entries ...
-       { path = '/etc/takebishi/sd_card/DeviceGateway.lic', type = 'device-gateway.lic' },
        { path = '/etc/takebishi/data/config/setting.dxg', type = 'protocol-gateway.dxg', user = 'root', group = 'root', mode = 0o644 },
    ]
    ```
@@ -35,13 +51,13 @@ The commands in this documentation use Debian-based distributions. On other Linu
    sudo systemctl restart tedge-agent
    ```
 
-   Check that the types are registered:
+   Check that the type is registered:
 
    ```bash
    tedge mqtt sub 'te/device/main///cmd/config_snapshot'
    ```
 
-   The list of types contains the two types that you added.
+   The list of types contains `protocol-gateway.dxg`.
 
 ### Container definition {#container-definition}
 
@@ -58,6 +74,8 @@ services:
     image: public.ecr.aws/takebishi/tkbs-dgwd20:3.7.0
     restart: unless-stopped  # start again after a reboot
     network_mode: "host"     # reach the thin-edge.io broker on 127.0.0.1:1883
+    extra_hosts:
+      - cm_server:host-gateway  # license management server; use its IP address if it runs on another computer
     environment:
       - webport=80           # HTTP port of the web interface
       - websport=443         # HTTPS port of the web interface

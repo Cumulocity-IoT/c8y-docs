@@ -13,6 +13,6 @@ layout: redirect
 | The child device has no type | The registration event is not running, or its topic has the wrong number of slashes. The topic is `te/device/plc01//` with 2 slashes. Check with `tedge mqtt sub 'te/device/plc01/#' --duration 3s`. |
 | The **Destination server** list is empty | The MQTT client is not saved. Create and save it in **IoT Interface** first. |
 | The MQTT client shows an error | **Host** and **Client ID** are required. Check that thin-edge.io runs with `sudo tedge connect c8y --test`. To check that the broker accepted the client, run `sudo journalctl -u mosquitto --since "-5min" --no-pager \| grep tkb-ras`. The output contains `New client connected from 127.0.0.1:<port> as tkb-ras`. |
-| **Serial** shows no license | Check that the license file is in the license folder with the correct file name, and restart Protocol Gateway. |
+| **Serial** shows no license | Protocol Gateway can't reach the license management server. Check that CodeMeter Runtime runs, that the network server is enabled on port 22350, and that `extra_hosts` points `cm_server` to it. For a temporary license, check that *DeviceGateway.lic* is in */etc/takebishi/sd_card*. Then restart Protocol Gateway. |
 | A delivered configuration file has no effect | The container reads the file only at start. Restart Protocol Gateway. |
 | The browser warns about the certificate | Protocol Gateway uses a self-signed certificate. Accept it on a trusted network, or install your own certificate. |

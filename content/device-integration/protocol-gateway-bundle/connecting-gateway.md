@@ -33,7 +33,7 @@ Changes in the web interface take effect in two stages. The check mark confirms 
 
 ### To check the license {#to-check-the-license}
 
-Go to **Management > Information > Version**. **Serial** shows your license, for example `License(Validity period 2026/11/24 - 2026/12/24)`. If it does not, check that the license file is in the license folder with the file name from [Set up the license and configuration files](/device-integration/protocol-gateway/#set-up-the-license-and-configuration-files), and restart the service.
+Go to **Management > Information > Version**. **Serial** shows your license, for example `License(Validity period 2026/11/24 - 2026/12/24)`. If it does not, check in CodeMeter WebAdmin that the license is listed and the network server is enabled, and restart Protocol Gateway.
 
 ![License check](/images/device-protocols/protocol-gateway/gateway-license-version.png)
 
