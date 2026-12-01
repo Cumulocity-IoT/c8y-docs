@@ -99,7 +99,7 @@ After installing and configuring Edge 2025, proceed to migrate the data backed u
 
 4. Remove the microservices and the Edge Administration plugin that were restored from the Edge Appliance VM backup. Log into the {{< management-tenant >}} and open the Administration application. For details, see [Accessing Edge](/edge-kubernetes/installing-edge-on-k8/#accessing-edge).
 
-   Unsubscribe the following microservices from the Edge tenant: **apama-ctrl**, **opcua-mgmt-service**, **smartrule**, and **sslmanagement**.
+   Unsubscribe the following microservices from the Edge tenant: **apama-ctrl**, **opcua-mgmt-service**, **smartrule**, **sslmanagement**, and **device-simulator** if present.
 
    1. Navigate to **Tenants** > **Subtenants**.
    2. Open the **edge** tenant and switch to the **Applications** tab.
@@ -140,6 +140,8 @@ The following components from your **Edge tenant** are automatically retained in
    * Smart rules
    * Analytics Builder models and Apama Event Processing Language (EPL) apps
    * Branding
+
+After you restart Edge, the default microservices and web applications that are pre-packaged with Edge are redeployed automatically.
 
 #### What needs to be re-uploaded?
 * From your **Edge tenant**
