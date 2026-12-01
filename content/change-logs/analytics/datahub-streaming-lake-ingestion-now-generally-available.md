@@ -9,7 +9,7 @@ component:
   - value: component-A8vMaVaTg
     label: DataHub
 ---
-DataHub 2.0 is now generally available (GA). It makes your IoT data available in an open lakehouse within minutes that any Apache Iceberg-compatible tool can read, without pipelines to build or tables to maintain.
+DataHub 2.0 is now generally available (GA). It makes your IoT data available within minutes in an open lakehouse that any Apache Iceberg-compatible tool can read, without pipelines to build or tables to maintain.
 
 Streaming Lake Ingestion streams your IoT data continuously into an Apache Iceberg lakehouse provided by {{< product-c8y-iot >}}. When you subscribe to the service, the data flow automatically starts. New data is available for queries within minutes, and the tables follow changes in your data structure automatically. You read the lakehouse with any Iceberg-compliant client, for example, a query engine, a notebook, or a business intelligence tool. The [Iceberg client compatibility](https://github.com/Cumulocity-IoT/iceberg-client-compatibility) repository lists tested clients.
 
