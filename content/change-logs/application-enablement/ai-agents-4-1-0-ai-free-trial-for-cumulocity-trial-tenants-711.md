@@ -1,6 +1,6 @@
 ---
 date: ""
-title: AI free trial for Cumulocity trial tenants (#711)
+title: Free AI trial for Cumulocity trial tenants
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
