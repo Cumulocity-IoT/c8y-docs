@@ -79,6 +79,5 @@
 <polyline points="685.0,367.0 755.0,367.0" fill="none" stroke="#5E5F60" stroke-width="1.25" marker-start="url(#a5E5F60)" marker-end="url(#a5E5F60)"/>
 <rect x="712.0" y="359.0" width="16.0" height="16.0" rx="8" fill="#FFBE00"/>
 <text x="720.0" y="369.9" font-size="9" fill="#212121" text-anchor="middle" font-weight="600">4</text>
-<rect x="701.0" y="379.0" width="54.0" height="24.0" rx="0" fill="#FFFFFF"/>
-<text x="728.0" y="388.9" font-size="8.5" fill="#5E5F60" text-anchor="middle">Encrypted</text><text x="728.0" y="398.6" font-size="8.5" fill="#5E5F60" text-anchor="middle">MQTT</text>
+<text x="727.5" y="388.9" font-size="8.5" fill="#5E5F60" text-anchor="middle">MQTT</text><text x="727.5" y="398.6" font-size="8.5" fill="#5E5F60" text-anchor="middle">(encrypted)</text>
 </svg>
