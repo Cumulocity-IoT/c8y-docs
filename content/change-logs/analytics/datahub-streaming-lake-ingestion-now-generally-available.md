@@ -1,6 +1,6 @@
 ---
 date: "2026-12-07"
-title: "DataHub 2.0 with Streaming Lake Ingestion is now generally available"
+title: "DataHub 2.0 is now generally available"
 product_area: Analytics
 change_type:
   - value: change-QHu1GdukP
