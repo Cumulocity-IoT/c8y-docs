@@ -69,7 +69,7 @@ Customer acknowledges the following limitations and constraints in using the Ser
 | Starter (Shared Cloud)                          | 95.00%       |
 | Shared Cloud                                    | 99.00%       |
 | Standard Dedicated Environment                  | 99.00%       |
-| Advanced Dedicated Environment                  | 99.00%       |
+| Advanced Dedicated Environment                  | 99.90%       |
 | Advanced Dedicated Environment - Non-production | 95.00%       |
 
 Service availability is calculated as outlined in the [platform's service availability section](/service-terms/service-level/#service-availability). Service availability of the Services is reported for information purposes and is not subject to service credits.
