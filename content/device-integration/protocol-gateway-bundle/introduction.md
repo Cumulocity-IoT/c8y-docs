@@ -35,19 +35,19 @@ Protocol Gateway connects to a wide range of industrial devices, from PLCs and C
 
 **Standardized protocols**
 
-| Protocol | Typical devices |
-|----------|-----------------|
-| Modbus TCP, Modbus ASCII, and Modbus RTU (serial) | Meters, remote I/O, controllers, display panels, and many other devices |
-| EtherNet/IP | Remote I/O, motion controllers, and monitoring devices |
-| SLMP | Devices that support the Seamless Message Protocol |
-| MTConnect | Machine tools |
-| DPRNT (serial) | CNC machines from FANUC and Mitsubishi Electric |
-| BACnet/IP | Building automation |
-| IEC 61850 MMS | Power and substation equipment |
-| DNP3 | Energy and utility equipment |
-| Digital and analog I/O | Signals from I/O hardware |
-| Serial user protocol | Devices with a custom ASCII protocol that you define |
-| Bluetooth beacons | Location data from Bluetooth tags |
+| Protocol | Typical devices | Dominant regions |
+|----------|-----------------|------------------|
+| Modbus TCP, Modbus ASCII, and Modbus RTU (serial) | Energy meters, remote I/O, PLCs, drives, and sensors in manufacturing, building automation, energy, and water | Worldwide, with no dominant region |
+| EtherNet/IP | PLCs, remote I/O, drives, and robots in automotive, food and beverage, and packaging | North America |
+| SLMP | Mitsubishi Electric MELSEC PLCs and CC-Link IE devices in automotive, electronics, and semiconductor manufacturing | Japan, China, and Southeast Asia |
+| MTConnect | CNC machine tools and additive manufacturing machines in aerospace, automotive, and contract machining | North America |
+| DPRNT (serial) | CNC machines from FANUC and Mitsubishi Electric in metalworking and contract machining | Worldwide |
+| BACnet/IP | HVAC controllers, chillers, lighting, and access control in commercial buildings, hospitals, campuses, and data centers | North America, the Middle East, and Asia-Pacific. In Europe, alongside KNX |
+| IEC 61850 MMS | Protection relays, bay controllers, and other IEDs in substations, transmission and distribution grids, and power plants | Europe, China, India, Latin America, and the Middle East |
+| DNP3 | RTUs and IEDs in electric power and grid utilities, water and wastewater treatment, oil and gas pipelines, and renewable energy and battery storage | North America (75%+ of electric utilities), Australia, and South Africa |
+| Digital and analog I/O | Sensors, switches, signal lamps, and older machines without a network interface, in any industry | Worldwide |
+| Serial user protocol | Scales, barcode readers, and instruments with a custom ASCII protocol that you define | Worldwide |
+| Bluetooth beacons | Bluetooth tags on workers, tools, and carts for location data in factories and warehouses | Worldwide |
 
 {{< c8y-admon-info >}}
 Protocol Gateway requires a license. One license supports up to 64 data source connections and 65,536 tags.
