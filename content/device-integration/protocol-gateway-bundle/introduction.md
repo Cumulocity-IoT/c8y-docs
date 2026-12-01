@@ -55,7 +55,7 @@ Protocol Gateway requires a license. One license supports up to 64 data source c
 
 ### Requirements {#requirements}
 
-- A device that runs Linux with a 64-bit processor (arm64 or x86_64) and at least 2 GB RAM.
+- A device that runs Linux with a 64-bit processor (arm64 or x86_64) and at least 1 GB of free RAM.
 - Docker Engine and Docker Compose on the device. See the [Docker documentation](https://docs.docker.com/engine/install/).
 - thin-edge.io on the device, connected to your tenant. See [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge) and the [thin-edge.io installation guide](https://thin-edge.github.io/thin-edge.io/install/).
 - The thin-edge.io container plugin on the device. See the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin).
