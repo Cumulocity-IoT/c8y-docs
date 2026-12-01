@@ -123,8 +123,10 @@ See also the [Cloud Remote Access service-level agreement](/service-terms/servic
 | Result size of a successful built-in tool call                                     | Hard | 200000 characters |
 | Wait time of a built-in tool for a device restart, a shell command, or a log file  | Hard |        60 seconds |
 | Conversation retention                                                             | Hard |          365 days |
+| Agents per tenant                                                                  | Soft |              1000 |
+| MCP servers per tenant                                                             | Soft |                20 |
+| Tools per MCP server                                                               | Soft |                40 |
 | Concurrent agent runs per tenant                                                   | Soft |               100 |
-| New agent runs per tenant                                                          | Soft |  [TBD] per minute |
 
 #### AI Workbench
 
