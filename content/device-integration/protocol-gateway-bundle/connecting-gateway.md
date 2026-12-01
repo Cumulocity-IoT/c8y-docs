@@ -19,7 +19,12 @@ Sign in with the default login:
 - **User name:** “administrator”
 - **Password:** “admin”
 
-Click **Change password** in the top right and set a new password.
+Change the default password:
+
+1. Click **Management** in the top menu.
+2. Click **Users**, then **Registration**.
+3. Change the password of the `administrator` user.
+4. Click the confirm icon in the top right to apply the change.
 
 ![Sign-in page](/images/device-protocols/protocol-gateway/gateway-login.png)
 
