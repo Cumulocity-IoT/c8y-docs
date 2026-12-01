@@ -17,7 +17,9 @@ DataHub 2.0 is now generally available (GA). It makes your IoT data available wi
 * **Fresher:** New data is available in the lakehouse within 5 minutes. DataHub 2.0 writes continuously rather than in scheduled offloads. This supports long-term analytics at scale and operational decisions on current data. The inventory and asset hierarchy are included, so you can join your measurements with the asset context.
 * **Open:** The lakehouse stores your data as Apache Parquet files and catalogs them with Apache Iceberg. Any analytics platform that supports Iceberg can read it, for example Snowflake, Dremio, or Spark. You query the data in place and do not copy it first. The [Iceberg client compatibility](https://github.com/Cumulocity-IoT/iceberg-client-compatibility) repository lists tested clients.
 
-To subscribe your tenant, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/).
+**Get started**
+
+To subscribe your tenant, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/). After you subscribe, the data flow starts and the service copies your current inventory into the lakehouse. [Monitoring Streaming Lake Ingestion](/streaming-lake-ingestion/monitoring-streaming-lake-ingestion/) shows the progress.
 
 DataHub 2.0 replaces DataHub 1.0. You can run both in parallel and migrate your queries step by step. For details, see [How can I migrate from DataHub 1.0?](/streaming-lake-ingestion/faq/#migrating-from-datahub-1).
 
