@@ -12,7 +12,7 @@ build_artifact:
   - value: tc-KXXmo2SUR
     label: apama-in-c8y
 ticket: PAB-5480
-version: <FIRST apama-in-c8y VERSION THAT CONTAINS THE GA CHANGE>
+version: 27.333.0
 ---
 
 The [ONNX](/streaming-analytics/block-reference/#onnx) block, previously released in [Public Preview](/change-logs/?component=.component-M5-cepIIS#apama-in-c8y-20260211-add-onnx-block-in-public-preview), is now Generally Available (GA).
