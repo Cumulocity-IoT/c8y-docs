@@ -12,11 +12,12 @@ Protocol Gateway is managed through thin-edge.io, which runs on the same device.
 
 ![Protocol Gateway architecture](/images/device-protocols/protocol-gateway/architecture.svg)
 
-The architecture diagram shows the data path from left to right:
+The numbers in the diagram show the data path:
 
-1. **Read.** The protocol adapter of Protocol Gateway reads the machines through native drivers and stores the values as tags.
-2. **Publish.** An event with a **Send MQTT** action publishes the values through the MQTT client to the thin-edge.io MQTT broker.
-3. **Deliver.** The {{< product-c8y-iot >}} mapper of thin-edge.io converts the message, and the bridge sends it to {{< product-c8y-iot >}} as a measurement of the child device. The local MQTT connection stays on the device, and thin-edge.io secures the connection to {{< product-c8y-iot >}} with TLS.
+1. **Read.** The protocol adapter of Protocol Gateway exchanges data with the machines over their OT protocols and stores the values as tags.
+2. **Publish.** An event with a **Send MQTT** action publishes the values through the MQTT client to the local MQTT broker.
+3. **Convert.** The {{< product-c8y-iot >}} mapper of thin-edge.io converts the message into a measurement of the child device.
+4. **Forward.** The bridge forwards the measurement to {{< product-c8y-iot >}}. The local MQTT connection stays on the device, and thin-edge.io secures the connection to {{< product-c8y-iot >}} with TLS.
 
 ### Supported assets and protocols {#supported-assets-and-protocols}
 
