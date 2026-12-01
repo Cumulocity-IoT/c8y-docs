@@ -20,5 +20,9 @@ environment_availability:
     date: '2026-11-30'
   - label: jp.cumulocity.com
     date: '2026-11-30'
+  - label: us.cumulocity.com
+    date: '2026-12-01'
+  - label: cumulocity.com
+    date: '2026-12-01'
 ---
 OpenAI reasoning models return their reasoning summary in several parts, and each part starts with a bold heading. Previously, these parts ran together in the AI chat, which made the reasoning hard to read. Now, each summary part starts its own paragraph, and its bold heading renders as a heading. This change applies automatically to all users of the AI chat with OpenAI reasoning models, and you do not need to take any action.
