@@ -10,7 +10,7 @@ After the container runs, open the web interface of Protocol Gateway, check the 
 
 The web interface answers on port 80 (HTTP) and 443 (HTTPS) of the device. On a trusted network, open `http://<device-ip>`.
 
-To reach it from {{< product-c8y-iot >}}, use Cloud Remote Access. In Device Management, open the device, click **Remote access**, and add an endpoint of type **Passthrough** with the host “127.0.0.1” and the port “443” (or “80” for HTTP). Open the endpoint with a local proxy, such as the go-c8y-cli. For details, see [Setting up Cloud Remote Access](https://cumulocity.com/docs/cloud-remote-access/setting-up-cloud-remote-access/).
+To reach it from {{< product-c8y-iot >}}, use Cloud Remote Access. In Device Management, open the device, click **Remote access**, and add an endpoint of type **Passthrough** with the host “127.0.0.1” and the port “443” (or “80” for HTTP). Open the endpoint with a local proxy, such as the go-c8y-cli. For details, see [Setting up Cloud Remote Access](/cloud-remote-access/setting-up-cloud-remote-access/).
 
 ![Remote access endpoint](/images/device-protocols/protocol-gateway/remote-access-endpoint.png)
 

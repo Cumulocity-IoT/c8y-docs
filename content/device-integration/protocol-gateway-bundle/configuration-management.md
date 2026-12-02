@@ -15,7 +15,7 @@ The thin-edge.io configuration plugin retrieves and replaces files on the device
 
 ![Configuration tab](/images/device-protocols/protocol-gateway/configuration-tab.png)
 
-You change the Protocol Gateway configuration with the standard file-based configuration management of {{< product-c8y-iot >}}, as described in [Managing configurations](https://cumulocity.com/docs/device-management-application/managing-device-data/#managing-configurations), and then restart Protocol Gateway from the **Services** tab, because the container reads the file only at start.
+You change the Protocol Gateway configuration with the standard file-based configuration management of {{< product-c8y-iot >}}, as described in [Managing configurations](/device-management-application/managing-device-data/#managing-configurations), and then restart Protocol Gateway from the **Services** tab, because the container reads the file only at start.
 
 ### To deploy the same configuration to many devices {#to-deploy-the-same-configuration-to-many-devices}
 

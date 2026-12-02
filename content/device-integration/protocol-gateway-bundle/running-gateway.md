@@ -6,7 +6,7 @@ layout: redirect
 
 ### To install Protocol Gateway from Cumulocity {#to-install-protocol-gateway-from-cumulocity}
 
-1. In the Device Management application, go to **Management > Software repository** and click **Add software**.
+1. In the Device Management application, go to **Management > Software repository** and click **Add software**. For details, see [Managing software](/device-management-application/managing-device-data/#managing-software).
 2. Enter a **Name**, for example “protocol-gateway”, and set **Software type** to “container-group”. If you use device type filters, select the filter of your devices.
 
    {{< c8y-admon-important >}}
@@ -23,7 +23,7 @@ layout: redirect
 The installation is complete when the operation shows the status `successful`. If it fails, see [Troubleshooting](/device-integration/protocol-gateway/#troubleshooting).
 
 {{< c8y-admon-info >}}
-The **Services** tab of the device lists Protocol Gateway. Click the restart icon of the service to restart Protocol Gateway, or open its menu to start or stop it. These commands need thin-edge.io 2.1.0 or later.
+The [**Services**](/device-management-application/viewing-device-details/#services) tab of the device lists Protocol Gateway. Click the restart icon of the service to restart Protocol Gateway, or open its menu to start or stop it. These commands need thin-edge.io 2.1.0 or later.
 {{< /c8y-admon-info >}}
 
 ### To update Protocol Gateway {#to-update-protocol-gateway}

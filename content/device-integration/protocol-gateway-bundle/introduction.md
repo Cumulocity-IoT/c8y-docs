@@ -8,7 +8,7 @@ Industrial machines speak many vendor-specific protocols. Protocol Gateway reads
 
 You configure data sources, tags, and events in a graphical user interface (GUI). Protocol Gateway exchanges the data locally with the thin-edge.io framework through MQTT. thin-edge.io buffers and transforms the data for {{< product-c8y-iot >}}.
 
-Protocol Gateway is managed through thin-edge.io, which runs on the same device. thin-edge.io connects the device to your {{< product-c8y-iot >}} tenant, installs and updates Protocol Gateway as a software item, and manages its configuration files. For details, see [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge).
+Protocol Gateway is managed through thin-edge.io, which runs on the same device. thin-edge.io connects the device to your {{< product-c8y-iot >}} tenant, installs and updates Protocol Gateway as a software item, and manages its configuration files. For details, see [Device integration using thin-edge.io](/thin-edge/thin-edge/).
 
 ![Protocol Gateway architecture](/images/device-protocols/protocol-gateway/architecture.svg)
 
@@ -58,7 +58,7 @@ Protocol Gateway requires a license. One license supports up to 64 data source c
 
 - A device that runs Linux with an arm64, x86_64, or 32-bit ARM (armv7) processor and at least 1 GB of free RAM.
 - Docker Engine and Docker Compose on the device. See the [Docker documentation](https://docs.docker.com/engine/install/).
-- thin-edge.io on the device, connected to your tenant. See [Device integration using thin-edge.io](https://cumulocity.com/docs/thin-edge/thin-edge) and the [thin-edge.io installation guide](https://thin-edge.github.io/thin-edge.io/install/).
+- thin-edge.io on the device, connected to your tenant. See [Device integration using thin-edge.io](/thin-edge/thin-edge/) and the [thin-edge.io installation guide](https://thin-edge.github.io/thin-edge.io/install/).
 - The thin-edge.io container plugin on the device. See the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin).
 - A Protocol Gateway license, listed as “Protocol Gateway” in the {{< product-c8y-iot >}} product catalog. For a license, contact your {{< company-c8y >}} sales representative. A production license needs the license management server CodeMeter Runtime on the device or on another computer in your network. See [To set up the license management server](/device-integration/protocol-gateway/#to-set-up-the-license-management-server).
 - For remote access to the web interface, the Cloud Remote Access microservice on your tenant.
