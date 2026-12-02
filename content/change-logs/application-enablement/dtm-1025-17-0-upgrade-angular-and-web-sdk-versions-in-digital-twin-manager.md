@@ -1,6 +1,6 @@
 ---
 date: "2026-11-19"
-title: "Upgrade angular and web SDK versions in Digital Twin Manager"
+title: "Upgrade Angular and Web SDK versions in Digital Twin Manager"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-QHu1GdukP"
