@@ -1,5 +1,5 @@
 ---
-date: ""
+date: "2026-11-19"
 title: "Read-only property assignedChildrenCount is now ignored in REST request bodies"
 product_area: "Application enablement & solutions"
 change_type:
