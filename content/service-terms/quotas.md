@@ -130,14 +130,14 @@ See also the [Cloud Remote Access service-level agreement](/service-terms/servic
 
 #### AI Workbench
 
-| Quota                                                                                   | Type |       Value |
-| --------------------------------------------------------------------------------------- | ---- | ----------: |
-| [Runtime of a code mode run](/ai/ai-workbench/#security-and-limits)                     | Hard | 120 seconds |
-| [CPU time of a code mode run](/ai/ai-workbench/#security-and-limits)                    | Hard |  50 seconds |
-| [Memory of a code mode run](/ai/ai-workbench/#security-and-limits)                      | Hard |       24 MB |
-| [API and discovery calls per code mode run](/ai/ai-workbench/#security-and-limits)      | Hard |         200 |
-| Duration of a single REST API call from code mode                                       | Hard |  30 seconds |
-| Duration of a single MCP request from code mode                                         | Hard |  30 seconds |
+| Quota                                                                              | Type |           Value |
+| ---------------------------------------------------------------------------------- | ---- | --------------: |
+| [Runtime of a code mode run](/ai/ai-workbench/#security-and-limits)                | Hard |     120 seconds |
+| [CPU time of a code mode run](/ai/ai-workbench/#security-and-limits)               | Hard | 50 milliseconds |
+| [Memory of a code mode run](/ai/ai-workbench/#security-and-limits)                 | Hard |           24 MB |
+| [API and discovery calls per code mode run](/ai/ai-workbench/#security-and-limits) | Hard |             200 |
+| Duration of a single REST API call from code mode                                  | Hard |      30 seconds |
+| Duration of a single MCP request from code mode                                    | Hard |      30 seconds |
 
 See also the [AI Agent Manager and AI Workbench service-level agreement](/service-terms/service-level/#ai-agents-sla).
 
