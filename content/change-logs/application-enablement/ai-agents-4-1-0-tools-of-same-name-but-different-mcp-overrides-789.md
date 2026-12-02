@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-11-30'
   - label: jp.cumulocity.com
     date: '2026-11-30'
+  - label: us.cumulocity.com
+    date: '2026-12-01'
+  - label: cumulocity.com
+    date: '2026-12-01'
 ---
 If two MCP servers provided a tool with the same name, one tool replaced the other and agents could use only one of them. Tools from MCP servers other than `cumulocity-default` now carry the server name as a prefix, in the form `{server}__{tool}`, so both tools stay available. Tools from the `cumulocity-default` server keep their names. If two tool names still collide after the prefix is added, the request fails with HTTP status 400.
 
