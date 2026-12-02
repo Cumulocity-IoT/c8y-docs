@@ -1,5 +1,5 @@
 ---
-weight: 60
+weight: 55
 title: Calculation
 layout: redirect
 ---
@@ -61,11 +61,6 @@ This category contains the following blocks:
 <tr>
 <td><a href="#limit">Limit</a></td>
 <td><span>Outputs a value that is kept within the defined upper and lower limits.</span>
-</td>
-</tr>
-<tr>
-<td><a href="#onnx">ONNX</a></td>
-<td><span>Executes an ONNX model with named inputs and outputs.</span>
 </td>
 </tr>
 <tr>
@@ -1088,99 +1083,6 @@ This category contains the following blocks:
 <td><span>The input value, if it is within the limits defined by the Lower Limit and Upper Limit parameters. If the input value exceeds one of the limit parameters, it is set to the value of that parameter.</span>
 </td>
 <td><span>float</span>
-</td>
-</tr>
-</tbody>
-</table>
-
-
-### ONNX
-
-`apama.analyticsbuilder.blocks.ONNX`
-
-<p>Executes an ONNX model with named inputs and outputs.</p>
-<p><b>This block is currently in public preview and may be subject to change.</b></p>
-<p>The input pulse must contain a properties dictionary where keys are the ONNX input names and values are scalars (float, integer, boolean, string) or tensors (nested sequences of those types).</p>
-<p>The output pulse contains a properties dictionary where keys are the ONNX output names and values are scalars or tensors matching the model's output schema.</p>
-<p>If the model execution fails, the output properties will contain a single "error" property with the error message.</p>
-
-
-#### Parameters {#onnx-parameters}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 50%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-<col style="width: 10%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-<th scope="col">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">ONNX model name</th>
-<td><span>The name of the ONNX model to run, which must include one of the following file extensions: <ul> <li><b>.onnx</b> - for a standalone ONNX model file (for example, <tt>MyModel.onnx</tt>).</li> <li><b>.zip</b> - for a zip archive containing an ONNX model of the same base name (for example, <tt>MyModel.zip</tt> containing <tt>MyModel.onnx</tt>). Useful when the model requires additional files alongside the <tt>.onnx</tt> file.</li> </ul> The model/zip must be deployed to the platform's Files repository under this name.</span>
-</td>
-<td><span>string</span>
-</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-
-#### Input Port Details {#onnx-inputs}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 60%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Model Inputs</th>
-<td><span>Input pulse containing properties dictionary with named ONNX inputs.</span>
-</td>
-<td><span>pulse</span>
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Output Port Details {#onnx-outputs}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 60%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Model Outputs</th>
-<td><span>Output pulse containing properties dictionary with named ONNX outputs. Each output property value is either a scalar (float, integer, boolean, string) or a tensor (nested sequences of those types). If the model execution fails, the output properties will contain a single "error" property with the error message.</span>
-</td>
-<td><span>pulse</span>
 </td>
 </tr>
 </tbody>
