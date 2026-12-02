@@ -161,7 +161,7 @@ Use `expectedDeviceCreation` to test the `onDeviceCreate` function of a rule. A 
 
 To write `expectedOutput` and `expectedDeviceCreation` from what the rule currently does, run `npm run test -- --update-expected` in the [template repository](https://github.com/Cumulocity-IoT/data-preparation-rules-template). Review the changes before you commit them.
 
-Within each test, the later inputs treat an object that an earlier input creates as existing. The test does not call `onDeviceCreate` for those external IDs again. Each test starts as though no external ID in its outputs is registered, though it assumes that every parent named by an ID or a group path already exists. It does not check the `owner` of an object.
+Within each test, the later inputs treat an object that an earlier input creates as existing. The test does not call `onDeviceCreate` for those external IDs again. Each test starts as though no object `onDeviceCreate` returns exists yet, though it assumes that parents that it does not return, but names by an ID or a group path, already exist. It does not check the `owner` of an object.
 
 `expectedDeviceCreation` has the following fields:
 

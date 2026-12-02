@@ -113,7 +113,7 @@ If the rule has an `onDeviceCreate` function, a summary of the devices, assets, 
 1. Click the summary to show the objects as a tree.
 2. Click an object to see its details and parents.
 
-The test treats every external ID as missing, so it shows what `onDeviceCreate` creates for a new device. The test does not create anything in the platform.
+The test does not create anything in the platform. Each test starts as though no object `onDeviceCreate` returns exists yet, though it assumes that parents that it does not return, but names by an ID or a group path, already exist. Within each test, the later messages treat an object that an earlier message creates as existing.
 
 If `onDeviceCreate` returns `[]`, no device is created for this message and the message is discarded. If `onDeviceCreate` throws an error or returns an invalid result, an error appears for each external ID that it cannot create.
 
