@@ -14,16 +14,6 @@ build_artifact:
 ticket: "CTM-3339"
 version: "1025.17.0"
 ---
-The `assignedChildrenCount` property on assets was documented as
-read-only in the API specification but was still accepted from request
-bodies at runtime, potentially causing performance issues. The Asset API
-now ignores this property when received in requests while continuing to
-include it in responses, aligning runtime behavior with the documented
-API contract.
+The `assignedChildrenCount` property on assets is documented as read-only in the Asset API specification but was still accepted from request bodies at runtime, potentially causing performance issues. The Asset API now ignores this property when received in requests while continuing to include it in responses, aligning runtime behavior with the documented API contract.
 
-If your applications currently send the `assignedChildrenCount` field
-when creating or updating assets, your requests continue to work without
-modification. The field is silently ignored rather than processed, which
-prevents unnecessary performance overhead. Your existing installations
-and applications are not affected by this change, as it only prevents
-the malformed requests from impacting system performance.
+If your applications currently send the `assignedChildrenCount` field when creating or updating assets, your requests continue to work without modification. The field is silently ignored rather than processed, which prevents unnecessary performance overhead. Your existing installations and applications are not affected by this change, as it only prevents the malformed requests from impacting system performance.
