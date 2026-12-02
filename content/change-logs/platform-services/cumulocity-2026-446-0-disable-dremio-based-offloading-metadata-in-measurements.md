@@ -1,5 +1,5 @@
 ---
-date:
+date: '2026-12-01'
 title: Option to disable Dremio-based offloading metadata in measurements
 product_area: Platform services
 change_type:
@@ -13,6 +13,17 @@ build_artifact:
     label: cumulocity
 ticket: MTM-68887
 version: 2026.446.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-01'
+  - label: apj.cumulocity.com
+    date: '2026-12-02'
+  - label: jp.cumulocity.com
+    date: '2026-12-02'
+  - label: us.cumulocity.com
+    date: '2026-12-02'
+  - label: cumulocity.com
+    date: '2026-12-02'
 ---
 {{< c8y-admon-preview >}}
 This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.
