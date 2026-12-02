@@ -533,7 +533,7 @@ The same rule applies to fragment (table) names and to a number in the first pos
 }
 ```
 
-**Required value missing**: A record has no value for a required column, for example the `source` of an alarm. The service stores no row for such a record. It writes the whole record to the trash table, and the `path` column names the missing column. The latest data tables have no trash table. The service skips the record there and raises only the alarm.
+**Required value missing**: A record has no value for a required column. The service stores no row for such a record. It writes the whole record to the `cdc_rejected.trash` table, and the `path` column holds the missing column. The latest data tables have no trash table. The service skips the record there and raises only the alarm.
 
 **Size exceeded**: Data exceeding the maximum permissible size of 32,768 characters for a string field or the maximum size of a list field (128 elements).
 
