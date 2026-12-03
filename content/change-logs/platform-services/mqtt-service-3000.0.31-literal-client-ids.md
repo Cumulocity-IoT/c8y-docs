@@ -1,5 +1,5 @@
 ---
-date: 
+date: 2027-01-08
 title: MQTT Service treats client IDs as literal strings
 change_type:
   - value: change-3BQrQ6adS

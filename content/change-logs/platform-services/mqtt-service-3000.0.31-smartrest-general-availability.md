@@ -1,5 +1,5 @@
 ---
-date: 
+date: 2027-01-08
 title: Core MQTT device support in the MQTT Service is now generally available
 change_type:
   - value: change-inv-3bw8e
