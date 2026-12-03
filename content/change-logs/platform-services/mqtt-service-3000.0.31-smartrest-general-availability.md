@@ -22,6 +22,6 @@ The following changes have been made since the Public Preview:
 * Devices may be disconnected in certain circumstances. See [Device disconnection](/device-integration/mqtt-service/#core-mqtt-device-disconnection) for details.
 * [Connection monitoring](/device-integration/fragment-library/#connection-monitoring) is supported, so the connection status of devices connected to the MQTT Service is updated.
 * Operation delivery to devices is tracked.
-* Client IDs are treated as literal strings, and devices previously registered through Core MQTT keep working with the same client ID. See [Client identifiers](/device-integration/mqtt-service/#core-mqtt-client-ids) for details.
+* Client IDs are treated as literal strings, with backward compatibility for devices previously registered through Core MQTT. See [Client identifiers](/device-integration/mqtt-service/#core-mqtt-client-ids) for details.
 
 See [Core MQTT device support](/device-integration/mqtt-service/#core-mqtt-support) for details of the remaining differences compared to connecting devices directly to the {{< product-c8y-iot >}} core.
