@@ -287,6 +287,8 @@ As a result, a default SmartREST template cannot be set through the client ID.
 For backward compatibility, devices that were previously registered through Core MQTT continue to work when they connect to the MQTT Service with the same client ID, with or without the `d:` prefix.
 For example, a device registered through Core MQTT with the client ID `d:myDevice` is recognized as the same device when it connects to the MQTT Service as either `d:myDevice` or `myDevice`.
 The device keeps its identity, history, and child devices, and needs no configuration changes.
+The exception is a default SmartREST template set through the client ID, which is not supported by the MQTT Service.
+Devices must set the template ID explicitly in the topic name instead.
 
 Note that after a device has connected through the MQTT Service, it must keep using the same client ID.
 If it switches between the forms with and without the `d:` prefix, it may not receive its operations.

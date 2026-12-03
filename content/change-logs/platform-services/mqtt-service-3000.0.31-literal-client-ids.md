@@ -17,12 +17,13 @@ version: 3000.0.31
 
 The MQTT Service treats the client ID as a literal string, exactly as the device sends it in the MQTT `CONNECT` packet.
 The structured [client identifiers](/device-integration/mqtt/#mqtt-clientid) of Core MQTT are not supported.
-For example, a new device that connects with the client ID `d:myDevice:myTemplate` is registered as `d:myDevice:myTemplate`, and `myTemplate` is not used as its default SmartREST template.
+For example, a new device that connects with the client ID `d:myDevice:myTemplate` is registered as `d:myDevice:myTemplate`, not as `myDevice`.
 
 For backward compatibility, devices previously registered through Core MQTT continue to work when they connect to the MQTT Service with the same client ID, with or without the `d:` prefix.
 They keep their identity, history, and child devices, and need no configuration changes.
+The exception is a default SmartREST template set through the client ID, which is not supported by the MQTT Service.
+Devices must set the template ID explicitly in the topic name instead.
 
-When working with the MQTT Service, use the full client ID exactly as the device sends it, including any `d:` prefix.
-This is required for new devices and recommended for devices migrated from Core MQTT.
+We recommend always using the literal client ID, including any `d:` prefix, when working with the MQTT Service.
 
 See [Client identifiers](/device-integration/mqtt-service/#core-mqtt-client-ids) for details.
