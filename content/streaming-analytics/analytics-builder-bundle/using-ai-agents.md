@@ -18,7 +18,7 @@ The agent, its system prompt, its tools, and the LLM provider are configured in 
 
 ### Prerequisites {#ai-agents-prerequisites}
 
-- Your tenant has the AI Acceleration bundle. The block and its sample are shown only for tenants that have the bundle.
+- AI agent capabilities have been activated for your tenant. The block and its sample are shown only for such tenants.
 - The AI Agent Manager is available in your tenant, with a configured LLM provider. See [Getting started by configuring a model](/ai/aim-introduction/#getting-started-by-configuring-a-global-provider).
 - The agent that you want to call exists in the AI Agent Manager, or is the [sample agent](#ai-agents-sample-agents). The agent must have an LLM provider. See [Agents](/ai/agents/#ai-agent-list).
 - The agent is a text agent, or an object agent that has a schema. See [Text agents](/ai/agents/#text-agents) and [Object agents](/ai/agents/#object-agents).
@@ -267,6 +267,6 @@ The block was released in Public Preview before it became generally available. A
 - The block has the **Error** output in addition to the **Result** output. For an object agent, `result` is a pulse with the fields of the reply as properties.
 - The block fails visibly. Problems that persist stop the model, and temporary problems come out of the **Error** output. In the preview, the block wrote a warning to the log and sent no output.
 - The block limits the cost. It makes one call at a time for each device, has a time limit, does not retry, and makes no calls in simulation mode.
-- The block is shown only for tenants that have the AI Acceleration bundle, and it is in the **AI/ML** section of the palette instead of the **Calculation** section.
+- The block is shown only for tenants for which AI agent capabilities have been activated, and it is in the **AI/ML** section of the palette instead of the **Calculation** section.
 
 A model that has only the first input wired and no `{{inputs[n]}}` placeholders continues to work.
