@@ -12,4 +12,3 @@ For further documentation on using the MQTT Service generally, see [MQTT Service
 
 Some specific EPL Apps notes:
 - You do not need to add any bundles.
-- To use the `BASE64_FORMAT`, you need to [create and upload a custom extension](/streaming-analytics/analytics-builder/#creating-your-own-blocks) to parse the binary data. 
