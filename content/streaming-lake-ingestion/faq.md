@@ -49,6 +49,10 @@ If the data was changed and it is not visible, check the [Active alarms](/stream
 
 After you delete a device, {{< product-c8y-iot >}} removes it from the operational store. The device remains visible in the historical data in the lakehouse for long-term reporting.
 
+### I see a measurement or event in the lakehouse but not in the operational store {#data-not-in-operational-store}
+
+Streaming Lake Ingestion receives the same data as Streaming Analytics, in all [processing modes](https://{{< domain-c8y >}}/api/core/#section/REST-implementation/HTTP-usage). The operational store does not store data sent with the TRANSIENT or CEP processing mode, but Streaming Lake Ingestion stores this data in the lakehouse.
+
 ### I see a device in `latest_inventory` but not in `cdc_inventory` {#latest-inventory-not-in-cdc}
 
 This is expected. The service fills the `latest_inventory` tables with all managed objects that exist when your tenant subscribes. The `cdc_inventory` tables record only the changes after the subscription.

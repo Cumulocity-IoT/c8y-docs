@@ -44,7 +44,7 @@ See also [Preview features](/service-terms/previews/) in the documentation.
 
 ### Processing mode {#processing-mode}
 
-The processing mode is a mechanism that allows clients to control how {{< product-c8y-iot >}} handles incoming data ([measurements](#measurement) and [events](#event)) with respect to data persistence and real-time processing. Modes include: PERSISTENT (default), TRANSIENT (process, don't store), QUIESCENT (store, suppress notifications), and CEP (process transiently, suppress notifications).  
+The processing mode is a mechanism that allows clients to control how {{< product-c8y-iot >}} handles incoming data ([measurements](#measurement) and [events](#event)) with respect to data persistence and real-time processing. Modes include: PERSISTENT (default), TRANSIENT (process, do not store in the operational store), QUIESCENT (store, suppress notifications), and CEP (process, do not store in the operational store, suppress notifications). In all modes, [Streaming Lake Ingestion](#streaming-lake-ingestion) stores the data in the [lakehouse](#lakehouse).  
 
 {{< c8y-details title="Developer details" >}}
 For REST, the processing mode is specified using the `X-Cumulocity-Processing-Mode` HTTP header. For MQTT, specific topics are used (s/, t/, q/, c/) to specify the processing mode.

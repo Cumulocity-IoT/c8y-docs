@@ -21,7 +21,7 @@ The **Messaging Service** is the platform's internal messaging backbone, powered
 
 **Data Preparation** turns the device-specific messages from the MQTT Service into {{< product-c8y-iot >}}'s [domain model](/concepts/domain-model/). It does this with a **[smart function](/concepts/smart-function-concept/)** — or a custom **microservice** for more complex cases — and can also normalize, enrich, or filter the data before storing it.
 
-The **core** is the heart of the platform, where all paths converge. It holds data in the operational store and serves the live state of the system — inventory, measurements, events, alarms, and operations — through its APIs. This is the system of record for current and recent data.
+The **core** is the heart of the platform, where all paths converge. It holds data in the operational store and serves the live state of the system — inventory, measurements, events, alarms, and operations — through its APIs. This is the system of record for current and recent data. For data sent with the TRANSIENT or CEP [processing mode](/glossary/#processing-mode), the core skips the operational store but still passes the data on to Streaming Analytics and lake ingestion.
 
 A second, application-side **Messaging Service** makes data in the core available to everything that consumes it: applications, streaming analytics, and ingestion into the lakehouse. This second decoupling lets read-side consumers scale independently of ingestion.
 
