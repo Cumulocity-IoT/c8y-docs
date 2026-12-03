@@ -14,7 +14,7 @@ Protocol Gateway is managed through thin-edge.io, which runs on the same device.
 
 The numbers in the diagram show the data path:
 
-1. **Read.** The protocol adapter of Protocol Gateway exchanges data with the machines over their OT protocols and stores the values as tags.
+1. **Read.** The protocol adapter of Protocol Gateway exchanges data with the machines over their operational technology (OT) protocols and stores the values as tags.
 2. **Publish.** An event with a **Send MQTT** action publishes the values through the MQTT client to the local MQTT broker.
 3. **Convert.** The {{< product-c8y-iot >}} mapper of thin-edge.io converts the message into a measurement of the child device.
 4. **Forward.** The bridge forwards the measurement to {{< product-c8y-iot >}}. The local MQTT connection stays on the device, and thin-edge.io secures the connection to {{< product-c8y-iot >}} with TLS.
@@ -25,14 +25,23 @@ Protocol Gateway connects to a wide range of industrial devices, from PLCs and C
 
 **Vendor-specific protocols**
 
-| Device type | Vendors and product families |
-|-------------|------------------------------|
-| PLCs | Mitsubishi Electric MELSEC (iQ-R, iQ-F, Q, L, FX), Siemens SIMATIC (S7-1500, S7-1200, S7-400, S7-300, S7-200), Rockwell Automation (ControlLogix, CompactLogix, GuardLogix, Micro800, MicroLogix, SLC500), OMRON SYSMAC (NX, NJ, CJ, CS, CP), Yokogawa (e-RT3, FA-M3), Keyence KV, Panasonic FP, Fuji Electric MICREX, Hitachi (HX, EH150), JTEKT TOYOPUC, Toshiba (nv, V, PROSEC T), Yaskawa MP, Delta (AH500, DVP), IDEC MicroSmart, Koyo, Sharp, GE 90-30, CODESYS-based controllers |
-| CNC machines and machine tools | FANUC, Mitsubishi Electric, Shibaura Machine, Mazak |
-| Motion and robot controllers | Yamaha, IAI, Sanyo Denki |
-| Remote I/O | WAGO, Phoenix Contact, Anywire, MG, MTT, Comtrol |
-| Meters, recorders, and controllers | Azbil, Yokogawa, Eurotherm, RKC Instrument, Chino, Graphtec, Hioki, Mitutoyo, Panasonic, Mitsubishi Electric |
-| Other devices | Hakko MONITOUCH display panels, Cognex In-Sight vision sensors, MOXA network switches, and sensors from vendors such as OMRON, ifm, and Murata |
+<table>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr><th align="left">Device type</th><th align="left">Vendors and product families</th></tr>
+</thead>
+<tbody>
+<tr><td>PLCs</td><td>Mitsubishi Electric MELSEC (iQ-R, iQ-F, Q, L, FX), Siemens SIMATIC (S7-1500, S7-1200, S7-400, S7-300, S7-200), Rockwell Automation (ControlLogix, CompactLogix, GuardLogix, Micro800, MicroLogix, SLC500), OMRON SYSMAC (NX, NJ, CJ, CS, CP), Yokogawa (e-RT3, FA-M3), Keyence KV, Panasonic FP, Fuji Electric MICREX, Hitachi (HX, EH150), JTEKT TOYOPUC, Toshiba (nv, V, PROSEC T), Yaskawa MP, Delta (AH500, DVP), IDEC MicroSmart, Koyo, Sharp, GE 90-30, CODESYS-based controllers</td></tr>
+<tr><td>CNC machines and machine tools</td><td>FANUC, Mitsubishi Electric, Shibaura Machine, Mazak</td></tr>
+<tr><td>Motion and robot controllers</td><td>Yamaha, IAI, Sanyo Denki</td></tr>
+<tr><td>Remote I/O</td><td>WAGO, Phoenix Contact, Anywire, MG, MTT, Comtrol</td></tr>
+<tr><td>Meters, recorders, and controllers</td><td>Azbil, Yokogawa, Eurotherm, RKC Instrument, Chino, Graphtec, Hioki, Mitutoyo, Panasonic, Mitsubishi Electric</td></tr>
+<tr><td>Other devices</td><td>Hakko MONITOUCH display panels, Cognex In-Sight vision sensors, MOXA network switches, and sensors from vendors such as OMRON, ifm, and Murata</td></tr>
+</tbody>
+</table>
 
 **Standardized protocols**
 

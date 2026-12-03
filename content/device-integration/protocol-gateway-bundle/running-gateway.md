@@ -20,7 +20,7 @@ layout: redirect
 
    ![Install the software item](/images/device-protocols/protocol-gateway/software-install.png)
 
-The installation is complete when the operation shows the status `successful`. If it fails, see [Troubleshooting](/device-integration/protocol-gateway/#troubleshooting).
+The installation is complete when the operation shows the status `successful`. If it fails, refer to [Troubleshooting](/device-integration/protocol-gateway/#troubleshooting).
 
 {{< c8y-admon-info >}}
 The [**Services**](/device-management-application/viewing-device-details/#services) tab of the device lists Protocol Gateway. Click the restart icon of the service to restart Protocol Gateway, or open its menu to start or stop it. These commands need thin-edge.io 2.1.0 or later.

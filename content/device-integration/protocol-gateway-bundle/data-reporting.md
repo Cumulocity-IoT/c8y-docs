@@ -8,8 +8,8 @@ An event sends the tag values to thin-edge.io. An event consists of a trigger an
 
 ### To send tag values with an event {#to-send-tag-values-with-an-event}
 
-1. Open **Event**, click the plus, click **Event**, and enter a name, for example “send-plc01”.
-2. On the **Trigger** page, add a trigger of type **Cycle**. Enter **Cycle(msec)** in milliseconds. The value “10000” sends a message every 10 seconds.
+1. Open **Event**, click the plus button at the top right, click **Event**, and enter a name, for example “send-plc01”.
+2. On the **Trigger** page, add a trigger of type **Cycle**. Enter **cycle (msec)** in milliseconds. The value “10000” sends a message every 10 seconds.
 
    ![Cycle trigger](/images/device-protocols/protocol-gateway/gateway-event-trigger.png)
 
@@ -28,7 +28,7 @@ An event sends the tag values to thin-edge.io. An event consists of a trigger an
    {"simulator": {"sine_wave": <%=@tv("plc01.temperature")%>}}
    ```
 
-   To insert the macro, click the tag symbol in the editor and select the data source and the tag. The macro format is `<%=@tv("<data source>.<tag>")%>`.
+   To insert the macro, click the tag icon in the editor and select the data source and the tag. The macro format is `<%=@tv("<data source>.<tag>")%>`.
 
    ![Message payload](/images/device-protocols/protocol-gateway/gateway-event-payload.png)
 
@@ -51,7 +51,7 @@ Use one topic for each machine, so that each machine becomes its own child devic
 
 ### To monitor measurements {#to-monitor-measurements}
 
-In Device Management, open the thin-edge.io device and click **Child devices**. The device *plc01* appears within a few seconds of the first message. Open *plc01* and click **Measurements**. The series `sine_wave` of the fragment `simulator` shows a new value every 10 seconds.
+In the Device Management application, click **Devices** > **All devices**, open the thin-edge.io device, and open the **Child devices** tab. The device *plc01* appears within a few seconds of the first message. Open *plc01* and click **Measurements**. The series `sine_wave` of the fragment `simulator` shows a new value every 10 seconds.
 
 ![Measurements](/images/device-protocols/protocol-gateway/measurements.png)
 
@@ -61,7 +61,7 @@ The measurement carries the time at which thin-edge.io received the message. If 
 
 thin-edge.io creates the child device with a name only. To give every machine the type `ProtocolGateway`, add a registration event:
 
-1. Open **Event**, click the plus, click **Event**, and enter the name “register-plc01”.
+1. Open **Event**, click the plus button, click **Event**, and enter the name “register-plc01”.
 2. Add a trigger of type **Cycle** with **Cycle(msec)** “3600000”, and enable **Force Initial Activating**. The event runs when Protocol Gateway starts and then every hour.
 3. Add an action of type **Send MQTT** and set:
    - **Destination server:** “thin-edge”
@@ -76,6 +76,6 @@ thin-edge.io creates the child device with a name only. To give every machine th
 
 The registration topic has 2 slashes after the device name. For each additional machine, add an action with its own topic and name. For the message format, see the [thin-edge.io MQTT API](https://thin-edge.github.io/thin-edge.io/references/mqtt-api/).
 
-In Device Management, open *plc01* and click **Info**. **Type** shows `ProtocolGateway`.
+In the Device Management application, click **Devices** > **All devices**, open *plc01*, and open its **Info** tab. **Type** shows `ProtocolGateway`.
 
 ![Child device information](/images/device-protocols/protocol-gateway/child-device-info.png)

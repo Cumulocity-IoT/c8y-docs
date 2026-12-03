@@ -8,10 +8,10 @@ A data source represents a machine, such as a PLC. You define the data source an
 
 ### To add a data source {#to-add-a-data-source}
 
-1. Open **Data source** and click the large plus button.
+1. Open **Data source** and click the plus button at the top right.
 2. Enter the name “plc01”, select **MODBUS Ethernet**, and click the check mark. The check mark stays disabled until you enter a name.
 3. Click the cog wheel of “plc01”, enter the IP address of the PLC, and click the check mark.
-4. Open **Tag**, click the green plus, click **Tag**, enter the name “temperature” and the register address of the value in the PLC, and click the check mark.
+4. Open **Tag**, click the plus button, click **Tag**, enter the name “temperature” and the register address of the value in the PLC, and click the check mark.
 5. Click **Save**, and start the data source with the play button.
 
 ![Data source](/images/device-protocols/protocol-gateway/gateway-datasource.png)
