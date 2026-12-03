@@ -1,18 +1,29 @@
 ---
-date: 
-title: "Data Preparation: capture the console output of a rule in the background"
-product_area: "Device management & connectivity"
+date: '2026-10-22'
+title: 'Data Preparation: capture the console output of a rule in the background'
+product_area: Device management & connectivity
 change_type:
-  - value: "change-QHu1GdukP"
-    label: "Feature"
+  - value: change-QHu1GdukP
+    label: Feature
 component:
-  - value: "component-dPrp1xK9z"
-    label: "Data Preparation"
+  - value: component-dPrp1xK9z
+    label: Data Preparation
 build_artifact:
-  - value: "tc-KXXmo2SUR"
-    label: "apama-in-c8y"
-ticket: "PAB-5357"
-version: "27.276.0"
+  - value: tc-KXXmo2SUR
+    label: apama-in-c8y
+ticket: PAB-5357
+version: 27.276.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-11-24'
+  - label: apj.cumulocity.com
+    date: '2026-11-24'
+  - label: jp.cumulocity.com
+    date: '2026-11-24'
+  - label: us.cumulocity.com
+    date: '2026-11-24'
+  - label: cumulocity.com
+    date: '2026-11-24'
 ---
 {{< c8y-admon-preview >}}
 This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.
