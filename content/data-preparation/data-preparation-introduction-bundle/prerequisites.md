@@ -26,6 +26,6 @@ We recommend using Anthropic `claude-haiku-5-5` as the provider for optimal resu
 
 ### Availability {#availability}
 
-Data Preparation is available in tenants for which AI Agent Capabilities have been activated.
+Data Preparation is available in tenants for which AI agent capabilities have been activated.
 
-**TODO: confirm how AI Agent Capabilities are activated for a tenant and describe it here.**
+**TODO: confirm how AI agent capabilities are activated for a tenant and describe it here.**
