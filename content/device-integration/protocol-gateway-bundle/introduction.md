@@ -54,7 +54,7 @@ Protocol Gateway connects to a wide range of industrial devices, from PLCs and C
 | DPRNT (serial) | CNC machines from FANUC and Mitsubishi Electric in metalworking and contract machining | Worldwide |
 | BACnet/IP | HVAC controllers, chillers, lighting, and access control in commercial buildings, hospitals, campuses, and data centers | North America, the Middle East, and Asia-Pacific. In Europe, alongside KNX |
 | IEC 61850 MMS | Protection relays, bay controllers, and other IEDs in substations, transmission and distribution grids, and power plants | Europe, China, India, Latin America, and the Middle East |
-| DNP3 | RTUs and IEDs in electric power and grid utilities, water and wastewater treatment, oil and gas pipelines, and renewable energy and battery storage | North America (widespread in electric utilities), Australia, and South Africa |
+| DNP3 | RTUs and IEDs in electric power and grid utilities, water and wastewater treatment, oil and gas pipelines, and renewable energy and battery storage | North America, Australia, and South Africa |
 | Digital and analog I/O | Sensors, switches, signal lamps, and older machines without a network interface, in any industry | Worldwide |
 | Serial user protocol | Scales, barcode readers, and instruments with a custom ASCII protocol that you define | Worldwide |
 | Bluetooth beacons | Bluetooth tags on workers, tools, and carts for location data in factories and warehouses | Worldwide |
