@@ -24,7 +24,7 @@ Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart 
 
 ### Migrating from legacy smart rules {#migrating-from-legacy-smart-rules}
 
-There is no automatic migration. Existing legacy smart rules continue to run unchanged until their removal. To migrate a legacy smart rule, create an equivalent smart rule (NEW), and then deactivate or delete the legacy smart rule. If you need help, contact [product support](/additional-resources/contacting-support/).
+There is no automatic migration. Existing legacy smart rules continue to run unchanged until their removal. To migrate a legacy smart rule, create an equivalent smart rule (NEW), and then deactivate or delete the legacy smart rule. If you need help, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/).
 
 Most legacy rule templates have an official rule template with the same name:
 
