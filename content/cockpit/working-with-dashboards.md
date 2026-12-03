@@ -139,9 +139,11 @@ By default, Cockpit keeps a version history for each dashboard. Turn it off to k
 
 3. Click **Save**.
 
-4. If the dashboard has stored versions, click **Delete history** in the confirmation dialog.
+4. If the dashboard has stored versions, click **Delete version history** in the confirmation dialog.
 
 Cockpit deletes the stored versions permanently and no longer adds a version when you save the dashboard. To keep versions again, switch on **Keep version history** and save the dashboard.
+
+If an older Cockpit version adds versions to a dashboard while its version history is turned off, the confirmation dialog opens again the next time you save the dashboard.
 
 ### To save a dashboard that is too large {#to-save-a-dashboard-that-is-too-large}
 
