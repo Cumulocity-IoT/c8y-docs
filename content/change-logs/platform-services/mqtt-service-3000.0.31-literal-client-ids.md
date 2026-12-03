@@ -15,12 +15,6 @@ ticket: MTM-66747
 version: 3000.0.31
 ---
 
-{{< c8y-admon-caution >}}
-This change only affects the {{< product-c8y-iot >}} [MQTT Service](/device-integration/mqtt-service/) capability.
-
-The existing {{< product-c8y-iot >}} [Core MQTT](/device-integration/mqtt/) capability is **not** affected.
-{{< /c8y-admon-caution >}}
-
 The MQTT Service treats the client ID as a literal string, exactly as the device sends it in the MQTT `CONNECT` packet.
 The structured [client identifiers](/device-integration/mqtt/#mqtt-clientid) of Core MQTT are not parsed.
 For example, a new device that connects with the client ID `d:myDevice` is registered as `d:myDevice`, and a default SmartREST template cannot be set through the client ID.
