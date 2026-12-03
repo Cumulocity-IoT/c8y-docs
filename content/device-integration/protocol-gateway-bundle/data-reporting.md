@@ -17,7 +17,8 @@ An event sends the tag values to thin-edge.io. An event consists of a trigger an
    - **Destination server:** “thin-edge” (click the “...” button to select it)
    - **Topic name:** “te/device/plc01///m/simulated”
    - **Message Type:** “Text”
-   - **Message to send:** the payload below.
+
+   You enter **Message to send** in the next step.
 
    ![Send MQTT action](/images/device-protocols/protocol-gateway/gateway-event-action.png)
 
