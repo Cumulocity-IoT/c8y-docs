@@ -1,18 +1,21 @@
 ---
-date: ""
-title: "Data Preparation test files accept binary payloads as hex"
-product_area: "Device management & connectivity"
+date: '2026-12-03'
+title: Data Preparation test files accept binary payloads as hex
+product_area: Device management & connectivity
 change_type:
-  - value: "change-QHu1GdukP"
-    label: "Feature"
+  - value: change-QHu1GdukP
+    label: Feature
 component:
-  - value: "component-dPrp1xK9z"
-    label: "Data Preparation"
+  - value: component-dPrp1xK9z
+    label: Data Preparation
 build_artifact:
-  - value: "tc-KXXmo2SUR"
-    label: "apama-in-c8y"
-ticket: "PAB-5471"
-version: "27.327.0"
+  - value: tc-KXXmo2SUR
+    label: apama-in-c8y
+ticket: PAB-5471
+version: 27.327.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-03'
 ---
 {{< c8y-admon-preview >}}
 This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.
