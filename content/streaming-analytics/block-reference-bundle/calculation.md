@@ -20,7 +20,7 @@ This category contains the following blocks:
 <tbody>
 <tr>
 <td><a href="#ai-agent-prompt">AI Agent Prompt</a></td>
-<td><span>This block queries an AI Agent manager agent using its inputs and produces the agent's text response as output.</span>
+<td><span>This block calls an AI agent of the AI Agent manager once for each activation of its input, and produces the agent's reply as output.</span>
 </td>
 </tr>
 <tr>
@@ -100,7 +100,11 @@ This category contains the following blocks:
 
 `apama.analyticsbuilder.blocks.AIAgent`
 
-<p>This block queries an AI Agent manager agent using its inputs and produces the agent's text response as output.</p>
+<p>This block calls an AI agent of the AI Agent manager once for each activation of its input, and produces the agent's reply as output.</p>
+<p>The prompt is the prompt template. Its variables are replaced by the value of the input (named by the value name, which is value by default), by each property of the input, by <tt>source</tt> (the device) and by <tt>timestamp</tt> (the time of the activation, in ISO 8601 format). For example, the template <tt>Device {{source}} reported {{temperature}} at {{timestamp}}.</tt> works when the value name is <tt>temperature</tt>. A property whose name contains anything other than letters, digits and underscores is not sent. To control when the agent is called, put a Gate or a Rate Limiter in front of this block.</p>
+<p>For a text agent, the result is the reply as a string. For an object agent, it is a pulse whose properties are the fields of the reply. If a call fails for a temporary reason, such as an overloaded LLM provider, the error output has a pulse with the properties <tt>message</tt>, <tt>agentName</tt> and, where there is one, <tt>status</tt>, <tt>code</tt> and <tt>retryAfterSecs</tt>. Whether or not that output is connected, the failure is logged as a warning. A failure that persists, for example an agent that no longer exists, fails the model. A call is not repeated if it fails.</p>
+<p>Each call costs money, so the block limits them. There is one call at a time for each device, and at most 4 calls at a time for all the devices and models of the tenant. An input that arrives while a call for its device is running, or is waiting for its turn among the 4, waits, and only the latest waiting input is sent when the call ends, so the inputs that it replaces are lost and produce no result or error. A call that takes longer than the time limit after its request is sent is a failure, with the error code TIMED_OUT: the time that a call waits for its turn does not count. The time limit is 110 seconds, unless the tenant option <tt>aiAgent.timeoutSecs</tt> in the category <tt>analytics.builder</tt> sets it to a number of seconds from 1 to 110. The block makes no calls in a simulation, and then produces no output.</p>
+<p>The agent is checked when the model is activated. The model fails to activate if the AI Agent manager is not available, the agent does not exist or has no provider, the kill switch is on, an object agent has no schema, or the agent stores its own prompt, variables or messages. Tools of the agent that need approval are denied, as nobody is there to approve them.</p>
 <p><b>Warning:</b> Be careful when using block inputs, as there is a risk of prompt injection attacks. Always validate and sanitize user-provided data before passing it to AI models.</p>
 <p><b>Note:</b> This block produces its output asynchronously after the input activation completes. If you wire this output alongside outputs from other blocks into the same downstream block, they will trigger that block in separate activations rather than being processed together.</p>
 <p><b>This block is currently in public preview and may be subject to change.</b></p>
@@ -134,11 +138,20 @@ This category contains the following blocks:
 </tr>
 <tr>
 <th scope="row">Prompt template</th>
-<td><span>The prompt template to use when querying the agent. The block inputs will be mapped into this template using variables like {{inputs[0]}}, {{inputs[1]}}, etc.</span>
+<td><span>The prompt to send to the agent. It must not be empty. The variables {{value}}, {{source}}, {{timestamp}} and one for each property of the input are replaced by their values in the prompt.</span>
 </td>
 <td><span>string</span>
 </td>
-<td></td>
+<td><span>Default: Follow your instructions for this input: {{value}}</span></td>
+</tr>
+<tr>
+<th scope="row">Value name</th>
+<td><span>The name of the prompt variable that holds the value of the input. If not set, it is value. The name can contain only letters, digits and underscores, and must not be source or timestamp.</span>
+</td>
+<td><span>string</span>
+</td>
+<td><span>Optional</span>
+</td>
 </tr>
 </tbody>
 </table>
@@ -160,36 +173,8 @@ This category contains the following blocks:
 </thead>
 <tbody>
 <tr>
-<th scope="row">inputs[0]</th>
-<td><span>The first input value. Accessed in the prompt template as {{inputs[0]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[1]</th>
-<td><span>The second input value. Accessed in the prompt template as {{inputs[1]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[2]</th>
-<td><span>The third input value. Accessed in the prompt template as {{inputs[2]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[3]</th>
-<td><span>The fourth input value. Accessed in the prompt template as {{inputs[3]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[4]</th>
-<td><span>The fifth input value. Accessed in the prompt template as {{inputs[4]}}.</span>
+<th scope="row">Input</th>
+<td><span>The value to send to the agent, and its properties. The value is in the variable named by the value name, each property in one of its own name.</span>
 </td>
 <td><span>any</span>
 </td>
@@ -215,9 +200,16 @@ This category contains the following blocks:
 <tbody>
 <tr>
 <th scope="row">Result</th>
-<td><span>The output value containing the AI agent's response.</span>
+<td><span>The reply of the agent. For a text agent, the text of the reply. For an object agent, a pulse whose properties are the fields of the reply.</span>
 </td>
-<td><span>string</span>
+<td><span>any</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Error</th>
+<td><span>A pulse for a call that failed for a temporary reason. Its properties are <tt>message</tt>, <tt>agentName</tt> and, where there is one, <tt>status</tt> (the HTTP status), <tt>code</tt> (the code of the AI Agent manager or of the block) and <tt>retryAfterSecs</tt>.</span>
+</td>
+<td><span>pulse</span>
 </td>
 </tr>
 </tbody>

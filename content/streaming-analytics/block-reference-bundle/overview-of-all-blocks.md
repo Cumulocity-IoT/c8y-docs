@@ -20,7 +20,7 @@ The following table gives a brief description of all blocks that can be selected
 <tbody>
 <tr>
 <td><a href="#ai-agent-prompt">AI Agent Prompt</a></td>
-<td><span>This block queries an AI Agent manager agent using its inputs and produces the agent's text response as output.</span>
+<td><span>This block calls an AI agent of the AI Agent manager once for each activation of its input, and produces the agent's reply as output.</span>
 </td>
 </tr>
 <tr>
