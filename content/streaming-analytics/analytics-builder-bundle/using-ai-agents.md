@@ -213,7 +213,7 @@ The agent is listed in the AI Agent Manager under **Agents** as a subscribed age
 
 ### Smart rule: On alarm, ask an agent and send an email {#ai-agents-sample}
 
-**On alarm, ask an agent and send an email** is a default smart rule. When a new alarm of the selected device or group is raised, the rule asks an agent to explain the alarm and sends the reply by email. You create the rule with the smart rules (NEW) plugin, without opening Analytics Builder. See [What is the smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#what-is-the-smart-rules-plugin). The rule is offered only for tenants that have the AI Acceleration bundle.
+**On alarm, ask an agent and send an email** is a default smart rule. When a new alarm of the selected device or group is raised, the rule asks an agent to explain the alarm and sends the reply by email. You create the rule with the smart rules (NEW) plugin, without opening Analytics Builder. See [What is the smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#what-is-the-smart-rules-plugin). The rule is offered only for tenants for which AI agent capabilities have been activated.
 
 {{< c8y-admon-important >}}
 Each alarm that the rule sends to the agent is one call to the LLM provider and costs money. Data of the alarm and of the device is sent to the LLM provider that the agent uses. Use the rule for alarm types that occur rarely.
