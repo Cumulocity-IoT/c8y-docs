@@ -12,3 +12,4 @@ For further documentation on using the MQTT Service generally, see [MQTT Service
 
 Some specific EPL Apps notes:
 - You do not need to add any bundles.
+- Payloads from devices are Base64-encoded. If a payload is UTF-8 text or JSON, decode it with `getStringPayload()` or `parseJSONPayload()`. To parse other binary data, you need to [create and upload a custom extension](/streaming-analytics/analytics-builder/#creating-your-own-blocks).
