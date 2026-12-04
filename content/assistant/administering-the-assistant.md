@@ -16,7 +16,7 @@ Make the Assistant available to your users, add it to more applications, and adj
 ROLES & PERMISSIONS:
 
 - To use the Assistant: READ or ADMIN permission for the permission type "AI agent".
-- To configure the model, the kill switch, and the agents of the Assistant: ADMIN permission for the permission type "AI agent".
+- To configure the model, the AI circuit breaker, and the agents of the Assistant: ADMIN permission for the permission type "AI agent".
 - To install plugins in applications: the permissions to manage applications in the Administration application.
 {{< /c8y-admon-req >}}
 
@@ -85,9 +85,9 @@ Note the following:
 
 For details, see [Overruling subscribed agents](/ai/agents/#aligning-subscribed-agents) and [Local providers](/ai/agents/#local-providers).
 
-### Kill switch {#kill-switch}
+### AI circuit breaker {#ai-circuit-breaker}
 
-When you turn off AI agents with the **AI agent availability** switch in the control panel, the **Assistant** button disappears from the header of all applications, and the AI Agent Manager refuses all requests of the Assistant. When you turn AI agents on again, the button appears again. For details, see [AI agent availability](/ai/control-panel/#ai-agent-availability).
+The AI circuit breaker, the **AI agent availability** switch in the control panel, cuts off all AI agents at once. When you turn off AI agents, the **Assistant** button disappears from the header of all applications, and the AI Agent Manager refuses all requests of the Assistant. When you turn AI agents on again, the button appears again. For details, see [AI agent availability](/ai/control-panel/#ai-agent-availability).
 
 ### Observability {#observability}
 
@@ -110,6 +110,6 @@ For details on data protection and the LLM providers, see [AI aspects](/concepts
 
 {{< c8y-admon-related >}}
 - [Using the Assistant](/assistant/using-the-assistant/) for the user view of the Assistant.
-- [Control panel](/ai/control-panel/) for the model configuration and the kill switch.
+- [Control panel](/ai/control-panel/) for the model configuration and the AI circuit breaker.
 - [Governance and safety](/ai-intro/ai-governance/) for the permissions, the tool approval, and the audit trail of all agents.
 {{< /c8y-admon-related >}}

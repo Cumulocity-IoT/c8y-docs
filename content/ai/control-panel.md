@@ -16,7 +16,7 @@ The control panel is the central place to manage the AI features of your tenant.
 
 The control panel has three sections:
 
-- **AI agent availability**: A kill switch that turns all AI agents in the tenant on or off.
+- **AI agent availability**: The AI circuit breaker, which turns all AI agents in the tenant on or off.
 - **Model configuration**: The provider, model, and API key that all agents use by default, also called the global provider.
 - **OpenTelemetry export**: Export a trace of every agent run to your own OpenTelemetry collector.
 
@@ -24,7 +24,7 @@ The control panel has three sections:
 The control panel is only available to users with ADMIN permission for the permission type "AI agent". Users with only READ permission see the **Agents**, **Tools**, and **Observability** pages, but not the control panel.
 {{< /c8y-admon-info >}}
 
-### AI agent availability (kill switch) {#ai-agent-availability}
+### AI agent availability (AI circuit breaker) {#ai-agent-availability}
 
 The **AI agent availability** switch lets you stop all AI activity in your tenant at once, for example, if an agent behaves unexpectedly or you need to stop the costs of an LLM provider immediately. The tag next to the switch shows whether AI agents are **Enabled** or **Disabled**.
 

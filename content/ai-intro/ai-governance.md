@@ -18,7 +18,7 @@ The more an agent can change, the more control it needs. Agents that {{< product
 
 1. **AI investigates and recommends, without changing anything.** Agents read data and answer questions, for example, when the Assistant explains an alarm or summarizes the measurements of a device. An agent with read-only tools, or an agent that runs for a user with read-only permissions, cannot change data. The [permissions](#permissions) of the user limit which data the agent reads.
 2. **The Assistant creates something that you review first.** For example, it creates the smart function of a Data Preparation rule from a sample payload. You review and test the result before you use it. A deployed rule processes incoming data without AI, so AI runs once, at design time. The behavior is predictable, and processing data does not cause AI costs.
-3. **Agents act within clear boundaries.** An agent can change data or call other systems, for example, to change a parameter of an asset. [Tool approval](#tool-approval), [permissions](#permissions), the [kill switch](#kill-switch), and the [audit trail](#observability) set the boundaries, and the platform enforces them. Analyze the risks thoroughly to make sure that an agent cannot cause harm. Where possible, start with AI that creates a deterministic rule.
+3. **Agents act within clear boundaries.** An agent can change data or call other systems, for example, to change a parameter of an asset. [Tool approval](#tool-approval), [permissions](#permissions), the [AI circuit breaker](#ai-circuit-breaker), and the [audit trail](#observability) set the boundaries, and the platform enforces them. Analyze the risks thoroughly to make sure that an agent cannot cause harm. Where possible, start with AI that creates a deterministic rule.
 
 ### Model configuration {#model-configuration}
 
@@ -62,15 +62,15 @@ For details, see [Requiring user approval](/ai/tools-mcp/#user-approval) and [Ag
 
 For testing agents with tool approval, see [Test](/ai/agents/#ai-agent-test).
 
-### Kill switch {#kill-switch}
+### AI circuit breaker {#ai-circuit-breaker}
 
-The **AI agent availability** switch in the control panel turns off all AI agents of the tenant at once, for example, to stop an agent that behaves unexpectedly or to stop the costs of an LLM provider immediately. While AI agents are turned off:
+The AI circuit breaker is the **AI agent availability** switch in the control panel. Like a circuit breaker, it cuts off all AI agents of the tenant at once, for example, to stop an agent that behaves unexpectedly or to stop the costs of an LLM provider immediately. While AI agents are turned off:
 
 - The AI Agent Manager refuses every agent run, including the expert agents and calls through the REST API.
 - All agent definitions, MCP server configurations, and the model configuration remain.
 - The **Observability** page remains available.
 
-The switch does not block MCP clients that connect to AI Workbench directly. To prevent such access, unsubscribe your tenant from the AI Workbench microservice.
+The AI circuit breaker does not block MCP clients that connect to AI Workbench directly. To prevent such access, unsubscribe your tenant from the AI Workbench microservice.
 
 For details, see [AI agent availability](/ai/control-panel/#ai-agent-availability).
 
@@ -91,7 +91,7 @@ Depending on your {{< product-c8y-iot >}} environment, the AI Agent Manager also
 For details on data protection and for answers to frequently asked questions, see [AI aspects](/concepts/concepts-ai/).
 
 {{< c8y-admon-related >}}
-- [Control panel](/ai/control-panel/) for the kill switch, the model configuration, and the OpenTelemetry export.
+- [Control panel](/ai/control-panel/) for the AI circuit breaker, the model configuration, and the OpenTelemetry export.
 - [Observability](/ai/observability/) for the audit trail of agent runs.
 - [AI aspects](/concepts/concepts-ai/) for data protection and frequently asked questions.
 {{< /c8y-admon-related >}}

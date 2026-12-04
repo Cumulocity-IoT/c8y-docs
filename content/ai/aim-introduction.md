@@ -83,7 +83,7 @@ For how agents, tools, and the LLM provider fit together, see [How the parts fit
 
 - **Manage AI providers**: Configure the default provider and model for all agents in the control panel and override them for specific agents. The system supports multiple providers including OpenAI, Anthropic, Google, and others, abstracting away the complexity of working with different APIs.
 
-- **Control AI usage**: Turn off all AI agents in your tenant at once with the kill switch in the control panel, for example, to stop AI activity immediately.
+- **Control AI usage**: Turn off all AI agents in your tenant at once with the AI circuit breaker in the control panel, for example, to stop AI activity immediately.
 
 - **Monitor AI usage**: Review every agent run with its tool calls, duration, token usage, and user in an audit trail, and export traces of the runs to your own OpenTelemetry collector.
 

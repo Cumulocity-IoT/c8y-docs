@@ -129,7 +129,7 @@ A. It depends on the provider and the endpoint you configure. EU-resident proces
 
 **Q. What happens if we change our mind and want to switch off AI?**
 
-A. Administrators can turn off all AI agents of a tenant at once with the AI agent availability switch (kill switch) in the [control panel](/ai/control-panel/#ai-agent-availability) of the AI Agent Manager. While AI agents are turned off, no agent runs and no external LLM is contacted by the AI Agent Manager. All configurations are kept, so AI agents can be turned on again at any time.
+A. Administrators can turn off all AI agents of a tenant at once with the AI agent availability switch (AI circuit breaker) in the [control panel](/ai/control-panel/#ai-agent-availability) of the AI Agent Manager. While AI agents are turned off, no agent runs and no external LLM is contacted by the AI Agent Manager. All configurations are kept, so AI agents can be turned on again at any time.
 
 Customers can also modify or remove AI provider configurations at any time. Providers can be configured globally or overridden for specific agents. If all provider configurations are removed, no external LLM is contacted and AI-powered capabilities become inactive.
 
