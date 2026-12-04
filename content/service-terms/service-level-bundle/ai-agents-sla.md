@@ -30,7 +30,7 @@ The [AI Agent Manager](/ai/aim-introduction/) consists of the AI Agent Manager m
 
 * Provides a Model Context Protocol ("MCP") server at `/service/ai-workbench/mcp` with the `codemode` tool.
 * Runs JavaScript code written by an agent in an isolated sandbox, with the permissions of the calling user, and returns the result.
-* Discovers the APIs of the tenant, including the APIs of subscribed microservices, and makes them available in the sandbox.
+* Discovers the APIs and MCP servers of the tenant, including those of subscribed microservices, and makes them available in the sandbox together with search in the documentation.
 
 AI Workbench does not call an LLM. The AI Agent Manager or the MCP client that connects to AI Workbench provides the LLM.
 
