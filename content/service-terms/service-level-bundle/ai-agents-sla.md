@@ -19,7 +19,7 @@ This agreement is made between {{< company-c8y >}} ("Provider") and the Customer
 The [AI Agent Manager](/ai/aim-introduction/) consists of the AI Agent Manager microservice and the **AI Agent Manager** pages of the Administration application. It performs the following core functions:
 
 * Stores the definitions of custom agents and provides the subscribed agents of applications.
-* Runs text and object agents on request through the [REST API](/ai/rest-api/) at `/service/ai/`. For each run, it sends the system prompt, the variables, the user prompt, and the tool results to the large language model ("LLM") provider configured by Customer and returns the response.
+* Runs agents on request through the [REST API](/ai/rest-api/) at `/service/ai/`. For each run, it sends the system prompt, the variables, the user prompt, and the tool results to the large language model ("LLM") provider configured by Customer and returns the response.
 * Calls the tools assigned to an agent, including the built-in tools and the tools of [MCP servers](/ai/tools-mcp/#mcp-servers).
 * Stores the model configuration of the tenant and the API keys of the LLM providers.
 * Provides the [AI agent availability switch](/ai/control-panel/#ai-agent-availability) that blocks all agent runs of the tenant.
