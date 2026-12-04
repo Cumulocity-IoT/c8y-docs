@@ -75,7 +75,7 @@ The Cockpit UI uses core REST APIs: [Inventory API](https://cumulocity.com/api/c
 
 ### Code mode {#code-mode}
 
-In code mode, an [AI agent](#ai-agent) writes and runs a small JavaScript function against the {{< product-c8y-iot >}} APIs instead of calling a separate tool for each API operation. The code runs in an isolated sandbox, and only its result goes back to the model. The microservice AI Workbench provides code mode.
+In code mode, an [AI agent](#ai-agent) writes and runs a small JavaScript function against the {{< product-c8y-iot >}} APIs instead of calling a separate tool for each API operation. The code runs in an isolated sandbox, and only its result goes back to the model. The microservice [AI Workbench](#ai-workbench) provides code mode.
 
 See also [AI Workbench and code mode](/ai/ai-workbench/) in the documentation.
 

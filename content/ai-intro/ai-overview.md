@@ -14,7 +14,7 @@ weight: 10
 The AI Agent Manager, the Assistant, and the features that build on them are currently in Public Preview and functionality might still change. To enable the preview for the AI Agent Manager and the Assistant, open the right drawer (by clicking on your username initials) in the Administration application and select **Manage preview features**. Then activate the toggle next to **AI Agent Manager**.
 {{< /c8y-admon-preview >}}
 
-{{< product-c8y-iot >}} provides agentic AI capabilities for industrial operations. AI agents work with the context of your connected assets, such as devices, groups, measurements, alarms, and events.
+{{< product-c8y-iot >}} provides agentic AI capabilities for industrial operations. [AI agents](/glossary/#ai-agent) work with the context of your connected assets, such as devices, groups, measurements, alarms, and events.
 
 You can use agents that come with {{< product-c8y-iot >}} applications, customize them, build your own agents, and connect agents from outside of {{< product-c8y-iot >}}. All of these use the same foundations:
 
@@ -27,7 +27,7 @@ You can use agents that come with {{< product-c8y-iot >}} applications, customiz
 The agentic AI capabilities consist of four parts:
 
 - **Expert agents**: Predefined agentic workflows that come with the {{< product-c8y-iot >}} applications to perform specific tasks. In Cockpit, the Assistant helps you create and update dashboards. In Data Preparation, the Assistant helps you prepare and harmonize your device data and bring it into the {{< product-c8y-iot >}} canonical data format. For details, see [Expert agents](/ai-intro/expert-agents/).
-- **Agent enablement**: Functionality to build your own agents in the AI Agent Manager, to customize the agents that applications provide, and to give agents access to your tenant and to other systems through tools, MCP servers, and AI Workbench with code mode. External agents can connect to the AI Workbench and MCP tools as well. You can use your agents in your applications, in Analytics Builder models, and through the REST API. For details, see [Agent enablement](/ai-intro/agent-enablement/).
+- **Agent enablement**: Functionality to build your own agents in the AI Agent Manager, to customize the agents that applications provide, and to give agents access to your tenant and to other systems through [tools](/glossary/#tool), [MCP](/glossary/#mcp) servers, and [AI Workbench](/glossary/#ai-workbench) with [code mode](/glossary/#code-mode). External agents can connect to the AI Workbench and MCP tools as well. You can use your agents in your applications, in Analytics Builder models, and through the REST API. For details, see [Agent enablement](/ai-intro/agent-enablement/).
 - **Data and context**: The data that agents work with. You can choose which data you want to allow agents to only read and which changes they are allowed to make with or without human approval. Agents can also look up the {{< product-c8y-iot >}} documentation, and the Assistant is aware of which device, group, or dashboard you are looking at. For details, see [Data and context](/ai-intro/data-and-context/).
 - **Governance and safety**: You can set controls that define what an agent can change: the model configuration, the permissions, the tool approval, the AI circuit breaker that stops all agents at once, and the audit trail of all agent runs. For details, see [Governance and safety](/ai-intro/ai-governance/).
 
@@ -67,17 +67,6 @@ flowchart TB
 5. The AI Agent Manager records the run and its tool calls in the audit trail.
 
 Note that external agents use their own LLM and connect to the AI Workbench directly. Their API calls run with the permissions of the user who connects. The model configuration of the AI Agent Manager and the AI circuit breaker do not apply to them. For details, see [AI Workbench and code mode](/ai/ai-workbench/).
-
-### Key terms {#key-terms}
-
-| Term | Meaning |
-|------|---------|
-| Agent | A configuration in the AI Agent Manager: a system prompt, a model, and tools. The agent decides which tools to call to reach its goal. For details, see [How an agent run works](/ai/aim-introduction/#how-an-agent-run-works). |
-| Tool | A function that an agent calls, for example, to read data, to call an API, or to trigger an action. For details, see [What are tools?](/ai/tools-mcp/#what-are-tools). |
-| MCP server | A standardized way to provide tools to agents. For details, see [Model Context Protocol (MCP)](/ai/tools-mcp/#mcp). |
-| `cumulocity-default` | The built-in MCP server of the AI Agent Manager. It provides a fixed set of tools for the data of your tenant. For details, see [Using and testing built-in {{< product-c8y-iot >}} tools](/ai/tools-mcp/#builtin-tools). |
-| AI Workbench | An MCP server with a single tool, `codemode`. AI Workbench is not an agent. For details, see [AI Workbench and code mode](/ai/ai-workbench/). |
-| Code mode | The agent writes a JavaScript function, and AI Workbench runs it in a sandbox with access to the complete API of your tenant. For details, see [What is code mode?](/ai/ai-workbench/#what-is-code-mode). |
 
 ### Capabilities summary {#capabilities-summary}
 

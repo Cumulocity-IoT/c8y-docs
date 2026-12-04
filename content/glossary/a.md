@@ -41,6 +41,17 @@ The microservice `ai` provides the AI Agent Manager. Its REST API is available u
 {{< /c8y-details >}}
 
 
+### AI Workbench {#ai-workbench}
+
+AI Workbench is the microservice that provides [code mode](#code-mode) to [AI agents](#ai-agent). It is an [MCP](#mcp) server with a single tool, `codemode`, and not an agent itself. Agents of the [AI Agent Manager](#ai-agent-manager) and MCP clients outside of {{< product-c8y-iot >}} use it to work with the complete API of a tenant.
+
+See also [AI Workbench and code mode](/ai/ai-workbench/) in the documentation.
+
+{{< c8y-details title="Developer details" >}}
+The microservice `ai-workbench` provides its MCP server at `/service/ai-workbench/mcp`.
+{{< /c8y-details >}}
+
+
 ### Alarm {#alarm}
 
 An alarm indicates a condition that requires action from a user or system. Alarms have a lifecycle status (ACTIVE, ACKNOWLEDGED, CLEARED) and a severity (CRITICAL, MAJOR, MINOR, WARNING), and are explicitly tracked within the platform until they are resolved.
