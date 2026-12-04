@@ -1,6 +1,6 @@
 ---
 date: ""
-title: meet text contrast for brand-colored text [GRAFT][release/cd] (#13750)
+title: Improved text contrast for brand-colored text in Web SDK
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
