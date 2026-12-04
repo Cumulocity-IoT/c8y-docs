@@ -90,9 +90,12 @@ Official rule templates are not shown in Analytics Builder. To activate or deact
 1. In Analytics Builder, open the model editor or the instance editor of the custom rule template.
 2. In the top bar, click the instance summary, for example, "3/5 instances active".
 3. Select **Activate all** or **Deactivate all**.
-   **Activate all** is only shown if the rule template has inactive rules in **Production** mode. **Deactivate all** is only shown if the rule template has active rules.
+
+   **Activate all** is only shown if the rule template has at least one rule in **Production** mode and not all rules are active. **Deactivate all** is only shown if the rule template has active rules.
+
    ![Instance summary menu with Activate all and Deactivate all](/images/streaming-analytics/smart-rules-plugin/bulk-instances-menu.png)
-4. Check the summary in the confirmation dialog and confirm.
+4. Check the summary in the confirmation dialog and click **Activate all** or **Deactivate all**.
+
    ![Confirmation dialog for activating all rules](/images/streaming-analytics/smart-rules-plugin/bulk-activate-dialog.png)
 
 The rules are changed one at a time, and the dialog shows the progress. You can cancel the operation. In this case, the operation stops after the current rule.

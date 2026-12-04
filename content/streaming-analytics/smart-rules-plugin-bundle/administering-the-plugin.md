@@ -50,6 +50,7 @@ The microservice reads the tenant option when it starts:
 
 - If your tenant has its own Apama-ctrl microservice, the microservice restarts automatically when you change the tenant option. It raises a "tenant_option_change" alarm before it restarts.
 - If your tenant uses a multi-tenant Apama-ctrl microservice, the microservice reads the tenant option of the tenant that owns the microservice, not of your tenant. A change takes effect only after the microservice is restarted manually. Contact the owner of the microservice, or [product support](/additional-resources/contacting-support/).
+- If the microservice cannot read the tenant option, it ignores the restriction and offers all official rule templates. The microservice logs a warning.
 
 #### What happens to existing rules {#what-happens-to-existing-rules-when-you-restrict-the-official-rule-templates}
 

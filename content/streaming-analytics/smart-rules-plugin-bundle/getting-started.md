@@ -66,7 +66,7 @@ At least one device must be registered in {{< product-c8y-iot >}}. Preferably, t
 4. Select the rule template "On measurement explicit threshold create alarm" and click **OK**.
    The plugin creates the rule immediately as an inactive rule with a default name, and opens it. **Cancel** discards your unsaved changes, but does not remove the rule. If you do not want to keep the rule, click **Delete**.
 5. Configure the rule:
-   - In the name field, enter a name for the rule. A name is mandatory. It must be unique among the rules of the device, group, or asset.
+   - At the top of the rule, click the default name and enter a name for the rule. A name is mandatory. It must be unique among the rules of the device, group, or asset.
    - Optionally, add a note.
    - The **Device or group of devices** parameter takes its value from the current context. You cannot change it.
    - In **Input fragment and series**, enter the fragment and series of the measurement that the rule monitors, for example, `c8y_Temperature.T`.
@@ -84,7 +84,7 @@ You can create rules from groups and assets in the same way. For a group or an a
 
 If the official rule templates do not cover your use case, a user with the **CEP management** permissions creates a custom rule template in Analytics Builder. A custom rule template is an Analytics Builder model with the following properties:
 
-- The model has a template parameter for the input source, with **Value selection** set to "From Context".
+- The model has a template parameter for the input source, with **Value Selection** set to "From Context".
 - In this template parameter, **Restrict to** includes the context types where the rule is available, for example, "Device".
 
 For details, see [Define template parameters](/streaming-analytics/analytics-builder/#to-define-the-template-parameters-for-the-instances-of-the-current-model).
@@ -105,11 +105,10 @@ To change the logic of an official rule template, use **Create model from sample
 
 **Previously created rules are not shown in the list of rules**
 
-- Make sure that the instances are set to **Production** mode in the Analytics Builder instance editor.
-- Make sure that the instances have a name in the Analytics Builder instance editor.
+- Make sure that the instances are set to **Production** mode in the Analytics Builder instance editor. This requires a unique instance name.
 - Make sure that you are viewing the correct device, group, or asset.
 
 **A rule cannot be activated**
 
-- Click the runtime error icon <img src="/images/streaming-analytics/analytics-builder/runtime_error.png" alt="Error icon" style="display:inline-block; margin:0"> to view information about the error.
-- Make sure that the rule has a name and that all required parameters have a value.
+- If the rule shows a **Runtime error** tag, click it to view information about the error.
+- If **Active** is disabled, make sure that the rule has a name, that no other rule of the device, group, or asset has the same name, and that all required parameters have a value.

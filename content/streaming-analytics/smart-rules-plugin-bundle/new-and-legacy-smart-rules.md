@@ -48,8 +48,8 @@ The parameters of an official rule template can differ from the parameters of th
 
 1. In Cockpit, open the legacy smart rule and note its parameters and its device or group.
 2. Navigate to the same device or group and click the **Smart rules** tab with the **New** label.
-3. Click **Add rule** and select the matching official rule template.
-4. Enter a name and the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
+3. Click **Add rule**, select the matching official rule template, and click **OK**.
+4. At the top of the rule, enter a name. Enter the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
 5. Switch the new rule to **Active**.
 6. Check that the new rule works as expected. Then deactivate or delete the legacy smart rule in Cockpit.
 
