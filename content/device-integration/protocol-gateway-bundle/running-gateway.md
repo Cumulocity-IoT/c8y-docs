@@ -12,11 +12,11 @@ layout: redirect
    {{< c8y-admon-important >}}
    Do not use the type “container”. The installation then fails with `no image detected in file`, because the plugin treats the Compose file as an image archive.
    {{< /c8y-admon-important >}}
-3. Add a version that matches the image tag in the file, for example `3.7.0`, and upload the *docker-compose.yml* file. The Software tab of each device then shows the Protocol Gateway version that runs on it. If you change only the Compose file and not the Protocol Gateway version, add a suffix, for example `3.7.0-2`.
+3. Add a version that matches the image tag in the file, for example `3.7.0`, and upload the *docker-compose.yml* file. The **Software** tab of each device then shows the Protocol Gateway version that runs on it. If you change only the Compose file and not the Protocol Gateway version, add a suffix, for example `3.7.0-2`.
 
    ![Add the software item](/images/device-protocols/protocol-gateway/software-repository-add.png)
 
-4. Click **Devices** > **All devices**, open the thin-edge.io device, click **Software**, click **Install software**, select “protocol-gateway” and the version “3.7.0”, and click **Install**.
+4. Click **Devices** > **All devices**, open the thin-edge.io device, open its **Software** tab, click **Install software**, select “protocol-gateway” and the version “3.7.0”, and click **Install**.
 
    ![Install the software item](/images/device-protocols/protocol-gateway/software-install.png)
 
