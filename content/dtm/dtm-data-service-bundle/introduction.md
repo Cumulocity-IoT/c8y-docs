@@ -11,7 +11,7 @@ helpContent:
   The service creates measurements on the linked assets only while it is enabled for your tenant. Use **Manage DTM Data Service** in the **Data points** tab of an asset to see whether the service is enabled, and to enable or disable it."
 ---
 
-The *DTM Data Service* is the {{< product-c8y-iot >}} service that propagates measurements from devices to assets in the Digital Twin Manager (DTM) application.
+The **DTM Data Service** is the {{< product-c8y-iot >}} service that propagates measurements from devices to assets in the Digital Twin Manager (DTM) application.
 
 When you [link a data point](/dtm/asset-hierarchy/#to-create-linked-datapoints) of an asset to a measurement series of a device in the DTM application, the service creates a measurement on each asset that has a data point linked to any series of an incoming device measurement. The service processes incoming device measurements only while it is enabled for your tenant. For details, see [Measurement propagation](#measurement-propagation) and [Enabling and disabling the service](#enabling-the-service).
 
