@@ -22,7 +22,7 @@ You can use agents that come with {{< product-c8y-iot >}} applications, customiz
 - Their tools access the data of your tenant with the permissions of the user or service who runs the agent.
 - Administrators control which tools need approval, can turn off all agents at once, and review the runs of the agents in one place.
 
-### How the parts fit together {#how-the-parts-fit-together}
+### Architecture and capability overview {#architecture-and-capability-overview}
 
 The agentic AI capabilities consist of four parts:
 

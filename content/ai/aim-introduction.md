@@ -69,7 +69,7 @@ Note the following:
 - By default, a run stops after 40 steps. To change the limit, see [Common settings](/ai/agents/#ai-agent-common-settings).
 - With streaming, the text and the tool calls reach the user interface while the run is still in progress.
 
-For how agents, tools, and the LLM provider fit together, see [How the parts fit together](/ai-intro/ai-overview/#how-the-parts-fit-together).
+For how agents, tools, and the LLM provider fit together, see [Architecture and capability overview](/ai-intro/ai-overview/#architecture-and-capability-overview).
 
 ### What you do with AI agents {#what-you-do-with-ai-agents}
 
