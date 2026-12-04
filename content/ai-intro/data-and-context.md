@@ -24,7 +24,7 @@ AI Workbench provides code mode: an agent writes a short JavaScript function tha
 
 Agents of the AI Agent Manager use code mode through the `codemode` tool. When you assign the tool to an agent, the agent can work with the complete API of your tenant. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 
-The code runs with the permissions of the user. Each run has a limit of 120 seconds of runtime, 50 seconds of CPU time, and 200 calls of APIs and discovery functions.
+The code runs with the permissions of the user.
 
 Use code mode for tasks with many steps or large amounts of data, for example, to find all devices with a critical alarm that run an outdated firmware version. External agents, such as AI coding assistants, can also connect to AI Workbench and use code mode. For the connection details, see [Connecting MCP clients](/ai/ai-workbench/#connecting-mcp-clients).
 
