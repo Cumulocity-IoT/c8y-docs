@@ -14,19 +14,4 @@ build_artifact:
 ticket: MTM-68701
 version: 1025.15.9
 ---
-# Backport
-
-This will backport the following commits from `develop` to `release/cd`:
-- [fix(Web SDK): [MTM-68701] make device selector selection visible
-(#13537)](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/13537)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-[MTM-68701]:
-https://cumulocity.atlassian.net/browse/MTM-68701?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ
-
-Co-authored-by: Carlos Ceia <carlos.ceia@cumulocity.com>
+In the group or device selector, the selected group or device now has a tinted background, a bar at its left edge and a semibold label, and screen readers identify it as the current item. Previously, only the icon color changed, which made the selection hard to see.
