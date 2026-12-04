@@ -48,6 +48,8 @@ Perform the following steps as a root user on your Edge appliance.
       --host localhost:27017 \
       --db management \
       --out=/opt/appliance-edgedb-backup
+      --ssl
+      --tlsInsecure
    ```
 
    ```shell
@@ -55,6 +57,8 @@ Perform the following steps as a root user on your Edge appliance.
       --host localhost:27017 \
       --db edge \
       --out=/opt/appliance-edgedb-backup
+      --ssl
+      --tlsInsecure
    ```
 
 4. Tar the MongoDB data and data lake contents from {{< product-c8y-iot >}} DataHub if present, into */opt/edge-appliance-backup.tar* :
