@@ -77,7 +77,7 @@ AI Workbench discovers the APIs of your tenant automatically and caches them for
 - Each run is limited in runtime, CPU time, and the number of calls of APIs and discovery functions. The memory of the sandbox is limited as well. For the values, see [Quotas](/service-terms/quotas/).
 
 {{< c8y-admon-important >}}
-The [AI agent availability switch](/ai/control-panel/#ai-agent-availability) of the control panel blocks all agents of the AI Agent Manager, including their use of code mode. It does not block MCP clients that connect to AI Workbench directly. To prevent direct access, unsubscribe your tenant from the AI Workbench microservice.
+The [AI agent availability switch](/ai/control-panel/#ai-agent-availability) of the control panel blocks all agents of the AI Agent Manager, including their use of code mode. It does not block MCP clients that connect to AI Workbench directly. To prevent direct access, [disable the user](/standard-tenant/managing-users/#to-disableenable-a-user) that the external agent uses to connect.
 {{< /c8y-admon-important >}}
 
 ### Prerequisites {#prerequisites}
