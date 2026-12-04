@@ -1,5 +1,5 @@
 ---
-title: Observability
+title: Audit and observability
 layout: bundle
 outputs:
   - html
@@ -10,9 +10,7 @@ sector:
 weight: 57
 ---
 
-The **Observability** page shows an audit trail of all agent runs in your tenant and the tool calls of each run. Use it to see which agents run, who runs them, whether they succeed, how long they take, and how many tokens they use. To open it, navigate to **AI Agent Manager** > **Observability** in the Administration application. The page remains available while AI agents are disabled with the [AI circuit breaker](/ai/control-panel/#ai-agent-availability), so you can still review past agent runs.
-
-The AI Agent Manager records every agent run, including calls via the REST API, the [Assistant](/assistant/assistant-introduction/), the [expert agents](/ai-intro/expert-agents/) of other applications, and tests in the AI Agent Manager. The audit trail only contains metadata and never the content of a run. For details, see [What is recorded](/ai/observability/#what-is-recorded).
+The AI Agent Manager records every agent run and tool call as an audit record in the {{< product-c8y-iot >}} audit log for governance purposes. For full observability, you can also forward the traces of all agent runs to your own OpenTelemetry endpoint.
 
 {{< c8y-admon-req >}}
 ROLES & PERMISSIONS:
@@ -22,19 +20,11 @@ ROLES & PERMISSIONS:
 
 ### AI agent runs {#ai-agent-runs}
 
-The list shows the agent runs of your tenant, newest first.
+The **Observability** page shows all agent runs in your tenant and the tool calls of each run. Use it to see which agents run, who runs them, whether they succeed, how long they take, and how many tokens they use. To open it, navigate to **AI Agent Manager** > **Observability** in the Administration application. The page remains available while AI agents are disabled with the [AI circuit breaker](/ai/control-panel/#ai-agent-availability), so you can still review past agent runs.
+
+The list shows the agent runs of your tenant, newest first. For the information that is shown for each run, see [What is recorded](/ai/observability/#what-is-recorded).
 
 ![The Observability page lists the agent runs of the tenant](/images/agents/observability_runs.png)
-
-Each run is shown with the following information:
-
-- **Time**: The time when the run ended.
-- **Agent**: The name of the agent.
-- **Success**: A green check mark if the run succeeded, a red cross if it failed.
-- **Duration (ms)**: The duration of the run in milliseconds.
-- **Tokens**: The total number of input and output tokens of the run.
-- **User**: The user who ran the agent.
-- **Trace**: The beginning of the trace ID of the run. Click the copy icon to copy the full trace ID. If you configured a **Trace viewer URL template** in the [OpenTelemetry export](/ai/control-panel/#opentelemetry-export), the trace ID is a link that opens the trace in your tracing backend.
 
 Use the following options to find runs:
 
@@ -54,32 +44,41 @@ If the agent did not call any tools, "No tool calls for this run." is shown.
 
 ### What is recorded {#what-is-recorded}
 
-The audit trail only contains metadata. For each run, the AI Agent Manager records the following information:
+The AI Agent Manager records every agent run regardless of how an agent was invoked (e.g. via the REST API, the [Assistant](/assistant/assistant-introduction/), the [expert agents](/ai-intro/expert-agents/) of other applications, and tests). Audit records contain the metadata that governance needs. They never contain prompts, system prompts, responses, or tool call arguments and results. To analyze the content of runs you can enable [agent traces](/ai/observability/#agent-traces).
 
-- The agent name, and whether the agent was called as a text agent, as a streaming text agent, or as an object agent.
-- Whether the run succeeded or failed, its duration, the reason why the model stopped, and the input, output, and total tokens.
-- The user who ran the agent.
-- The trace ID (`telemetryId`).
+For each run, the audit record contains the following information, which the **Observability** page shows in columns:
 
-For each tool call, it records the agent and tool name, the trace ID of the run, the user, whether the call succeeded, failed, or was denied, and its duration. For failed tool calls, only the type of the error is recorded, not the error message.
+- **Time**: The time when the run ended.
+- **Agent**: The name of the agent. The audit record also contains whether the agent was called as a text agent, as a streaming text agent, or as an object agent.
+- **Success**: A green check mark if the run succeeded, a red cross if it failed. The audit record also contains the reason why the model stopped.
+- **Duration (ms)**: The duration of the run in milliseconds.
+- **Tokens**: The total number of input and output tokens of the run. The audit record contains the input, output, and total tokens separately.
+- **User**: The user who ran the agent.
+- **Trace**: The trace ID (`telemetryId`) of the run. For details, see [Linking runs to traces](/ai/observability/#linking-runs-to-traces).
 
-If a tool call required approval, the record also contains the approval decision in the `approvalDecision` field, with the value `approved` or `denied`, and its audit log text includes the decision, for example, `Tool "x" approved, succeeded`. The `user` of the record is the user whose chat session sent the approval. An approval given automatically in the [chat](/ai/tools-mcp/#user-approval-in-the-chat), by **Auto** mode or by a remembered "always approve" answer, is recorded in the same way as an approval that the user clicked. So `approved` means that the tool call was approved in the user's session, not that the user approved it manually.
+For each tool call, the audit record contains the agent and tool name, the trace ID of the run, the user, whether the call succeeded, failed, or was denied, and its duration. For failed tool calls, it only contains the type of the error, not the error message.
 
-The audit trail never contains prompts, system prompts, responses, or tool call arguments and results. To analyze the content of agent runs, export the runs to your own collector with the [OpenTelemetry export](/ai/control-panel/#opentelemetry-export).
+If a tool call required approval, the audit record also contains the approval decision in the `approvalDecision` field, with the value `approved` or `denied`, and the text of the audit record includes the decision, for example, `Tool "x" approved, succeeded`. The `user` of the audit record is the user whose chat session sent the approval. An approval that **Auto** mode or a remembered "always approve" answer gives in the [chat](/ai/tools-mcp/#user-approval-in-the-chat) is recorded in the same way as an approval that the user clicked. So `approved` means that the user's session approved the tool call, not that the user approved it manually.
 
-### Where the records are stored {#where-the-records-are-stored}
+### Where the audit records are stored {#where-the-records-are-stored}
 
-The AI Agent Manager stores the records as [audit logs](/standard-tenant/monitoring/#audit-logs) of your tenant with the following types:
+The AI Agent Manager stores the audit records in the [audit log](/standard-tenant/monitoring/#audit-logs) of your tenant with the following types:
 
 | Type | Description |
 |------|-------------|
 | `c8y_AiAgentRun` | An agent run. |
 | `c8y_AiToolCall` | A tool call of an agent run. |
-| `c8y_AiAgentDefinition` | A custom agent was created, updated, or deleted. These records are not shown on the **Observability** page. |
+| `c8y_AiAgentDefinition` | A custom agent was created, updated, or deleted. These audit records are not shown on the **Observability** page. |
 
-The source of all records is a managed object named "AI Agents" of type `c8y_AiAgentService`, which the AI Agent Manager creates automatically with the first record. The records are kept according to the [retention rules](/standard-tenant/managing-data/#retention-rules) for audit logs of your tenant.
+You can also view the audit records in the **Administration** application, under **Accounts** > **Audit logs**.
 
-To read the records programmatically, use `GET /service/ai/observability` for the runs and `GET /service/ai/observability/tools?telemetryId=<telemetryId>` for the tool calls of a run. Both requests require READ or ADMIN permission for the permission type "AI agent". For the query parameters, see the OpenAPI specification in your tenant at `/service/ai/api-json`.
+The source of all audit records is a managed object named "AI Agents" of type `c8y_AiAgentService`, which the AI Agent Manager creates automatically with the first audit record. The audit records are kept according to the [retention rules](/standard-tenant/managing-data/#retention-rules) for the audit log of your tenant.
+
+To read the audit records programmatically, use `GET /service/ai/observability` for the runs and `GET /service/ai/observability/tools?telemetryId=<telemetryId>` for the tool calls of a run. Both requests require READ or ADMIN permission for the permission type "AI agent". For the query parameters, see the OpenAPI specification in your tenant at `/service/ai/api-json`.
+
+### Agent traces {#agent-traces}
+
+You can forward the full trace of every run to your own OpenTelemetry endpoint. This includes the runs of custom agents and of subscribed agents. Use the traces to troubleshoot an agent and to improve it continuously. For details, see [OpenTelemetry export](/ai/control-panel/#opentelemetry-export).
 
 ### Linking runs to traces {#linking-runs-to-traces}
 

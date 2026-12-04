@@ -76,11 +76,12 @@ For details, see [AI agent availability](/ai/control-panel/#ai-agent-availabilit
 
 ### Audit trail and observability {#observability}
 
-The AI Agent Manager records every agent run and every tool call as audit logs of your tenant. On the **Observability** page, you see which agents run, who runs them, whether they succeed, how long they take, how many tokens they use, and which tools they call. The audit trail only contains metadata, never the prompts, the responses, or the tool results.
+The AI Agent Manager provides audit records and agent traces:
 
-To analyze the content of agent runs, export a trace of every run to your own OpenTelemetry collector. You decide whether the export includes the prompts and responses, and whether it includes the user ID.
+- **Audit records for governance**: The AI Agent Manager records every agent run and every tool call as an audit record in the {{< product-c8y-iot >}} audit log of your tenant. The audit records contain the metadata required for governance purposes. 
+- **Traces for observability**: You can forward the full trace of every run, including runs of subscribed agents, to your own OpenTelemetry endpoint. Use the traces to troubleshoot an agent and to improve it continuously.
 
-For details, see [Observability](/ai/observability/) and [OpenTelemetry export](/ai/control-panel/#opentelemetry-export).
+For details, see [Audit and observability](/ai/observability/) and [OpenTelemetry export](/ai/control-panel/#opentelemetry-export).
 
 ### Data handling {#data-handling}
 
@@ -92,6 +93,6 @@ For details on data protection and for answers to frequently asked questions, se
 
 {{< c8y-admon-related >}}
 - [Control panel](/ai/control-panel/) for the AI circuit breaker, the model configuration, and the OpenTelemetry export.
-- [Observability](/ai/observability/) for the audit trail of agent runs.
+- [Audit and observability](/ai/observability/) for the audit logs and the traces of agent runs.
 - [AI aspects](/concepts/concepts-ai/) for data protection and frequently asked questions.
 {{< /c8y-admon-related >}}
