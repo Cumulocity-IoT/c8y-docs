@@ -11,7 +11,7 @@ Protocol Gateway keeps all its configuration in one JSON file, *setting.dxg*. Th
 | */etc/takebishi/sd_card* | */mnt/sdcard* | Logs, offline buffering, file actions, and a temporary license file. |
 | */etc/takebishi/data* | */etc/dxpgateway* | Protocol Gateway configuration (*config/setting.dxg*) and certificates. Back up this folder. |
 
-The thin-edge.io configuration plugin retrieves and replaces files on the device. Register the Protocol Gateway configuration first, as described in [Set up the configuration file](/device-integration/protocol-gateway/#set-up-the-configuration-file). Open the device and click **Configuration**.
+The thin-edge.io configuration plugin retrieves and replaces files on the device. Register the Protocol Gateway configuration first, as described in [Set up the configuration file](/device-integration/protocol-gateway/#set-up-the-configuration-file). In the Device Management application, click **Devices** > **All devices**, open the thin-edge.io device, and click **Configuration**.
 
 ![Configuration tab](/images/device-protocols/protocol-gateway/configuration-tab.png)
 

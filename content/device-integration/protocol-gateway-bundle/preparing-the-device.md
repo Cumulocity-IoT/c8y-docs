@@ -6,7 +6,7 @@ layout: redirect
 
 Prepare the device once, after you install the components listed in the requirements. Run the commands on the device, in a local console or in a Secure Shell (SSH) session.
 
-To open an SSH session from {{< product-c8y-iot >}} without direct network access to the device, use Cloud Remote Access. In the Device Management application, open the device, open the **Remote access** tab, and add an endpoint of type **Passthrough** with the host “127.0.0.1” and the port “22”. Connect with a local proxy, such as `c8y remoteaccess connect ssh` of the go-c8y-cli. For details, see [To add a remote access endpoint via Passthrough](/cloud-remote-access/setting-up-cloud-remote-access/#to-add-a-remote-access-endpoint-via-passthrough).
+To open an SSH session from {{< product-c8y-iot >}} without direct network access to the device, use Cloud Remote Access. In the Device Management application, click **Devices** > **All devices**, open the thin-edge.io device, open the **Remote access** tab, and add an endpoint of type **Passthrough** with the host “127.0.0.1” and the port “22”. Connect with a local proxy, such as `c8y remoteaccess connect ssh` of the go-c8y-cli. For details, see [To add a remote access endpoint via Passthrough](/cloud-remote-access/setting-up-cloud-remote-access/#to-add-a-remote-access-endpoint-via-passthrough).
 
 {{< c8y-admon-info >}}
 The commands in this documentation use Debian-based distributions. On other Linux distributions, adapt the commands to your package manager and file locations.

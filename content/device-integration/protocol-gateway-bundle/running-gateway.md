@@ -16,7 +16,7 @@ layout: redirect
 
    ![Add the software item](/images/device-protocols/protocol-gateway/software-repository-add.png)
 
-4. Open the device, click **Software**, click **Install software**, select “protocol-gateway” and the version “3.7.0”, and click **Install**.
+4. Click **Devices** > **All devices**, open the thin-edge.io device, click **Software**, click **Install software**, select “protocol-gateway” and the version “3.7.0”, and click **Install**.
 
    ![Install the software item](/images/device-protocols/protocol-gateway/software-install.png)
 
