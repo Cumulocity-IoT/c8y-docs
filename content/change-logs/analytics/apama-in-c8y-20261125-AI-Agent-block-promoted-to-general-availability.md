@@ -1,6 +1,6 @@
 ---
 date:
-title: AI Agent block in Analytics Builder is now generally available
+title: AI Agent Prompt block in Analytics Builder is now generally available
 change_type:
   - value: change-QHu1GdukP
     label: Feature
