@@ -14,15 +14,11 @@ To view or change the state of the DTM Data Service:
 2. Click **Manage DTM Data Service** at the top right. The dialog shows whether the service is enabled for your tenant.
 3. If the DTM Data Service is enabled, click **Disable for all assets** to stop measurement propagation. If it is disabled, click **Enable for all assets** to start it.
 
-![Manage DTM Data Service button](/images/dtm/data-points/asset-data-points-manage-button.png)
-
 ![Manage DTM Data Service](/images/dtm/data-points/asset-data-points-manage-data-service.png)
 
 Disabling stops the propagation of new device measurements. Your data point links and the measurements already propagated are kept. Device measurements received while the service was disabled are not propagated afterwards.
 
 If the DTM Data Service is not enabled, the **Data points** tab can show a notification that points you to **Manage DTM Data Service**.
-
-![DTM Data Service not enabled](/images/dtm/data-points/asset-data-points-service-not-enabled.png)
 
 The **Data points** tab shows the **Manage DTM Data Service** button if the service is enabled, or if it is disabled and your tenant has at least one linked data point. The button is not shown in the following cases:
 
