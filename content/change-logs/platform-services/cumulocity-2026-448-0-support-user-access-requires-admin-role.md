@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-02'
   - label: jp.cumulocity.com
     date: '2026-12-02'
+  - label: us.cumulocity.com
+    date: '2026-12-03'
+  - label: cumulocity.com
+    date: '2026-12-03'
 ---
 
 Only users with ADMIN permission for "Tenant" (ROLE_TENANT_ADMIN) or "Tenant management" (ROLE_TENANT_MANAGEMENT_ADMIN) can enable or disable support user access for their tenant. The following endpoints reject requests from other users with HTTP status 403:
