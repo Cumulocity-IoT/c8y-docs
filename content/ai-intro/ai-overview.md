@@ -100,7 +100,7 @@ Note that external agents use their own LLM and connect to the AI Workbench dire
 
 Before you use the agentic AI capabilities, make sure that your tenant and your user meet the following requirements:
 
-- The microservice `ai` (AI Agent Manager) is available in your tenant. The Assistant and code mode also require the microservice `ai-workbench` (AI Workbench). Check this in the Administration application under **Ecosystem** > **Microservices**.
+- The [microservice](/microservice-sdk/microservice-sdk-introduction/) `ai` (AI Agent Manager) is available in your tenant. The Assistant and code mode also require the microservice `ai-workbench` (AI Workbench). Check this in the Administration application under **Ecosystem** > **Microservices**.
 - Your user has READ or ADMIN permission for the permission type "AI agent". The control panel requires ADMIN permission.
 - An administrator has configured a model in the control panel. For details, see [Getting started by configuring a model](/ai/aim-introduction/#getting-started-by-configuring-a-global-provider).
 - AI agents are turned on in the control panel. For details, see [AI agent availability](/ai/control-panel/#ai-agent-availability).

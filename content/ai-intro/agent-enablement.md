@@ -42,7 +42,7 @@ Use this to adapt an agent to your domain, for example, with your own terminolog
 
 Tools let agents read and change data and call other systems. The AI Agent Manager provides built-in tools for the inventory, measurements, alarms, events, operations, and the {{< product-c8y-iot >}} documentation. You assign tools to each agent individually.
 
-To connect other systems, add MCP servers. The Model Context Protocol (MCP) is an open standard for tools of AI agents. An MCP server runs outside of {{< product-c8y-iot >}} or as a microservice in your tenant. After you test the connection, its tools appear next to the built-in tools. When you remove the server, its tools are no longer available to the agents.
+To connect other systems, add MCP servers. The Model Context Protocol (MCP) is an open standard for tools of AI agents. An MCP server runs outside of {{< product-c8y-iot >}} or as a [microservice](/microservice-sdk/microservice-sdk-introduction/) in your tenant. After you test the connection, its tools appear next to the built-in tools. When you remove the server, its tools are no longer available to the agents.
 
 Use MCP servers to give agents access to systems such as an ERP or a maintenance management system, or to your own custom logic.
 
@@ -62,7 +62,7 @@ Use the block to add explanations or recommendations to events that an Analytics
 
 The AI Agent Manager provides a REST API under `/service/ai/`. With the API, your applications send messages to text and object agents, stream the responses, pass variables, and use the agents of an application. Administrators also manage agents, tools, providers, and tenant settings through the API.
 
-Use the REST API to integrate agents into your own applications, microservices, and workflows.
+Use the REST API to integrate agents into your own applications, [microservices](/microservice-sdk/microservice-sdk-introduction/), and workflows.
 
 **Status**: Public Preview. The OpenAPI specification of the API is available in each tenant at `/service/ai/api-json`. To browse it, install the **Api-doc** extension in **Administration** > **Ecosystem** > **Extensions** and open the **API documentation** application.
 

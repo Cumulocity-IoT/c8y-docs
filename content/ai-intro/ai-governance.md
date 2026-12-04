@@ -70,7 +70,7 @@ The AI circuit breaker is the **AI agent availability** switch in the control pa
 - All agent definitions, MCP server configurations, and the model configuration remain.
 - The **Observability** page remains available.
 
-The AI circuit breaker does not block MCP clients that connect to AI Workbench directly. To prevent such access, unsubscribe your tenant from the AI Workbench microservice.
+The AI circuit breaker does not block MCP clients that connect to AI Workbench directly. To prevent such access, unsubscribe your tenant from the AI Workbench [microservice](/microservice-sdk/microservice-sdk-introduction/).
 
 For details, see [AI agent availability](/ai/control-panel/#ai-agent-availability).
 
