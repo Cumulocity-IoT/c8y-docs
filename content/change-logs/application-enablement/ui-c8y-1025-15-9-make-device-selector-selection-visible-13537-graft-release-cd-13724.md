@@ -1,6 +1,6 @@
 ---
 date: ""
-title: make device selector selection visible (#13537) [GRAFT][release/cd] (#13724)
+title: Selected device is visible in device selector
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
