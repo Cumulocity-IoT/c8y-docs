@@ -26,4 +26,6 @@ The block now behaves differently in the following ways:
 - If the input does not have a property for every input of the ONNX model, the block does not run the ONNX model and sends no output. Previously, the output had an `error` property in this case.
 - If several files in the files repository have the same name, the block uses the most recently updated file.
 
+The new sample **Run an ONNX model on measurements** shows how to use the block. A Smart Function block prepares the input of the ONNX model from a measurement, and a second Smart Function block reads the output of the ONNX model, which is then created as a measurement. The sample does not include an ONNX model, so upload your own to the files repository before you activate it.
+
 Models that already use the ONNX block continue to work if every run of the ONNX model succeeds. See [Running ONNX models](/streaming-analytics/analytics-builder/#running-onnx-models) for the limits, the supported data types, and how the block handles its inputs.
