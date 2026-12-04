@@ -27,7 +27,7 @@ Protocol Gateway checks a production license through the license management serv
 4. In WebAdmin, go to **Configuration > Server > Server Access**, set **Network Server** to **Enable** (port 22350), and click **Apply**. Then go to **Configuration > Basic > Server Search List**, delete **Automatic server search**, and click **Apply**, so that Protocol Gateway does not use licenses from other servers in your network.
 
 {{< c8y-admon-info >}}
-For an evaluation, you can get a temporary license file from your {{< company-c8y >}} sales representative. It is valid for one month and needs no license management server. Copy it as *DeviceGateway.lic* to */etc/takebishi/sd_card* and restart Protocol Gateway. Without a license, Protocol Gateway runs in demo mode with 1 data source and 32 tags for one hour.
+For an evaluation, you can use a temporary license file. It is valid for one month and needs no license management server. Copy it as *DeviceGateway.lic* to */etc/takebishi/sd_card* and restart Protocol Gateway. Without a license, Protocol Gateway runs in demo mode with 1 data source and 32 tags for one hour.
 {{< /c8y-admon-info >}}
 
 ### Set up the configuration file {#set-up-the-configuration-file}

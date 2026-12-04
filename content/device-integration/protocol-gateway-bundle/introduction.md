@@ -60,7 +60,7 @@ Protocol Gateway connects to a wide range of industrial devices, from PLCs and C
 | Bluetooth beacons | Bluetooth tags on workers, tools, and carts for location data in factories and warehouses | Worldwide |
 
 {{< c8y-admon-info >}}
-Protocol Gateway is add-on functionality that needs to be licensed separately. For a license, contact your {{< company-c8y >}} sales representative. One license supports up to 64 data source connections and 65,536 tags.
+Protocol Gateway is add-on functionality that needs to be licensed separately. One license supports up to 64 data source connections and 65,536 tags.
 {{< /c8y-admon-info >}}
 
 ### Requirements {#requirements}
@@ -69,7 +69,7 @@ Protocol Gateway is add-on functionality that needs to be licensed separately. F
 - Docker Engine and Docker Compose on the device. See the [Docker documentation](https://docs.docker.com/engine/install/).
 - thin-edge.io on the device, connected to your tenant. See [Device integration using thin-edge.io](/thin-edge/thin-edge/) and the [thin-edge.io installation guide](https://thin-edge.github.io/thin-edge.io/install/).
 - The thin-edge.io container plugin on the device. See the [container plugin documentation](https://github.com/thin-edge/tedge-container-plugin).
-- A Protocol Gateway license, listed as “Protocol Gateway” in the {{< product-c8y-iot >}} product catalog. For a license, contact your {{< company-c8y >}} sales representative. A production license needs the license management server CodeMeter Runtime on the device or on another computer in your network. See [To set up the license management server](/device-integration/protocol-gateway/#to-set-up-the-license-management-server).
+- A Protocol Gateway license, listed as “Protocol Gateway” in the {{< product-c8y-iot >}} product catalog. A production license needs the license management server CodeMeter Runtime on the device or on another computer in your network. See [To set up the license management server](/device-integration/protocol-gateway/#to-set-up-the-license-management-server).
 - For remote access to the device and the web interface, the Cloud Remote Access microservice on your tenant.
 
 This documentation describes the installation from {{< product-c8y-iot >}} with the container plugin. To run Protocol Gateway on a device without the container plugin, see [Container definition](/device-integration/protocol-gateway/#container-definition).
