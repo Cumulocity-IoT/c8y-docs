@@ -4,10 +4,6 @@ title: Downloading diagnostics and logs
 layout: redirect
 ---
 
-{{< c8y-admon-info >}}
-Diagnostics are not available for the Apama-ctrl-smartrules and Apama-ctrl-smartrulesmt microservices.
-{{< /c8y-admon-info >}}
-
 To download diagnostics information, you need READ permission for "CEP management". See [Managing permissions and roles](/standard-tenant/managing-permissions/) for more information.
 
 {{< c8y-admon-info>}}
