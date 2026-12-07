@@ -10,7 +10,7 @@ sector:
 weight: 40
 ---
 
-Administrators control which LLM provider the agents use, what the agents are allowed to do, and when they run. The AI Agent Manager records every agent run, and administrators review the runs on the **Observability** page. The controls apply to all agents of the AI Agent Manager, including the subscribed agents and the custom agents that you build.
+Administrators control which LLM provider the agents use, what the agents are allowed to do, and when they run. The AI Agent Manager records every agent run, and administrators review the runs on the **Observability** page. The controls apply to all agents of the AI Agent Manager, including the expert agents and the agents that you build.
 
 ### Match controls to risk {#match-controls-to-risk}
 
@@ -66,7 +66,7 @@ For testing agents with tool approval, see [Test](/ai/agents/#ai-agent-test).
 
 The AI circuit breaker is the **AI agent availability** switch in the control panel. Like a circuit breaker, it cuts off all AI agents of the tenant at once, for example, to stop an agent that behaves unexpectedly or to stop the costs of an LLM provider immediately. While AI agents are turned off:
 
-- The AI Agent Manager refuses every agent run, including the subscribed agents and calls through the REST API.
+- The AI Agent Manager refuses every agent run, including the expert agents and calls through the REST API.
 - All agent definitions, MCP server configurations, and the model configuration remain.
 - The **Observability** page remains available.
 

@@ -1,6 +1,6 @@
 ---
 title: "Agentic AI capabilities"
-description: "Use and build AI agents on Cumulocity: the Assistant, subscribed agents, the AI Agent Manager, MCP tools, and the controls that govern them."
+description: "Use and build AI agents on Cumulocity: the Assistant, expert agents, the AI Agent Manager, MCP tools, and the controls that govern them."
 outputs: ["HTML", "llmstxt"]
 icon: "dlt-c8y-icon-ai-sparkles"
 weight: 42
@@ -510,4 +510,4 @@ svg: '<svg width="1103" height="851" viewBox="0 0 1103 851" fill="none" xmlns="h
 '
 ---
 
-Find out how to use the Assistant and the agents that applications provide, how to build your own agents with the AI Agent Manager, and how to govern AI in your tenant.
+Find out how to use the Assistant and the expert agents, how to build your own agents with the AI Agent Manager, and how to govern AI in your tenant.

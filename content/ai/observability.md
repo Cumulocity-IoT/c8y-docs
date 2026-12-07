@@ -44,7 +44,7 @@ If the agent did not call any tools, "No tool calls for this run." is shown.
 
 ### What is recorded {#what-is-recorded}
 
-The AI Agent Manager records every agent run regardless of how an agent was invoked (e.g. via the REST API, the [Assistant](/assistant/assistant-introduction/), the [subscribed agents](/ai/agents/#subscribed-agents) of other applications, and tests). Audit records contain the metadata that governance needs. They never contain prompts, system prompts, responses, or tool call arguments and results. To analyze the content of runs you can enable [agent traces](/ai/observability/#agent-traces).
+The AI Agent Manager records every agent run regardless of how an agent was invoked (e.g. via the REST API, the [Assistant](/assistant/assistant-introduction/), the [expert agents](/ai-intro/expert-agents/) of other applications, and tests). Audit records contain the metadata that governance needs. They never contain prompts, system prompts, responses, or tool call arguments and results. To analyze the content of runs you can enable [agent traces](/ai/observability/#agent-traces).
 
 For each run, the audit record contains the following information, which the **Observability** page shows in columns:
 

@@ -10,9 +10,9 @@ sector:
 weight: 20
 ---
 
-{{< product-c8y-iot >}} applications and plugins provide AI features that use subscribed agents to perform specific tasks. You use them without writing a system prompt or selecting tools. For example, the Assistant uses the subscribed agent `c8y-assistant-agent`.
+Expert agents are predefined agentic workflows that come with the {{< product-c8y-iot >}} applications and plugins to perform specific tasks. You use them without writing a system prompt or selecting tools. For example, the Assistant is an expert agent.
 
-To change the behavior of a subscribed agent in the AI Agent Manager, create a custom agent with the same name. The custom agent then overrides the subscribed agent in all applications. For details, see [Overriding subscribed agents](/ai/agents/#overriding-subscribed-agents).
+To change the behavior of an expert agent that appears as a subscribed agent in the AI Agent Manager, create a custom agent with the same name in the AI Agent Manager. The custom agent then overrides the expert agent in all applications. For details, see [Overriding subscribed agents](/ai/agents/#overriding-subscribed-agents).
 
 ### Assistant {#assistant-intro}
 
@@ -50,7 +50,7 @@ Use these features to create a first version of a widget without writing HTML, J
 **Status**: The widgets are generally available. The AI generation requires the AI Agent Manager, which is in Public Preview.
 
 {{< c8y-admon-related >}}
-- [Agentic AI capabilities overview](/ai-intro/ai-overview/) for how the subscribed agents fit into the agentic AI capabilities.
-- [Subscribed agents](/ai/agents/#subscribed-agents) for viewing, testing, and overriding subscribed agents in the AI Agent Manager.
+- [Agentic AI capabilities overview](/ai-intro/ai-overview/) for how the expert agents fit into the agentic AI capabilities.
+- [Subscribed agents](/ai/agents/#subscribed-agents) for viewing, testing, and overriding expert agents in the AI Agent Manager.
 - [Agent enablement](/ai-intro/agent-enablement/) for building your own agents.
 {{< /c8y-admon-related >}}
