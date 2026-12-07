@@ -31,15 +31,19 @@ Smart groups can be created from the device list.
 3. Click **Create smart group** at the right of the top menu bar.
 4. Enter a name for the group and click **Create**.
 
-The new group will appear as a top-level group in the **Groups** menu of the navigator. Smart groups can be distinguished by a small cogwheel in the folder icon <i class="c8y-icon c8y-icon-group-smart icon-20"></i>.
+The new group will appear as a top-level group in the **Groups** menu of the navigator and on the **Groups** page. Smart groups can be distinguished by a small cogwheel in the folder icon <i class="c8y-icon c8y-icon-group-smart icon-20"></i>.
 
 Below the smart group name and description you can see the filter criteria which have been applied on building the smart group. You can edit the filter settings here and adjust your selection.
+
+As the devices of a smart group result from its filter criteria, **Assign devices**, **Add group** and **Add asset** are not available in smart groups.
 
 ![Smart groups](/images/users-guide/DeviceManagement/devmgmt-groups-smartgroups-filter.png)
 
 ### To delete a smart group {#to-delete-a-smart-group}
 
-Hover over the respective entry you want to delete and click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right.
+On the **Groups** page, hover over the respective entry you want to delete, click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right and confirm the deletion.
+
+Only the smart group is deleted. The devices it contains are not deleted.
 
 {{< c8y-admon-important >}}
 Deleting a smart group is irreversible.

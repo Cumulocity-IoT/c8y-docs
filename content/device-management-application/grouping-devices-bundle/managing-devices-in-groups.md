@@ -23,6 +23,8 @@ Moreover, you can assign devices performing the following steps:
 
 The devices will be assigned to the selected group and shown as subassets in the **Subassets** page.
 
+To assign child devices of a device instead, hover over the device in the list and click **Select target child devices** <i class="dlt-c8y-icon-enter-bottom text-primary icon-20"></i> at the right. This action is only shown for devices that have child devices. In the **Assign child devices** list, select the child devices you want to add and click **Assign**.
+
 **From the device perspective**
 
 1. Select a device from the device list and open it.
@@ -46,7 +48,9 @@ Unassigning a device does not delete the device, subdevices or any associated da
 
 ### To delete a device {#to-delete-a-device}
 
-Hover over the respective device you want to delete and click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right.
+Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective device, click **Delete** and confirm the deletion.
+
+If the device has child devices, select in the resulting dialog box whether to delete only the device (**Delete device**) or the device and all its child devices (**Delete all associated child devices**). To delete the child devices as well, confirm by entering the name of the device.
 
 The device will be permanently deleted.
 
