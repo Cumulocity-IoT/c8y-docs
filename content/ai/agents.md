@@ -26,7 +26,7 @@ Each agent is shown in a list with the following information:
 - **Source**: **custom** for agents created in your tenant, **subscribed** for agents provided by an application. Hover over the **subscribed** tag to see the source application.
 - **Provider/model**: The provider and model the agent uses. This is the local provider of the agent, if defined, otherwise the global provider. A warning tag indicates that no model is set, so calls to the agent fail until a model is configured.
 
-Custom agents that override a subscribed agent of the same name show an **overrides** tag, and the overridden subscribed agent shows an **overridden** tag with a dimmed icon. See [Overriding subscribed agents](/ai/agents/#overriding-subscribed-agents).
+Custom agents that override a subscribed agent of the same name show an **overrides** tag, and the overridden subscribed agent shows an **overridden** tag with a dimmed icon. See [Overriding subscribed agents](/ai/agents/#aligning-subscribed-agents).
 
 Use the action bar to find and organize agents:
 

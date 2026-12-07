@@ -132,7 +132,7 @@ You can also validate your configuration by creating a new agent:
 
 If successful, your provider is correctly configured, and you can start to use and test AI agents. Next, learn more about subscribed agents, object agents, local providers, and MCP tools:
  - Learn how to turn AI agents on or off and manage the model configuration in the [control panel](/ai/control-panel/).
- - Learn what [subscribed agents](/ai/agents/#what-are-subscribed-agents) are and how you can override them.
+ - Learn what [subscribed agents](/ai/agents/#what-are-subscribed-agents) are and how you can align them.
  - Understand the difference between an [object and a text agent](/ai/agents/#text-and-object-agents).
  - See how you can leverage [local providers](/ai/agents/#local-providers) to overwrite the provider or model of a global provider.
  - Understand the available [tools and how you can extend them with MCP](/ai/tools-mcp/).

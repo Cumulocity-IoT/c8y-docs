@@ -157,7 +157,7 @@ Property definitions are configurable attributes within an [asset definition](#a
 
 ### Assistant {#assistant}
 
-The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant answers with a [subscribed agent](#subscribed-agent) of the [AI Agent Manager](#ai-agent-manager). "Assistant" is the name of this feature. It is not a general term for an [AI agent](#ai-agent).
+The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant is a specialized agent that comes with the Assistant plugin.
 
 See also [Assistant](/assistant/assistant-introduction/) in the documentation.
 

@@ -44,14 +44,14 @@ You test subscribed agents the same way as custom agents:
 2. Navigate to the **Test** tab.
 3. Enter a prompt and observe the agent's response.
 
-### Overriding subscribed agents {#overriding-subscribed-agents}
+### Overriding subscribed agents {#aligning-subscribed-agents}
 
-While you cannot change the core configuration of subscribed agents, you can override them with a custom agent of the same name. To do so, use one of the following options:
+While you cannot change the core configuration of subscribed agents, you align them by overriding the agent with a custom agent of the same name. To do so, use one of the following options:
 
 - In the agent list, click the actions menu of the subscribed agent and select **Clone**.
 - In the details of the subscribed agent, click **Clone agent** in the information banner.
 
-The clone keeps the name of the subscribed agent and opens, so you can adapt it to your needs. From now on, all calls to this agent name, from any application, use the new custom agent.
+The clone keeps the name of the subscribed agent and opens, so you can align it to your needs. From now on, all calls to this agent name, from any application, use the new custom agent.
 
 In the agent list, the custom agent shows an **overrides** tag, and the subscribed agent shows an **overridden** tag and a dimmed icon. The details of an overridden agent show a warning that it is not used while the custom agent exists. To hide overridden agents from the list, turn on **Hide overridden** in the action bar.
 

@@ -83,7 +83,7 @@ Note the following:
 - The system prompt of `c8y-assistant-agent` uses the variables `c8yContextSummary`, `c8yRouteContext`, `c8yPlatformContext`, `c8yDashboardContext`, and `c8yHelpContext`, which contain the context of the screen. Keep them in your system prompt, or the Assistant loses the context.
 - Your custom agent does not receive the updates that new versions of the Assistant plugin bring to the subscribed agent. To use the subscribed agent again, delete your custom agent.
 
-For details, see [Overriding subscribed agents](/ai/agents/#overriding-subscribed-agents) and [Local providers](/ai/agents/#local-providers).
+For details, see [Overriding subscribed agents](/ai/agents/#aligning-subscribed-agents) and [Local providers](/ai/agents/#local-providers).
 
 ### AI circuit breaker {#ai-circuit-breaker}
 
