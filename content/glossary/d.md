@@ -92,7 +92,7 @@ In the inventory, devices are represented as managed objects (/inventory/managed
 
 ### Device agent {#device-agent}
 
-Device agents are software components that translate a device-specific communication [protocol](#device-protocol) into the standard {{< product-c8y-iot >}} REST or MQTT-based protocol, enabling secure, bi-directional communication. Device agents can be deployed on the [device](#device) itself (for example, on a gateway) or run as server-side [microservices](#microservice) within the {{< product-c8y-iot >}} platform.
+Device agents are software components that translate a device-specific communication [protocol](#device-protocol) into the standard {{< product-c8y-iot >}} REST or MQTT-based protocol, enabling secure, bi-directional communication. Device agents can be deployed on the [device](#device) itself (for example, on a gateway) or run as server-side [microservices](#microservice) within the {{< product-c8y-iot >}} platform.  
 
 {{< c8y-details title="Developer details" >}}
 In the inventory, agents are represented as managed object, marked with the `com_cumulocity_model_Agent` fragment (`/inventory/managedObjects`). They interact heavily with the Device Control API (`/devicecontrol/operations`) to receive and update operations for themselves and their child devices, often using real-time notifications (`/cep/realtime`).
