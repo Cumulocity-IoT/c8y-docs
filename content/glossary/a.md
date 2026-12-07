@@ -21,7 +21,7 @@ The Administration application utilizes various REST APIs for its functionality,
 
 ### AI agent {#ai-agent}
 
-An AI agent is a component that uses a large language model (LLM) and tools to carry out a task. You configure each agent with a [system prompt](#system-prompt) that defines its role, a set of [tools](#tool) to read or change data, and a model of an LLM provider. You create and manage agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [expert agents](#expert-agent). Do not confuse AI agents with [device agents](#device-agent), which connect devices to the platform.
+An AI agent is a component that uses a large language model (LLM) and tools to carry out a task. You configure each agent with a [system prompt](#system-prompt) that defines its role, a set of [tools](#tool) to read or change data, and a model of an LLM provider. You create and manage agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [subscribed agents](#subscribed-agent).
 
 See also [Agents](/ai/agents/) in the documentation.
 
@@ -157,7 +157,7 @@ Property definitions are configurable attributes within an [asset definition](#a
 
 ### Assistant {#assistant}
 
-The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant is an [expert agent](#expert-agent) of the [AI Agent Manager](#ai-agent-manager). "Assistant" is the name of this feature. It is not a general term for an [AI agent](#ai-agent).
+The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant answers with a [subscribed agent](#subscribed-agent) of the [AI Agent Manager](#ai-agent-manager). "Assistant" is the name of this feature. It is not a general term for an [AI agent](#ai-agent).
 
 See also [Assistant](/assistant/assistant-introduction/) in the documentation.
 

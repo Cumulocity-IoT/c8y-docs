@@ -26,7 +26,7 @@ You can use agents that come with {{< product-c8y-iot >}} applications, customiz
 
 The agentic AI capabilities consist of four parts:
 
-- **Expert agents**: Predefined agentic workflows that come with the {{< product-c8y-iot >}} applications to perform specific tasks. In Cockpit, the Assistant helps you create and update dashboards. In Data Preparation, the Assistant helps you prepare and harmonize your device data and bring it into the {{< product-c8y-iot >}} canonical data format. For details, see [Expert agents](/ai-intro/expert-agents/).
+- **Subscribed agents**: Agents that come with the {{< product-c8y-iot >}} applications to perform specific tasks. In Cockpit, the Assistant helps you create and update dashboards. In Data Preparation, the Assistant helps you prepare and harmonize your device data and bring it into the {{< product-c8y-iot >}} canonical data format. For details, see [Expert agents](/ai-intro/expert-agents/).
 - **Agent enablement**: Functionality to build your own agents in the AI Agent Manager, to customize the agents that applications provide, and to give agents access to your tenant and to other systems through [tools](/glossary/#tool), [MCP](/glossary/#mcp) servers, and [AI Workbench](/glossary/#ai-workbench) with [code mode](/glossary/#code-mode). External agents can connect to the AI Workbench and MCP tools as well. You can use your agents in your applications, in Analytics Builder models, and through the REST API. For details, see [Agent enablement](/ai-intro/agent-enablement/).
 - **Data and context**: The data that agents work with. You can choose which data you want to allow agents to only read and which changes they are allowed to make with or without human approval. Agents can also look up the {{< product-c8y-iot >}} documentation, and the Assistant is aware of which device, group, or dashboard you are looking at. For details, see [Data and context](/ai-intro/data-and-context/).
 - **Governance and safety**: You can set controls that define what an agent can change: the model configuration, the permissions, the tool approval, the AI circuit breaker that stops all agents at once, and the audit trail of all agent runs. For details, see [Governance and safety](/ai-intro/ai-governance/).
@@ -39,7 +39,7 @@ flowchart TB
   apps["Your applications and Analytics Builder models<br/>(REST API, AI Agent Prompt block)"]
   external["External agents<br/>(for example, AI coding assistants)"]
   subgraph aim["AI Agent Manager"]
-    agents["Agents<br/>(expert agents and your own agents)"]
+    agents["Agents<br/>(subscribed agents and your own agents)"]
     controls["Governance<br/>(AI circuit breaker, tool approval, audit trail)"]
   end
   llm["LLM provider<br/>(model configuration)"]
@@ -72,9 +72,9 @@ Note that external agents use their own LLM and connect to the AI Workbench dire
 
 | Part | Capability | What it does | Status | Documentation |
 |------|------------|--------------|--------|---------------|
-| Expert agents | Assistant | A context-aware AI chat in the application header that answers questions and changes data | Public Preview | [Assistant](/assistant/assistant-introduction/) |
-| Expert agents | Assistant in Data Preparation | Creates the smart functions that transform incoming device messages. AI is used only at design time | Public Preview | [AI assistant](/data-preparation/rule-editor/#ai-assistant) |
-| Expert agents | AI generation in widgets | Creates the code of HTML widgets and the SVG of SCADA widgets | Requires the AI Agent Manager (Public Preview) | [Expert agents](/ai-intro/expert-agents/#ai-in-widgets) |
+| Subscribed agents | Assistant | A context-aware AI chat in the application header that answers questions and changes data | Public Preview | [Assistant](/assistant/assistant-introduction/) |
+| Subscribed agents | Assistant in Data Preparation | Creates the smart functions that transform incoming device messages. AI is used only at design time | Public Preview | [AI assistant](/data-preparation/rule-editor/#ai-assistant) |
+| Subscribed agents | AI generation in widgets | Creates the code of HTML widgets and the SVG of SCADA widgets | Requires the AI Agent Manager (Public Preview) | [Expert agents](/ai-intro/expert-agents/#ai-in-widgets) |
 | Agent enablement | AI Agent Manager | Creates, tests, and manages agents, and customizes the agents that applications provide | Public Preview | [AI Agent Manager](/ai/aim-introduction/) |
 | Agent enablement | Tools and MCP servers | Give agents access to {{< product-c8y-iot >}} data and to other systems | Public Preview | [Tools and MCP](/ai/tools-mcp/) |
 | Agent enablement | AI Agent Prompt block | Calls an agent from an Analytics Builder model | Public Preview | [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt) |
