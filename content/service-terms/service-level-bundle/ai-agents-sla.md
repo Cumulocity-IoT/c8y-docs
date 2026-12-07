@@ -57,8 +57,8 @@ Customer acknowledges the following Customer responsibilities. For details, see 
 Customer acknowledges the following limitations and constraints in using the Services:
 
 * **LLM provider availability**: Outages, errors, rate limits, and slow responses of the LLM provider are outside the control of Provider and do not count against the service availability.
-* **Response time**: Provider does not guarantee a response time for agent runs. The duration of a run depends on the model, the number of steps, the tools called, and the LLM provider.
-* **Response quality**: Provider does not guarantee the accuracy, completeness, or consistency of agent responses. LLM providers can change the behavior of a model without notice.
+* **Response time**: Provider does not guarantee a response time for agent runs. The duration of a run depends on the model, the number of steps, the tools called, the number of MCP servers and tools assigned to the agent, and the LLM provider.
+* **Response quality**: Provider does not guarantee the accuracy, completeness, or consistency of agent responses. LLM providers can change the behavior of a model without notice. Assigning a large number of tools to an agent can reduce the accuracy of tool selection and increase the usage of the LLM provider.
 * **Subscribed agents**: The application that provides a subscribed agent defines its behavior.
 * **Investigation of results**: Provider does not investigate individual agent responses or code results without evidence of a reproducible defect of the Services.
 * **Data processing**: The processing of Customer data by the Services, including the logs and traces of agent runs, is subject to the Data Processing Agreement. This does not relax the restriction on personal data in [Customer responsibilities](#ai-customer-responsibilities).
