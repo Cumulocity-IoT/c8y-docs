@@ -22,7 +22,7 @@ Third-party terms are specific to each {{< product-c8y-iot >}} Edge release. Edg
 
 ### Other deliverables {#other-deliverables}
 
-For other deliverables, such as the annual releases, the third-party terms are in a third-party license terms file (`3rd-party-licenses-*.html`) that is included with or linked from each installation package. Customers also find the third-party terms of each component version in the [`ThirdPartyInformation/ByProductComponent/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/ByProductComponent/) directory of the {{< c8y-resources-server >}}.
+For other deliverables, such as the annual releases, the third-party terms of each component version are in the [`ThirdPartyInformation/ByProductComponent/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/ByProductComponent/) directory of the {{< c8y-resources-server >}}. In most cases, they are also in a third-party license terms file (typically `3rd-party-licenses-*.html`) that is included with or linked from each installation package.
 
 ### Software bills of materials {#software-bills-of-materials}
 
