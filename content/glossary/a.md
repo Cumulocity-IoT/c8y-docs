@@ -150,7 +150,7 @@ Property definitions are configurable attributes within an [asset definition](#a
 
 ### Assistant {#assistant}
 
-The Assistant is a context-aware chat panel with AI that is available in the {{< product-c8y-iot >}} applications that support it. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user.
+The Assistant is a context-aware AI chat panel in the {{< product-c8y-iot >}} applications that support it. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user.
 
 See also [Assistant](/assistant/assistant-introduction/) in the documentation.
 
