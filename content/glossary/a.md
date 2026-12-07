@@ -21,20 +21,13 @@ The Administration application utilizes various REST APIs for its functionality,
 
 ### AI agent {#ai-agent}
 
-An AI agent is a component that uses a large language model (LLM) and tools to carry out a task. You configure each agent with a [system prompt](#system-prompt) that defines its role, a set of [tools](#tool) to read or change data, and a model of an LLM provider. You create and manage agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [subscribed agents](#subscribed-agent).
+An AI agent is a component that uses a large language model (LLM) and tools to carry out a task. You configure each agent with a system prompt that defines its role, a set of [tools](#tool) to read or change data, and a model of an LLM provider. A text agent returns text, and an object agent returns JSON that matches a schema that you define. You create and manage your own agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [subscribed agents](#subscribed-agent).
 
 See also [Agents](/ai/agents/) in the documentation.
 
 {{< c8y-details title="Developer details" >}}
 Applications talk to an agent through the REST API of the AI Agent Manager, for example, with `POST /service/ai/agent/text/{agent-name}` for a text agent or `POST /service/ai/agent/object/{agent-name}` for an object agent. The OpenAPI specification is available in each tenant at `/service/ai/api-json`.
 {{< /c8y-details >}}
-
-
-### AI agent availability {#ai-agent-availability}
-
-AI agent availability is a switch in the control panel of the [AI Agent Manager](#ai-agent-manager) that turns all [AI agents](#ai-agent) of a tenant on or off. While it is off, every agent run fails and applications that rely on agents, such as the [Assistant](#assistant), get no response. The configuration of agents, tools, and models is kept.
-
-See also [Control panel](/ai/control-panel/) in the documentation.
 
 
 ### AI Agent Manager {#ai-agent-manager}
