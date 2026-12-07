@@ -108,10 +108,59 @@ The new prefix replaces the old prefix and starts with its own default aliases.
 
 Digital Twin Manager removes the prefix and its derived mappings from the unit.
 
-### Conflicts {#unit-definition-conflicts}
+### Duplicate aliases {#unit-definition-conflicts}
 
-While you edit a unit definition, Digital Twin Manager checks each change against the other unit definitions. If another unit already uses an alias or a derived mapping of your change, the drawer shows a message. Digital Twin Manager disables **Save** until you resolve the conflict.
+Each alias and derived mapping can belong to only one unit. If you add an alias that another unit already uses, the drawer shows an error message, and **Save** stays disabled until you remove the alias.
 
-**Example:** You add the alias watt to the unit Joule. The drawer shows the message "Alias 'watt' is already used by unit 'Watt' (Power)." To resolve the conflict, remove the alias watt.
+**Example:** You add the alias watt to the unit Joule. The drawer shows the error message "Alias 'watt' is already used by unit 'Watt' (Power)." To save your changes, remove the alias watt.
 
-![Conflict with an alias of another unit](/images/dtm/unit-definitions/dtm-unit-definitions-conflict.png)
+![Error message for an alias of another unit](/images/dtm/unit-definitions/dtm-unit-definitions-conflict.png)
+
+{{< c8y-admon-info >}}
+If you move a default alias to another unit and later add it back to its original unit, the drawer shows a warning instead of an error. You can save, and the alias stays with the other unit.
+{{< /c8y-admon-info >}}
+
+### Unit conversion graph widget {#unit-conversion-graph-widget}
+
+The **Unit conversion graph** widget shows the measurements of the selected data points in a graph and converts their values into other units of their unit definitions. For example, the widget shows a temperature that a device measures in °C in °F or K, or a pressure that a device measures in hPa in kPa.
+
+The widget looks up the unit of each data point in the aliases and the derived mappings of your tenant. Your changes on the **Unit definitions** page therefore apply to the widget. For example, if a device sends the unit kilojoule, add the prefix Kilo to the unit Joule. The widget then converts the values of the device.
+
+![Unit conversion graph widget](/images/dtm/unit-definitions/dtm-unit-conversion-graph-widget.png)
+
+{{< c8y-admon-info >}}
+The widget is part of Digital Twin Manager. It does not require the **Unit Definitions** plugin.
+{{< /c8y-admon-info >}}
+
+#### To add the widget {#to-add-the-unit-conversion-graph-widget}
+
+1. Open a dashboard in Digital Twin Manager, for example the home dashboard, and click **Edit**.
+2. Click **Add widget** and select **Unit conversion graph**.
+3. Under **Data point selection**, select at least one data point. The data points can belong to different devices or assets, and they can use different units.
+4. Click **Save**.
+
+The widget shows a graph of the values of the last day. Below the graph, a table shows each data point with its device or asset, its measured unit, and its display unit.
+
+#### To show a data point in another unit {#to-show-a-data-point-in-another-unit}
+
+- In the row of the data point, select a unit in the **Display unit** dropdown.
+
+The graph converts the values of the data point into the selected unit. The dropdown lists each unit of the unit definition that has conversion factors, also combined with each configured prefix, for example Pa, hPa, and kPa. Initially, the dropdown shows the measured unit. Each data point has its own display unit. Data points with the same display unit share a Y axis.
+
+{{< c8y-admon-info >}}
+The widget does not save the display units. When you open the dashboard again, the widget shows the measured units.
+{{< /c8y-admon-info >}}
+
+#### To change the time range {#to-change-the-time-range-of-the-unit-conversion-graph}
+
+- Select **Last minute**, **Last hour**, **Last day**, **Last week**, or **Last month** in the dropdown above the graph.
+
+The widget shows the measured values of the time range up to now, without aggregation. To load the latest values, click the reload icon next to the dropdown. To zoom into the graph, scroll in the graph.
+
+#### Units the widget cannot convert {#units-the-widget-cannot-convert}
+
+If the widget cannot convert a data point, the graph shows the values as measured and the **Display unit** column shows one of the following:
+
+- "The unit is not in the unit catalog.": No alias or derived mapping matches the unit of the data point. The widget compares the unit exactly, including uppercase and lowercase letters. To convert the data point, add its unit as an alias on the **Unit definitions** page.
+- "The unit cannot be converted.": The unit is in the unit catalog, but it has no conversion factors.
+- A dash: The data point has no unit, or Digital Twin Manager could not look up the unit. In the second case, Digital Twin Manager also shows an error message.
