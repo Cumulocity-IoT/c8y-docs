@@ -14,7 +14,7 @@ This software includes portions of third-party products.
 
 For the copyright notices, licenses, and disclaimers of the third-party software that {{< product-c8y-iot >}} Latest delivers to your browser or device, refer to the [third-party terms for {{< product-c8y-iot >}} Latest](https://third-parties.c8y.io/third-party-terms/3rd-party-licenses-Cumulocity-Latest-client-side.html).
 
-Software that runs only on {{< company-c8y >}} servers is not distributed to you. Customers with access to the {{< c8y-resources-server >}} find the third-party terms for all software in {{< product-c8y-iot >}} Latest, including the software that runs only on {{< company-c8y >}} servers, in the [`ThirdPartyInformation/Cumulocity-Latest/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/Cumulocity-Latest/) directory.
+Customers with access to the {{< c8y-resources-server >}} find the third-party terms for all software in {{< product-c8y-iot >}} Latest, including software that runs only on {{< company-c8y >}} servers, in the [`ThirdPartyInformation/Cumulocity-Latest/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/Cumulocity-Latest/) directory.
 
 ### {{< product-c8y-iot >}} Edge {#cumulocity-edge}
 
