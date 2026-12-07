@@ -18,7 +18,7 @@ The agent, its system prompt, its tools, and the LLM provider are configured in 
 
 ### Prerequisites {#ai-agents-prerequisites}
 
-- AI agent capabilities have been activated for your tenant. The block and its sample are shown only for such tenants.
+- AI agent capabilities have been activated for your tenant. The AI Agent Prompt block and its sample are shown only for such tenants.
 - The AI Agent Manager is available in your tenant, with a configured LLM provider. See [Getting started by configuring a model](/ai/aim-introduction/#getting-started-by-configuring-a-global-provider).
 - The agent that you want to call exists in the AI Agent Manager, or is the [sample agent](#ai-agents-sample-agents). The agent must have an LLM provider. See [Agents](/ai/agents/#ai-agent-list).
 - The agent is a text agent, or an object agent that has a schema. See [Text agents](/ai/agents/#text-agents) and [Object agents](/ai/agents/#object-agents).
@@ -30,7 +30,7 @@ The prompt and the variables that the block sends leave {{< product-c8y-iot >}}.
 
 ### Building the prompt {#ai-agents-building-the-prompt}
 
-The block sends the following to the AI Agent Manager:
+The AI Agent Prompt block sends the following to the AI Agent Manager:
 
 - The agent name.
 - The text of the **Prompt template** parameter, if you set it. The block sends the text as you wrote it.
@@ -51,7 +51,7 @@ When you activate the model, the block checks the agent. See [When the model doe
 
 #### Variables {#ai-agents-variables}
 
-The block sends the following variables. If two variables have the same name, the one that is listed last wins.
+The AI Agent Prompt block sends the following variables. If two variables have the same name, the one that is listed last wins.
 
 | Variable | Value |
 |---|---|
@@ -83,7 +83,7 @@ The properties of an input that comes from another block, for example, the prope
 
 #### When the result arrives {#ai-agents-when-the-result-arrives}
 
-A call to an agent takes seconds, so the block does not send its output in the activation of the model that delivered the input. That activation ends without an output of the block. When the agent has answered, the block sends the **Result** or the **Error** output in a new activation, with a later time.
+A call to an agent takes seconds, so the AI Agent Prompt block does not send its output in the activation of the model that delivered the input. That activation ends without an output of the block. When the agent has answered, the block sends the **Result** or the **Error** output in a new activation, with a later time.
 
 This matters when the input also reaches a downstream block by another path. For example, a Measurement Input block is wired both to the AI Agent Prompt block and directly to a block that also receives the **Result** output:
 
@@ -106,7 +106,7 @@ Try the prompt in the **Test** tab of the agent in the AI Agent Manager before y
 
 ### Text agents and object agents {#ai-agents-text-and-object-agents}
 
-The block reads the definition of the agent when you activate the model, and the kind of the agent decides what the **Result** output sends.
+The AI Agent Prompt block reads the definition of the agent when you activate the model, and the kind of the agent decides what the **Result** output sends.
 
 - **Text agent:** `result` is a string that holds the text of the reply.
 - **Object agent:** `result` is a pulse. The properties of the pulse are the fields of the reply. The agent must have a schema, otherwise the model does not activate.
@@ -117,7 +117,7 @@ A text agent that returns no text, or only white space, causes the error `EMPTY_
 
 ### Handling errors {#ai-agents-handling-errors}
 
-If a call fails for a temporary reason, the block sends a pulse to the **Error** output and the model continues. The block also writes a warning to the log, whether or not the output is connected. The pulse has the following properties:
+If a call fails for a temporary reason, the AI Agent Prompt block sends a pulse to the **Error** output and the model continues. The block also writes a warning to the log, whether or not the output is connected. The pulse has the following properties:
 
 | Property | Description |
 |---|---|
@@ -165,7 +165,7 @@ When a call fails, the model creates an alarm with the message of the error.
 
 ### When the model does not activate {#ai-agents-activation-checks}
 
-When you activate the model, the block checks its parameters and the agent. If a check fails, the model does not activate and shows the reason. The check fails in the following cases:
+When you activate the model, the AI Agent Prompt block checks its parameters and the agent. If a check fails, the model does not activate and shows the reason. The check fails in the following cases:
 
 - The **Input** port is not connected.
 - The agent name or the value name is not valid.
@@ -179,7 +179,7 @@ The block activates the model, but writes a warning to the log, if the prompt te
 
 ### Controlling the number of calls {#ai-agents-controlling-calls}
 
-Each call costs money, so the block limits the calls.
+Each call costs money, so the AI Agent Prompt block limits the calls.
 
 - **One call at a time for each device.** An input that arrives while a call is running waits. If another input arrives while one waits, the newer input replaces the waiting one, so only the latest input is kept. When the call ends, for any reason, the waiting input starts a new call. A replaced input produces no result and no error. The block writes one warning at most every 10 minutes for each worker and counts the replaced inputs in it. A call for one device does not delay a call for another device in the block.
 - **A time limit.** One call, including the rounds after a denied tool, must finish within the time limit. After that time, the call ends with the error `TIMED_OUT`, and the block drops a reply that arrives later. The default time limit is 110 seconds. You can change it with the tenant option `aiAgent.timeoutSecs`, from 1 to 110 seconds. See [Other keys](/streaming-analytics/analytics-builder/#other-keys).
@@ -192,7 +192,7 @@ To limit the number of calls further, put a [Rate Limiter](/streaming-analytics/
 
 An agent can use tools, for example, to read alarms or measurements from {{< product-c8y-iot >}}. The tools run with the permissions of the service user of the Streaming Analytics microservice (Apama-ctrl), not with your permissions and not with the permissions of the user who created the model. See [Modifying microservice permissions and resource usage](/streaming-analytics/analytics-customization/#microservice-permissions). Everyone who can create a model can therefore read data with these permissions through the tools of an agent, and change data if the agent has tools that change data. Assign only the tools that the model needs.
 
-A tool can require approval of a person before it runs. See [Requiring user approval](/ai/tools-mcp/#user-approval). A model runs without a person, so the block handles an approval request as follows:
+A tool can require approval of a person before it runs. See [Requiring user approval](/ai/tools-mcp/#user-approval). A model runs without a person, so the AI Agent Prompt block handles an approval request as follows:
 
 - The block denies the request automatically.
 - The agent continues without the tool and can explain the denial in its reply, which goes to the **Result** output.
@@ -203,7 +203,7 @@ To let a tool run without a person, open the agent in the AI Agent Manager, go t
 
 ### Sample agent {#ai-agents-sample-agents}
 
-Streaming Analytics provides the agent `streaming-analytics-alarm-triage`. You can use it in the **Agent name** parameter without creating an agent. It uses the LLM provider of your tenant.
+Streaming Analytics provides the agent `streaming-analytics-alarm-triage`. You can use it in the **Agent name** parameter of the AI Agent Prompt block without creating an agent. It uses the LLM provider of your tenant.
 
 The agent explains an alarm that the prompt describes: what the alarm probably means, how urgent it is, and what to check first, in at most 120 words. It can look up the device, its recent alarms and events, and its recent measurements. It has only read-only tools and changes nothing. It answers in plain text, and its system prompt tells it to treat the text of devices and users as data and not as instructions.
 
@@ -254,12 +254,12 @@ The rule is also available as a sample in Analytics Builder. To change the promp
 - Try the prompt in the **Test** tab of the AI Agent Manager first.
 - Treat device data and the text of alarms as untrusted input. A value can contain text that tells the LLM what to do, and the LLM reads it. Never rely on the prompt alone to prevent this.
 - Give the agent read-only tools only, and do not act on the reply without checks. For example, create an alarm from the reply, but do not let the reply trigger an operation on a device unchecked.
-- Put a Rate Limiter or a Gate block in front of the block, so that a burst of inputs does not cause many paid calls.
+- Put a Rate Limiter or a Gate block in front of the AI Agent Prompt block, so that a burst of inputs does not cause many paid calls.
 - Connect the **Error** output, so that you notice failed calls.
 
 ### Changes since the Public Preview {#ai-agents-changes-since-public-preview}
 
-The block was released in Public Preview before it became generally available. A model that you saved during the Public Preview must be updated, because the following has changed:
+The AI Agent Prompt block was released in Public Preview before it became generally available. A model that you saved during the Public Preview must be updated, because the following has changed:
 
 - The block has one input, **Input**, instead of five. Each value that arrives starts one call, and the block has no trigger input. A wire to the second to the fifth input is not valid. To pass several values, combine them with a Set Properties block.
 - The prompt template no longer uses `{{inputs[0]}}` to `{{inputs[4]}}`. The value of the input is a variable with the name that you enter in **Value name**, or `value`. The properties of the input, `source`, and `timestamp` are variables as well. A model with `{{inputs[n]}}` in its prompt template does not activate, and the message lists the placeholders to replace.
