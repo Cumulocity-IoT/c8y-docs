@@ -21,13 +21,20 @@ The Administration application utilizes various REST APIs for its functionality,
 
 ### AI agent {#ai-agent}
 
-An AI agent is a configured assistant that answers requests in natural language with the help of a large language model (LLM). Each agent has a system prompt that defines its role, a set of tools to read or change data, and a model of an LLM provider. You create and manage agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [expert agents](#expert-agent).
+An AI agent is a component that uses a large language model (LLM) and tools to carry out a task. You configure each agent with a [system prompt](#system-prompt) that defines its role, a set of [tools](#tool) to read or change data, and a model of an LLM provider. You create and manage agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [expert agents](#expert-agent). Do not confuse AI agents with [device agents](#device-agent), which connect devices to the platform.
 
 See also [Agents](/ai/agents/) in the documentation.
 
 {{< c8y-details title="Developer details" >}}
 Applications talk to an agent through the REST API of the AI Agent Manager, for example, with `POST /service/ai/agent/text/{agent-name}` for a text agent or `POST /service/ai/agent/object/{agent-name}` for an object agent. The OpenAPI specification is available in each tenant at `/service/ai/api-json`.
 {{< /c8y-details >}}
+
+
+### AI agent availability {#ai-agent-availability}
+
+AI agent availability is a switch in the control panel of the [AI Agent Manager](#ai-agent-manager) that turns all [AI agents](#ai-agent) of a tenant on or off. While it is off, every agent run fails and applications that rely on agents, such as the [Assistant](#assistant), get no response. The configuration of agents, tools, and models is kept.
+
+See also [Control panel](/ai/control-panel/) in the documentation.
 
 
 ### AI Agent Manager {#ai-agent-manager}
@@ -150,7 +157,7 @@ Property definitions are configurable attributes within an [asset definition](#a
 
 ### Assistant {#assistant}
 
-The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant is an [expert agent](#expert-agent) of the [AI Agent Manager](#ai-agent-manager).
+The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant is an [expert agent](#expert-agent) of the [AI Agent Manager](#ai-agent-manager). "Assistant" is the name of this feature. It is not a general term for an [AI agent](#ai-agent).
 
 See also [Assistant](/assistant/assistant-introduction/) in the documentation.
 

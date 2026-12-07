@@ -83,6 +83,13 @@ See also [Viewing logs in the Streaming Analytics application](/streaming-analyt
 The official online forum and knowledge base for {{< product-c8y-iot >}} users and developers to ask questions, share solutions, find tutorials, and stay updated on platform news and events. See [https://community.cumulocity.com/](https://community.cumulocity.com/).
 
 
+### Text agent {#text-agent}
+
+A text agent is an [AI agent](#ai-agent) that returns natural-language text. Use a text agent when a person reads the response. Compare with the [object agent](#object-agent).
+
+See also [Agents](/ai/agents/) in the documentation.
+
+
 ### Thick Edge {#thick-edge}
 
 Thick Edge is an informal term for {{< product-c8y-iot >}} Edge, see [{{< product-c8y-iot >}} Edge](#edge).

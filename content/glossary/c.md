@@ -133,6 +133,13 @@ A client requests credential vending with the header `X-Iceberg-Access-Delegatio
 {{< /c8y-details >}}
 
 
+### Custom agent {#custom-agent}
+
+A custom agent is an [AI agent](#ai-agent) that you create in the [AI Agent Manager](#ai-agent-manager), either from scratch or by cloning a [subscribed agent](#subscribed-agent). You can edit its system prompt, tools, and model. A custom agent with the same name as a subscribed agent overrides the subscribed agent.
+
+See also [Agents](/ai/agents/) in the documentation.
+
+
 ### {{< product-c8y-iot >}} CLI (Command Line Interface) {#cumulocity-cli}
 
 The {{< product-c8y-iot >}} CLI (Command Line Interface) is a software tool provided by {{< product-c8y-iot >}} that offers a command-line interface for interacting with the platform. It enables developers, administrators, and automation scripts to manage platform resources directly from a terminal. See also the [CLI documentation](https://goc8ycli.netlify.app/docs/introduction/).
