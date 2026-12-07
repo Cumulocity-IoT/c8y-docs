@@ -4,7 +4,7 @@ title: Local providers
 layout: redirect
 ---
 
-Local providers allow you to configure agent-specific AI provider and model settings that override the global provider configuration. This enables you to use different AI models or providers for different agents based on their specific requirements.
+Local providers allow you to configure agent-specific AI provider and model settings that override the global provider configuration. This enables you to use different AI models or providers for different agents based on their specific requirements. Here, local means agent-specific. It does not mean that the model runs locally. A local provider can use any supported provider, including a self-hosted one.
 
 ### What are local providers? {#what-are-local-providers}
 
