@@ -1,5 +1,5 @@
 ---
-date: "2026-12-07"
+date: "2026-12-14"
 title: "DataHub 2.0 is now generally available"
 product_area: Analytics
 change_type:
