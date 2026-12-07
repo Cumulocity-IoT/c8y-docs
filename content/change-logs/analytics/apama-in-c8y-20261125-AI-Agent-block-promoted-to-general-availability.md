@@ -29,6 +29,6 @@ The block now behaves differently in the following ways:
 - The block makes one call at a time for each device and keeps only the latest input that arrives meanwhile. A call has a time limit of 110 seconds, which you can lower with the tenant option `aiAgent.timeoutSecs`. The block does not repeat a failed call and makes no calls in simulation mode.
 - The block denies every request of the agent for approval of a tool call, because no person is available to approve it. The agent then continues without that tool. To let a tool run from a model, set **User approval** of the tool to **Never** in the AI Agent Manager.
 
-Models that were saved during the Public Preview must be updated. A model that has a wire to the second to the fifth input, or a prompt template with the placeholders `{{inputs[0]}}` to `{{inputs[4]}}`, does not activate. Connect one input, and replace each placeholder with the name of a variable. To pass several values, combine them with a Set Properties block. A model that has only the first input wired and no such placeholders continues to work.
+Models saved during the Public Preview that use the removed inputs or `{{inputs[n]}}` placeholders must be updated. See [Changes since the Public Preview](/streaming-analytics/analytics-builder/#ai-agents-changes-since-public-preview) for the required changes.
 
 See [Using AI agents in models](/streaming-analytics/analytics-builder/#using-ai-agents-in-models) for the prerequisites, the data that leaves {{< product-c8y-iot >}}, the costs, and how to build a prompt and handle errors.
