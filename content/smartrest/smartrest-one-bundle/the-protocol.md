@@ -60,7 +60,7 @@ The following examples illustrate the rules stated above:
 
 Similar to [{{< product-c8y-iot >}} REST implementation](https://{{< domain-c8y >}}/api/core/#section/REST-implementation) every communication in SmartREST which can lead to data update (i. e., POST, PUT, DELETE) supports four processing modes, PERSISTENT, TRANSIENT, QUIESCENT or CEP.
 
-If the data sent to the SmartREST endpoint must be both stored in {{< product-c8y-iot >}} database and be transferred to real-time processing, then PERSISTENT mode should be set. It is also enabled by default and does not require additional configuration.
+If the data sent to the SmartREST endpoint must be both stored in the {{< product-c8y-iot >}} operational store and be transferred to real-time processing, then PERSISTENT mode should be set. It is also enabled by default and does not require additional configuration.
 
 In case when it is only needed to communicate data to real-time processing, the TRANSIENT processing mode should be specified by adding it to the header of HTTP request:
 
@@ -72,14 +72,16 @@ In case when it is only needed to communicate data to real-time processing, the 
 
 	100,1234456
 
-With TRANSIENT mode in the header the body data is not persisted in {{< product-c8y-iot >}} database.
+With TRANSIENT mode in the header the body data is not persisted in the {{< product-c8y-iot >}} operational store.
 
-During real-time processing, CEP scripts can be used to define if updates should be stored in the database or not.
+During real-time processing, CEP scripts can be used to define if updates should be stored in the operational store or not.
 
-The QUIESCENT processing mode should be specified if data sent to the SmartREST endpoint must be both stored in the {{< product-c8y-iot >}} database and be transferred to real-time processing but real-time notifications must be disabled. Currently, the QUIESCENT processing mode is applicable for measurements and events only.
+The QUIESCENT processing mode should be specified if data sent to the SmartREST endpoint must be both stored in the {{< product-c8y-iot >}} operational store and be transferred to real-time processing but real-time notifications must be disabled. Currently, the QUIESCENT processing mode is applicable for measurements and events only.
 
 The CEP processing mode should be specified if data sent to the SmartREST endpoint must only be transiently sent to real-time processing engine with real-time notifications disabled. Currently, the CEP processing mode is applicable for measurements and events only.
 
 {{< c8y-admon-info >}}
 Events are always delivered to CEP/Apama for all processing modes. This is independent from real-time notifications.
+
+If your tenant subscribes to [DataHub 2.0](/streaming-lake-ingestion/datahub-2-overview/), Streaming Lake Ingestion receives the same data as Streaming Analytics. It stores the data in the lakehouse in all processing modes, including TRANSIENT and CEP.
 {{< /c8y-admon-info >}}

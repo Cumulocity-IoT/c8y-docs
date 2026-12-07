@@ -17,7 +17,8 @@ Streaming Lake Ingestion stores all incoming real-time data into your lakehouse.
 
 Depending on your use case, you can use a combination of options outside of Streaming Lake Ingestion to influence how data appears in your lakehouse:
 
-* Use Edge or Data Preparation to change data to more user-friendly names, execute simple calculations, or route data using processing modes.
+* Use Edge or Data Preparation to change data to more user-friendly names or execute simple calculations.
+* Use the TRANSIENT or CEP [processing mode](https://{{< domain-c8y >}}/api/core/#section/REST-implementation/HTTP-usage) to store data in the lakehouse but not in the operational store. Processing modes do not keep data out of the lakehouse.
 * Use Digital Twin Manager to promote data points to asset level.
 * Use Streaming Analytics to create new data in your desired output format.
 * Use the data broker to transfer data between tenants.
@@ -48,6 +49,10 @@ If the data was changed and it is not visible, check the [Active alarms](/stream
 ### I see a device in the lakehouse but not in the operational store {#device-not-in-operational-store}
 
 After you delete a device, {{< product-c8y-iot >}} removes it from the operational store. The device remains visible in the historical data in the lakehouse for long-term reporting.
+
+### I see a measurement or event in the lakehouse but not in the operational store {#data-not-in-operational-store}
+
+Streaming Lake Ingestion receives the same data as Streaming Analytics, in all [processing modes](https://{{< domain-c8y >}}/api/core/#section/REST-implementation/HTTP-usage). The operational store does not store data sent with the TRANSIENT or CEP processing mode, but Streaming Lake Ingestion stores this data in the lakehouse.
 
 ### I see a device in `latest_inventory` but not in `cdc_inventory` {#latest-inventory-not-in-cdc}
 
