@@ -74,7 +74,7 @@ The columns of the `inventory` table are:
 * `childAdditions` contains a list of IDs of services linked to a device.
 * `childAssets` contains a list of IDs of child assets of an asset.
 * `childDevices` contains a list of IDs of child devices of an asset or device.
-* `someproperty` contains 10. {{< product-c8y-iot >}} creates additional columns in the `inventory` table when there are top-level properties of an atomic type in the managed object (character strings, numbers, booleans).
+* `someproperty` contains 10. {{< product-c8y-iot >}} creates additional columns in the `inventory` table when there are non-struct top-level properties in the managed object (character strings, numbers, booleans, lists).
 
 Additional columns may be visible depending on your use of {{< product-c8y-iot >}}. For example, once the device has emitted measurements, you will see a column `supportedMeasurements` with a list of the measurement fragments sent by the device.
 
