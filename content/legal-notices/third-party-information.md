@@ -8,13 +8,13 @@ sector:
 
 This software includes portions of third-party products.
 
-### {{< product-c8y-iot >}} Latest {#cumulocity-latest}
+### Latest version of {{< product-c8y-iot >}} {#latest-version}
 
-{{< product-c8y-iot >}} Latest is the version of the platform that {{< company-c8y >}} runs in the cloud and updates continuously, as described in [Continuous deployment](/service-terms/releases/#continuous-deployment).
+{{< company-c8y >}} runs the latest version of {{< product-c8y-iot >}} in the cloud and updates it continuously, as described in [Continuous deployment](/service-terms/releases/#continuous-deployment).
 
-For the copyright notices, licenses, and disclaimers of the third-party software that {{< product-c8y-iot >}} Latest delivers to your browser or device, refer to the [third-party terms for {{< product-c8y-iot >}} Latest](https://third-parties.c8y.io/third-party-terms/3rd-party-licenses-Cumulocity-Latest-client-side.html).
+For the copyright notices, licenses, and disclaimers of the third-party software that the latest version of {{< product-c8y-iot >}} delivers to your browser or device, refer to the [third-party terms for the latest version of {{< product-c8y-iot >}}](https://third-parties.c8y.io/third-party-terms/3rd-party-licenses-Cumulocity-Latest-client-side.html).
 
-Customers with access to the {{< c8y-resources-server >}} find the third-party terms for all software in {{< product-c8y-iot >}} Latest, including software that runs only on {{< company-c8y >}} servers, in the [`ThirdPartyInformation/Cumulocity-Latest/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/Cumulocity-Latest/) directory.
+Customers with access to the {{< c8y-resources-server >}} find the third-party terms for all software in the latest version of {{< product-c8y-iot >}}, including software that runs only on {{< company-c8y >}} servers, in the [`ThirdPartyInformation/Cumulocity-Latest/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/Cumulocity-Latest/) directory.
 
 ### {{< product-c8y-iot >}} Edge {#cumulocity-edge}
 
@@ -26,7 +26,7 @@ For other deliverables, such as the annual releases, the third-party terms of ea
 
 ### Software bill of materials {#software-bill-of-materials}
 
-Customers can download a software bill of materials (SBOM) for {{< product-c8y-iot >}} Latest, for each {{< product-c8y-iot >}} Edge release, and for each component version from the [`ThirdPartyInformation/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/) directory of the {{< c8y-resources-server >}}. The README file in that directory describes the files.
+Customers can download a software bill of materials (SBOM) for the latest version of {{< product-c8y-iot >}}, for each {{< product-c8y-iot >}} Edge release, and for each component version from the [`ThirdPartyInformation/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/) directory of the {{< c8y-resources-server >}}. The README file in that directory describes the files.
 
 ### Source code {#source-code}
 
