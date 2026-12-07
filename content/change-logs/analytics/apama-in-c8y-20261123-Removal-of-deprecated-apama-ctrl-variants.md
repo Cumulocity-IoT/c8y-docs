@@ -25,6 +25,6 @@ With Apama-ctrl-mt, your tenant has the following capabilities:
 
 **Migrate your tenants**
 
-If you manage the microservice subscriptions of your tenants, move each tenant that still uses one of the removed microservices to Apama-ctrl-mt. Unsubscribe the tenant from the old microservice, then subscribe it to Apama-ctrl-mt. A tenant cannot be subscribed to both at the same time. Your analytic models and smart rules continue to work after the migration.
+If you manage the microservice subscriptions of your tenants, move each tenant that still uses one of the removed microservices to Apama-ctrl-mt. First subscribe the parent tenant to Apama-ctrl-mt, if it is not subscribed yet: Apama-ctrl-mt does not work on a subtenant until its parent tenant is subscribed (see [Parent tenant not subscribed](/streaming-analytics/troubleshooting/#parent-tenant-not-subscribed)). Then unsubscribe the tenant from the old microservice and subscribe it to Apama-ctrl-mt. A tenant cannot be subscribed to both at the same time. Your analytic models and smart rules continue to work after the migration.
 
 See [Microservice runtime and applications](/streaming-analytics/introduction-analytics/#microservice-and-applications) for the capabilities of each Apama-ctrl microservice.
