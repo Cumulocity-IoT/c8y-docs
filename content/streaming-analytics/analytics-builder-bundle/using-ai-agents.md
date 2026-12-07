@@ -156,7 +156,7 @@ The block does not output anything for an input that a later input replaced. See
 
 #### To create an alarm for a failed call {#to-create-an-alarm-for-a-failed-call}
 
-1. Add an Alarm Output block. For **Severity**, select a severity, and for **Alarm Type**, enter a type such as `ai_agent_failed`.
+1. Add an Alarm Output block. For **Output Destination**, select the source device, or **Trigger Device** for a model that processes multiple devices. For **Severity**, select a severity, and for **Alarm Type**, enter a type such as `ai_agent_failed`.
 2. Connect the **Error** output of the AI Agent Prompt block to the **Create Alarm** input of the Alarm Output block.
 3. Add an Extract Property block, set **Property Path** to `message`, and connect the **Error** output to it.
 4. Connect the output of the Extract Property block to the **Message** input of the Alarm Output block.
