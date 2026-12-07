@@ -86,13 +86,6 @@ Streaming Lake Ingestion is the feature of [{{< product-c8y-iot >}} DataHub](#da
 See [DataHub 2.0 overview](/streaming-lake-ingestion/datahub-2-overview/) in the documentation.
 
 
-### Subscribed agent {#subscribed-agent}
-
-A subscribed agent is an [AI agent](#ai-agent) that comes with an installed {{< product-c8y-iot >}} application or plugin. Subscribed agents are read-only in the [AI Agent Manager](#ai-agent-manager). To change one, create a custom agent with the same name.
-
-See also [Subscribed agents](/ai/agents/#subscribed-agents) in the documentation.
-
-
 ### Subscription
 
 In {{< product-c8y-iot >}}, a subscription denotes the process by which a [tenant](#tenant) is granted access to an [web application](#web-application) from the [Administration application](#administration-application). A superior tenant (like an [{{< enterprise-tenant >}}](#enterprise-tenant) or the [{{< management-tenant >}}](#management-tenant))) subscribes [applications](#application) and [microservices](#microservice) to its subtenants.
