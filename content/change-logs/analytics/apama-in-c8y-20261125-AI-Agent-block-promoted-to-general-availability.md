@@ -15,7 +15,7 @@ ticket: PAB-5481
 version: <FIRST apama-in-c8y VERSION THAT CONTAINS THE GA CHANGE>
 ---
 
-The [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt) block, previously released in [Public Preview](/change-logs/?component=.component-M5-cepIIS#apama-in-c8y-20260205-add-ai-agent-block-in-public-preview), is now Generally Available (GA).
+The [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt) block, previously released in [Public Preview](/change-logs/?component=.component-streaming-analytics#apama-in-c8y-20260205-add-ai-agent-block-in-public-preview), is now Generally Available (GA).
 
 The block no longer requires the preview blocks feature to be enabled. It is available in the Analytics Builder palette only for tenants for which AI agent capabilities have been activated. The block has moved from the **Calculation** section of the palette to the new **AI/ML** section, which holds the blocks for artificial intelligence and machine learning.
 
