@@ -18,7 +18,7 @@ Software that runs only on {{< company-c8y >}} servers is not distributed to you
 
 ### {{< product-c8y-iot >}} Edge {#cumulocity-edge}
 
-Third-party terms are specific to each {{< product-c8y-iot >}} Edge release. Edge customers find them in the `ThirdPartyInformation/Cumulocity-Edge-`*x.y.z*`/` directory of the [{{< c8y-resources-server >}}]({{< c8y-resources-server-link >}}), where *x.y.z* is the full version number of the release, for example `2026.0.1`. If you do not have credentials for the {{< c8y-resources-server >}}, [contact {{< product-c8y-iot >}} Support](/additional-resources/contacting-support/).
+Third-party terms are specific to each {{< product-c8y-iot >}} Edge release. Edge customers find them in the [`ThirdPartyInformation/Cumulocity-Edge/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/Cumulocity-Edge/) directory of the {{< c8y-resources-server >}}, in the subdirectory for the full version number of the release, for example `2026.0.1`. If you do not have credentials for the {{< c8y-resources-server >}}, [contact {{< product-c8y-iot >}} Support](/additional-resources/contacting-support/).
 
 ### Other deliverables {#other-deliverables}
 
@@ -30,4 +30,4 @@ Customers can download a software bill of materials (SBOM) for {{< product-c8y-i
 
 ### Source code {#source-code}
 
-Some open-source components are licensed under licenses that entitle you to their source code. The third-party terms describe how to get it. To request the source code of an open-source component, email [compliance@cumulocity.com](mailto:compliance@cumulocity.com) with the name of the component and the {{< product-c8y-iot >}} product and version that you use.
+Some open-source components are licensed under licenses that entitle you to their source code. The third-party terms describe how to get it. To request the source code of an open-source component, email [compliance@cumulocity.com](mailto:compliance@cumulocity.com).
