@@ -24,7 +24,7 @@ Third-party terms are specific to each {{< product-c8y-iot >}} Edge release. Edg
 
 For other deliverables, such as the annual releases, the third-party terms of each component version are in the [`ThirdPartyInformation/ByProductComponent/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/ByProductComponent/) directory of the {{< c8y-resources-server >}}. In most cases, they are also in a third-party license terms file (typically `3rd-party-licenses-*.html`) that is included with or linked from each installation package.
 
-### Software bills of materials {#software-bills-of-materials}
+### Software bill of materials {#software-bill-of-materials}
 
 Customers can download a software bill of materials (SBOM) for {{< product-c8y-iot >}} Latest, for each {{< product-c8y-iot >}} Edge release, and for each component version from the [`ThirdPartyInformation/`]({{< c8y-resources-server-link >}}ThirdPartyInformation/) directory of the {{< c8y-resources-server >}}. The README file in that directory describes the files.
 
