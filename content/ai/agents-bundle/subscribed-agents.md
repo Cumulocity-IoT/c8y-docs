@@ -22,9 +22,9 @@ Subscribed agents properties:
 
 - **Require global provider**: Subscribed agents use your configured global provider unless they specify a local provider. Without a global provider configured, subscribed agents remain inactive.
 
-- **Read-only configuration**: You cannot modify the system prompt or tools of subscribed agents. However, you view their configuration to understand their capabilities. You also overwrite the subscribed agent with a custom agent. Custom agents with the same name as the subscribed one are preferred.
+- **Read-only configuration**: You cannot modify the system prompt or tools of subscribed agents. However, you view their configuration to understand their capabilities. You can also override the subscribed agent with a custom agent. Custom agents with the same name as the subscribed one are preferred.
 
-- **Automatic updates**: When the providing application updates the agent definition, changes appear automatically in your AI Agent Manager as long as you haven't overwritten it.
+- **Automatic updates**: When the providing application updates the agent definition, changes appear automatically in your AI Agent Manager as long as you haven't overridden it.
 
 ### Viewing subscribed agents {#viewing-subscribed-agents}
 
@@ -44,14 +44,14 @@ You test subscribed agents the same way as custom agents:
 2. Navigate to the **Test** tab.
 3. Enter a prompt and observe the agent's response.
 
-### Overruling subscribed agents {#aligning-subscribed-agents}
+### Overriding subscribed agents {#overriding-subscribed-agents}
 
-While you cannot change the core configuration of subscribed agents, you align them by overruling the agent with a custom agent of the same name. To do so, use one of the following options:
+While you cannot change the core configuration of subscribed agents, you can override them with a custom agent of the same name. To do so, use one of the following options:
 
 - In the agent list, click the actions menu of the subscribed agent and select **Clone**.
 - In the details of the subscribed agent, click **Clone agent** in the information banner.
 
-The clone keeps the name of the subscribed agent and opens, so you can align it to your needs. From now on, all calls to this agent name, from any application, use the new custom agent.
+The clone keeps the name of the subscribed agent and opens, so you can adapt it to your needs. From now on, all calls to this agent name, from any application, use the new custom agent.
 
 In the agent list, the custom agent shows an **overrides** tag, and the subscribed agent shows an **overridden** tag and a dimmed icon. The details of an overridden agent show a warning that it is not used while the custom agent exists. To hide overridden agents from the list, turn on **Hide overridden** in the action bar.
 
@@ -59,7 +59,7 @@ To use the subscribed agent again, delete the custom agent that overrides it.
 
 ### Subscribed agent versioning {#versioning-agents}
 
-While agents in general are not versioned, subscribed agents are versioned. They are provided by a custom or subscribed plugin that gets versioned, so the agents also exist in different versions. The AI Agent Manager shows the "latest" version of the plugin-agent. However, a custom application might use a different version. If the agent is overruled, always the custom user-defined agent is used. 
+While agents in general are not versioned, subscribed agents are versioned. They are provided by a custom or subscribed plugin that gets versioned, so the agents also exist in different versions. The AI Agent Manager shows the "latest" version of the plugin-agent. However, a custom application might use a different version. If the agent is overridden, always the custom user-defined agent is used. 
 
 ### Removing subscribed agents {#removing-subscribed-agents}
 

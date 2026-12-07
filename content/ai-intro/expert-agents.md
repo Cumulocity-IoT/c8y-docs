@@ -12,7 +12,7 @@ weight: 20
 
 Expert agents are predefined agentic workflows that come with the {{< product-c8y-iot >}} applications and plugins to perform specific tasks. You use them without writing a system prompt or selecting tools. For example, the Assistant is an expert agent.
 
-To change the behavior of an expert agent that appears as a subscribed agent in the AI Agent Manager, create a custom agent with the same name in the AI Agent Manager. The custom agent then overrides the expert agent in all applications. For details, see [Overruling subscribed agents](/ai/agents/#aligning-subscribed-agents).
+To change the behavior of an expert agent that appears as a subscribed agent in the AI Agent Manager, create a custom agent with the same name in the AI Agent Manager. The custom agent then overrides the expert agent in all applications. For details, see [Overriding subscribed agents](/ai/agents/#overriding-subscribed-agents).
 
 ### Assistant {#assistant-intro}
 
