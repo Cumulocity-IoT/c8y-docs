@@ -107,6 +107,8 @@ You can also use AI Workbench from MCP-capable clients outside of {{< product-c8
 - **Transport**: Streamable HTTP
 - **Authentication**: An `Authorization` header with every request, either Basic authentication with your {{< product-c8y-iot >}} credentials or a Bearer token. With a session cookie only, the code runs, but its API calls fail.
 
+Use a dedicated user for each external client, with only the permissions that the client needs. You can then disable this user without affecting other users.
+
 For example, a configuration for an MCP client could look like this. The exact format depends on your client:
 
 ```json

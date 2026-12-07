@@ -42,14 +42,12 @@ Use the Assistant to map device payloads in your own format to {{< product-c8y-i
 
 Two widgets create their content with an agent of the AI Agent Manager:
 
-- **"HTML" widget**: The widget configuration contains an AI chat that creates and refines the HTML code of the widget.
-- **"SCADA" widget**: In the **SVG configuration** section, **Generate with AI** analyzes the properties, measurements, alarms, and events of the selected asset and creates an SVG visualization.
-
-<!-- TODO: The HTML widget section in the Cockpit documentation does not describe the AI chat yet. Add it there and link it here. -->
+- **"HTML" widget**: In the **AI Code Assistant** section of the widget configuration, an AI chat creates and refines the code of the widget. For details, see [Creating the widget code with AI](/cockpit/widgets-collection/#html-ai-code-assistant).
+- **"SCADA" widget**: In the **SVG configuration** section, **Generate with AI** analyzes the properties, measurements, alarms, and events of the selected asset and creates an SVG visualization. For details, see [Setting up the "SCADA" widget](/cockpit/widgets-collection/#setting-up-the-scada-widget).
 
 Use these features to create a first version of a widget without writing HTML, JavaScript, or SVG code.
 
-**Status**: The widgets are generally available. The AI generation requires the AI Agent Manager, which is in Public Preview. For details, see [HTML](/cockpit/widgets-collection/#html) and [SCADA](/cockpit/widgets-collection/#scada).
+**Status**: The widgets are generally available. The AI generation requires the AI Agent Manager, which is in Public Preview.
 
 {{< c8y-admon-related >}}
 - [Agentic AI capabilities overview](/ai-intro/ai-overview/) for how the expert agents fit into the agentic AI capabilities.
