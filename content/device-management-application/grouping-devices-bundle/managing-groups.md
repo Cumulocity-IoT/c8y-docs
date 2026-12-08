@@ -49,6 +49,10 @@ The top menu bar of the **Subassets** page provides the following actions:
 **Add asset** is only available on the **Subassets** page of a group. It is not available on the top-level **Groups** page.
 {{< /c8y-admon-info >}}
 
+Assets created with **Add asset** open on the same page. For an asset, the properties defined in its asset definition are displayed at the right, for example its location on a map. For details, see [To view an asset](/dtm/asset-hierarchy/#to-view-an-asset).
+
+![Asset properties](/images/users-guide/DeviceManagement/devmgmt-asset-properties.png)
+
 ### To add a group {#to-add-a-group}
 
 1. Click **Add group** at the right of the top menu bar.
