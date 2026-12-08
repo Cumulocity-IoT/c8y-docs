@@ -12,7 +12,7 @@ build_artifact:
   - value: tc-KXXmo2SUR
     label: apama-in-c8y
 ticket: PAB-5481
-version: <FIRST apama-in-c8y VERSION THAT CONTAINS THE GA CHANGE>
+version: 27.335.0
 ---
 
 The [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt) block, previously released in [Public Preview](/change-logs/?component=.component-streaming-analytics#apama-in-c8y-20260205-add-ai-agent-block-in-public-preview), is now Generally Available (GA).
