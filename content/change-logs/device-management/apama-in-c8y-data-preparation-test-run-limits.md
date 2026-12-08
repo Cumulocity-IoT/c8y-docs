@@ -18,6 +18,6 @@ version:
 This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.
 {{< /c8y-admon-preview >}}
 
-Test runs in the rule editor no longer delay the processing of device messages. The platform now rejects a test run with more than 1000 messages across all tests, and runs none of them.
+Test runs in the rule editor no longer delay the processing of device messages. A test run now runs at most 1000 messages across all tests.
 
 For details, see [Test run limits](/data-preparation/rule-editor/#test-run-limits).

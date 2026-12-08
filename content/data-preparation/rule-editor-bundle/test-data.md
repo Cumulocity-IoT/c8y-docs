@@ -99,7 +99,7 @@ The platform executes your smart function against every test input. The outputs 
 
 A test run has the following limits:
 
-- A test run contains at most 1000 messages across all tests. The platform rejects a test run with more messages and runs none of them.
+- A test run runs at most 1000 messages across all tests. The platform does not run further messages. In each test that it stops, it shows the first message it does not run as failed with the message "Not run".
 - A test run makes at most 1000 `onDeviceCreate` calls. The platform does not make further calls, and shows each of them as failed with the message "Not called".
 - A test run takes at most 20 seconds. The platform does not run messages or `onDeviceCreate` calls that have not started by then, and shows each of them as failed with the message "Not run".
 
