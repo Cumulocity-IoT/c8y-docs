@@ -43,13 +43,13 @@ The top menu bar of the **Subassets** page provides the following actions:
 
 * **Assign devices** - Assigns existing devices or their child devices to the group, see [To assign devices to a group](#to-assign-devices-to-a-group).
 * **Add group** - Adds a new group as a child of the group, see [To add a group](#to-add-a-group).
-* **Add asset** - Creates an asset based on an asset definition and adds it to the group. Asset definitions are managed in the Digital Twin Manager application, see [Working with assets](/dtm/asset-hierarchy/#to-create-an-asset).
+* **Add asset** - Creates an asset and adds it to the group. You can use the default **Group** or **Generic Asset** asset definition or an asset definition created in the Digital Twin Manager application. See [Default asset definitions](/dtm/asset-types/#default-asset-definitions) and [To create an asset](/dtm/asset-hierarchy/#to-create-an-asset).
 
 {{< c8y-admon-info >}}
 **Add asset** is only available on the **Subassets** page of a group. It is not available on the top-level **Groups** page.
 {{< /c8y-admon-info >}}
 
-Assets created with **Add asset** open on the same page. For an asset, the properties defined in its asset definition are displayed at the right, for example its location on a map. For details, see [To view an asset](/dtm/asset-hierarchy/#to-view-an-asset).
+An asset created with **Add asset** also opens on a **Subassets** page. The properties defined in its asset definition are displayed at the right, for example its location on a map. For details, see [To view an asset](/dtm/asset-hierarchy/#to-view-an-asset).
 
 ![Asset properties](/images/users-guide/DeviceManagement/devmgmt-asset-properties.png)
 
@@ -80,7 +80,7 @@ For further information on permissions, see [Managing permissions and roles](/st
 
 1. Hover over the respective entry you want to delete and click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right.
 2. In the resulting dialog box, select what to do with the devices in the group:
-    * **Keep all devices** - Deletes the group and all groups and assets below it. Devices are not deleted, they are only removed from the deleted groups.
+    * **Keep all devices** - Deletes the group and all groups and assets below it. Devices are not deleted but only removed from the deleted groups.
     * **Delete all devices and their data** - Deletes the group and all groups, assets and devices below it, including child devices. To confirm, enter the name of the group.
 3. Click **Delete**.
 

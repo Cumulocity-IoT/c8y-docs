@@ -48,9 +48,9 @@ Unassigning a device does not delete the device, subdevices or any associated da
 
 ### To delete a device {#to-delete-a-device}
 
-Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective device, click **Delete** and confirm the deletion.
+Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective device, click **Delete** and confirm the deletion in the resulting dialog box.
 
-If the device has child devices, select in the resulting dialog box whether to delete only the device (**Delete device**) or the device and all its child devices (**Delete all associated child devices**). To delete the child devices as well, confirm by entering the name of the device.
+If the device has child devices, select in the dialog box whether to delete only the device (**Delete device**) or the device and all its child devices (**Delete all associated child devices**). To delete the child devices as well, confirm by entering the name of the device.
 
 The device will be permanently deleted.
 
