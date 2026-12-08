@@ -21,7 +21,7 @@ The Administration application utilizes various REST APIs for its functionality,
 
 ### AI agent {#ai-agent}
 
-An AI agent is a configured assistant that answers requests in natural language with the help of a large language model (LLM). Each agent has a system prompt that defines its role, a set of tools to read or change data, and a model of an LLM provider. You create and manage agents in the [AI Agent Manager](#ai-agent-manager). Agents that come with {{< product-c8y-iot >}} applications and plugins are [expert agents](#expert-agent).
+An AI agent is a component that uses a large language model (LLM) and tools to carry out a task. You configure each agent with a system prompt that defines its role, a set of [tools](#tool) to read or change data, and a model of an LLM provider. A text agent returns text, and an object agent returns JSON that matches a schema that you define. Agents are either custom agents, which you create and manage in the [AI Agent Manager](#ai-agent-manager), or subscribed agents, which come with installed {{< product-c8y-iot >}} applications and plugins and are read-only. To change a subscribed agent, create a custom agent with the same name.
 
 See also [Agents](/ai/agents/) in the documentation.
 
@@ -150,7 +150,7 @@ Property definitions are configurable attributes within an [asset definition](#a
 
 ### Assistant {#assistant}
 
-The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user. The Assistant is an [expert agent](#expert-agent) of the [AI Agent Manager](#ai-agent-manager).
+The Assistant is a context-aware AI chat panel in the {{< product-c8y-iot >}} applications that support it. It uses the screen that the user is on as context, answers questions with data from the tenant and with the {{< product-c8y-iot >}} documentation, and changes data on request with the permissions of the user.
 
 See also [Assistant](/assistant/assistant-introduction/) in the documentation.
 

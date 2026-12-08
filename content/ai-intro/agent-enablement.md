@@ -32,7 +32,7 @@ Use the AI Agent Manager to create agents for your own use cases, such as an age
 
 ### Customize provided agents {#customize-agents}
 
-Applications and plugins provide agents that appear as subscribed agents in the AI Agent Manager. You cannot change a subscribed agent, but you can overrule it with a custom agent of the same name. Clone the subscribed agent and change the system prompt, the tools, or the LLM provider of the clone. From then on, all calls to this agent name use your version. When you delete your version, the subscribed agent is used again.
+Applications and plugins provide agents that appear as subscribed agents in the AI Agent Manager. You cannot change a subscribed agent, but you can override it with a custom agent of the same name. Clone the subscribed agent and change the system prompt, the tools, or the LLM provider of the clone. From then on, all calls to this agent name use your version. When you delete your version, the subscribed agent is used again.
 
 Use this to adapt an agent to your domain, for example, with your own terminology or with a tool of an MCP server that connects your maintenance management system.
 

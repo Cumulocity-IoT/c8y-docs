@@ -325,7 +325,7 @@ Note the following:
 - To look up the data of your tenant, for example, the measurements that a device sends, the agent sends read requests to the {{< product-c8y-iot >}} REST API with your permissions. If a tool call requires approval, the chat asks you first. For details, see [Requiring user approval](/ai/tools-mcp/#user-approval).
 - Review the code before you save the widget. In advanced mode, you are responsible for proper sanitization, see the styling and security considerations above.
 
-The chat uses the agent `c8y-html-widget`, which appears in the AI Agent Manager as a [subscribed agent](/ai/agents/#subscribed-agents). To change its behavior, see [Overruling subscribed agents](/ai/agents/#aligning-subscribed-agents).
+The chat uses the agent `c8y-html-widget`, which appears in the AI Agent Manager as a [subscribed agent](/ai/agents/#subscribed-agents). To change its behavior, see [Overriding subscribed agents](/ai/agents/#aligning-subscribed-agents).
 
 **Legacy widget compatibility**
 
