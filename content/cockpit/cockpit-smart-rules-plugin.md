@@ -10,10 +10,6 @@ sector:
   - app_enablement
 ---
 
-{{< c8y-admon-preview >}}
-This feature is in Public Preview and may be subject to change in the future.
-{{< /c8y-admon-preview >}}
-
 With smart rules (NEW), you create and manage rules directly from the context of a device, group, or asset in applications such as Cockpit and Device Management. You create a rule from an official rule template, which is ready to use, or from a custom rule template that is built with Analytics Builder. The rules run in Streaming Analytics.
 
 {{< c8y-admon-info >}}
