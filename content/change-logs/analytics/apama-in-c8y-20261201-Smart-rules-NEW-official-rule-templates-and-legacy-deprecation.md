@@ -1,11 +1,9 @@
 ---
 date:
-title: Smart rules (NEW) offers official rule templates and legacy smart rules are deprecated
+title: Smart rules (NEW) offers official rule templates
 change_type:
   - value: change-QHu1GdukP
     label: Feature
-  - value: change-inv-3bw8e
-    label: Announcement
 product_area: Analytics
 component:
   - value: component-M5-cepIIS
@@ -28,7 +26,5 @@ This release includes the following changes:
 - **Activating or deactivating all rules of a rule template**: In Analytics Builder, you can activate or deactivate all rules of a custom rule template in one step.
 - **Sizing guidance**: The documentation describes which factors drive the resource usage of smart rules (NEW), and when to move to a larger or dedicated microservice. See [Sizing guidance](/streaming-analytics/smart-rules-plugin/#sizing-guidance).
 - **Roles**: The **Smart rule instances** READ and ADMIN permissions are assigned to the default global roles. Existing users of these roles receive access automatically. The Global Manager and business roles receive READ and ADMIN. The Global Reader and readers roles receive READ.
-
-Legacy smart rules, which you create with the smart rules builder in applications such as Cockpit and Device Management, are now deprecated. Their removal is planned for 2027. Existing legacy smart rules continue to work until their removal, and there is no change to the user interface. We recommend that you use smart rules (NEW) for all new rules and migrate your existing legacy smart rules. To migrate a legacy smart rule, create an equivalent rule in smart rules (NEW), and then deactivate or delete the legacy smart rule. For the matching official rule template of each legacy rule template, see [Migrating from legacy smart rules](/streaming-analytics/smart-rules-plugin/#migrating-from-legacy-smart-rules). If you need help with the migration, contact [product support](/additional-resources/contacting-support/).
 
 For details, see [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#getting-started) and [Smart rules (NEW) and legacy smart rules](/streaming-analytics/smart-rules-plugin/#new-and-legacy-smart-rules).
