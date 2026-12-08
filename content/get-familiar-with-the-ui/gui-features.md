@@ -72,14 +72,14 @@ If the names in the navigator are cut off, for example in large asset and device
 
 Drag the right edge of the navigator to the width you want. You can drag with a mouse, a finger or a pen. The navigator width can be between 200 pixels and half of the browser window width.
 
-To resize the navigator with the keyboard, select its right edge and use the left and right arrow keys. Press **Home** to set the minimum width and **End** to set the maximum width.
+To resize the navigator with the keyboard, move the focus to the resize handle at the right edge of the navigator, for example with the **Tab** key. Then use the left and right arrow keys to change the width in steps of 10 pixels. Press **Home** to set the minimum width and **End** to set the maximum width.
 
-To hide the navigator, drag its edge to less than 150 pixels. To show it again, click the arrow at the very left of the top bar, or drag from the left edge of the page below the top bar.
+To hide the navigator, drag its edge to less than 150 pixels. When you use the keyboard, the width stops at the minimum, so use the **Toggle navigation bar** button in the top bar to hide the navigator. To show it again, click this button, or drag from the left edge of the page below the top bar.
 
 The width is saved in your browser. It is not shared with other browsers or devices, and it is not part of your user settings.
 
 {{< c8y-admon-info >}}
-Resizing is not available on small screens, where the navigator uses the full width of the screen.
+Resizing is not available on small screens.
 {{< /c8y-admon-info >}}
 
 ### Application switcher {#application-switcher}
