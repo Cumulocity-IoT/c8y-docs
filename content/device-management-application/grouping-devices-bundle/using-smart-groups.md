@@ -41,9 +41,7 @@ As the devices of a smart group result from its filter criteria, **Assign device
 
 ### To delete a smart group {#to-delete-a-smart-group}
 
-On the **Groups** page, hover over the respective entry you want to delete, click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right and confirm the deletion.
-
-Only the smart group is deleted. The devices it contains are not deleted.
+Hover over the respective entry you want to delete and click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right.
 
 {{< c8y-admon-important >}}
 Deleting a smart group is irreversible.

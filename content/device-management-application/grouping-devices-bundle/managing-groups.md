@@ -74,8 +74,6 @@ For further information on permissions, see [Managing permissions and roles](/st
 
 ### To delete a group {#to-delete-a-group}
 
-You can delete a group either on top-level from the **Groups** page or from the **Subassets** page of its parent group.
-
 1. Hover over the respective entry you want to delete and click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right.
 2. In the resulting dialog box, select what to do with the devices in the group:
     * **Keep all devices** - Deletes the group and all groups and assets below it. Devices are not deleted, they are only removed from the deleted groups.
