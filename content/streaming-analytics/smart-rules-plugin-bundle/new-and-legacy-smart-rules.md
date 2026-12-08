@@ -9,7 +9,7 @@ layout: redirect
 {{< product-c8y-iot >}} provides two versions of smart rules:
 
 - **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from official or custom rule templates. They run in Streaming Analytics.
-- **Legacy smart rules** are the rules that you create with the smart rules builder in the Cockpit application from the [Smart rules collection](/cockpit/smart-rules-collection/). They use the Smartrule microservice.
+- **Legacy smart rules** are the rules that you create with the smart rules builder in applications such as Cockpit and Device Management, from the [Smart rules collection](/cockpit/smart-rules-collection/). They use the Smartrule microservice.
 
 Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart rules (NEW) for all new rules.
 
