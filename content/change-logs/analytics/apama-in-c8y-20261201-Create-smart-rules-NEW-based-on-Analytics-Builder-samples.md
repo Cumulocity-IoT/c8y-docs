@@ -1,6 +1,6 @@
 ---
 date:
-title: Smart rules (NEW) offers official rule templates
+title: Create smart rules (NEW) based on Analytics Builder samples
 change_type:
   - value: change-QHu1GdukP
     label: Feature
@@ -17,11 +17,11 @@ version: 27.306.0
 
 Smart rules (NEW) lets you create and manage rules directly from the context of a device, group, or asset in applications such as Device Management and Cockpit. The rules run in Streaming Analytics.
 
-You can now create a rule directly from an official rule template, which is labeled **Official** in the **Add rule** dialog. You no longer need to create an Analytics Builder model first. Custom rule templates that you build with Analytics Builder are labeled **Custom** and are shown in the same list.
+You can now create a rule directly from a built-in rule template, which is labeled **Official** in the **Add rule** dialog. Each built-in rule template is based on an Analytics Builder sample and is managed by the system. You no longer need to create an Analytics Builder model from the sample first. Template models that you build with Analytics Builder are labeled **Custom** and are shown in the same list.
 
 This release includes the following changes:
 
-- **Restricting the official rule templates**: Administrators can restrict the available official rule templates with the `smartrules.samples.allowlist` tenant option.
+- **Restricting the samples**: Administrators can restrict the samples that are available in smart rules (NEW) with the `smartrules.samples.allowlist` tenant option.
 - **Deployment target selection**: For an asset, you select whether the rule applies to all devices beneath the asset or to the asset itself. For a group, the rule applies to all devices beneath the group, including the devices in its subgroups.
 - **Sizing guidance**: The documentation describes which factors drive the resource usage of smart rules (NEW), and when to move to a larger or dedicated microservice. See [Sizing guidance](/streaming-analytics/smart-rules-plugin/#sizing-guidance).
 - **Roles**: The **Smart rule instances** READ and ADMIN permissions are assigned to the default global roles. Existing users of these roles receive access automatically. The Global Manager and business roles receive READ and ADMIN. The Global Reader and readers roles receive READ.
