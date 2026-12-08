@@ -14,4 +14,4 @@ build_artifact:
 ticket: MTM-67127
 version: 1025.19.0
 ---
-Users who browse large asset and device hierarchies often need more space to read long names in the left navigation panel. Previously, the panel had a fixed width, so long names were cut off. You can now resize the left navigation panel by dragging its edge to set the width that suits your work. The default width remains unchanged, so you can keep the existing layout if you do not resize the panel. Existing tenants, users, applications, and devices are not affected, and no action is required.
+Users who browse large asset and device hierarchies often need more space to read long names in the left navigation panel. Previously, the panel had a fixed width, so long names were cut off. You can now resize the left navigation panel by dragging its edge to set the width that suits your work. The default width remains unchanged, so you can keep the existing layout if you do not resize the panel. Existing tenants, users, applications, and devices are not affected, and no action is required. For more information, see [Resizing the navigator](/get-familiar-with-the-ui/gui-features/#resizing-the-navigator).
