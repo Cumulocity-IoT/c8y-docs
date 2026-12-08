@@ -31,18 +31,7 @@ Always use the English name of a sample, also if your users work with a differen
 
 The restriction also applies to the **Samples** page in Analytics Builder. Samples that are not in the list are not shown there, including samples that are not official rule templates, such as "Aggregate measurements per input source". To keep such a sample available in Analytics Builder, add its name to the list.
 
-The official rule templates have the following English names:
-
-- Calculate energy consumption
-- On alarm duration increase severity
-- On alarm execute operation
-- On alarm send email
-- On alarm send SMS
-- On geofence create alarm
-- On geofence send email
-- On measurement explicit threshold create alarm
-- On measurement threshold create alarm
-- On missing measurements create alarm
+To find the English names of the samples, change the language of the UI to English, see [To change the language of the UI](/get-familiar-with-the-ui/user-settings/#to-change-the-language-of-the-ui), and open the **Samples** page in Analytics Builder. Do this before you create the tenant option. Once the restriction is in effect, the **Samples** page only shows the samples in the list.
 
 #### When a change of the tenant option takes effect {#when-a-change-of-the-tenant-option-takes-effect}
 
