@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-07'
   - label: jp.cumulocity.com
     date: '2026-12-07'
+  - label: us.cumulocity.com
+    date: '2026-12-08'
+  - label: cumulocity.com
+    date: '2026-12-08'
 ---
 Previously, when deleting a subasset with `DELETE /assets/{id}?deleteSubAssets=true` only the direct subassets were deleted while the subassets below in the hierarchy were kept. Now all subassets in the hierarchy, not just the immediate subassets are deleted. This change only affects hierarchies deletion of a subasset; deleting a root asset was not affected.
 
