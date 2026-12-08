@@ -58,6 +58,6 @@ While both rules are active, both rules create alarms, emails, SMS, or operation
 Take the following differences into account:
 
 - **Rules on a group**: A legacy smart rule on a group applies to the group and its direct children. A smart rule (NEW) on a group applies to all devices beneath the group, including the devices in its subgroups. If the group has subgroups, the new rule can apply to more devices than the legacy smart rule.
-- **Global smart rules**: There is no global smart rule (NEW). A global legacy smart rule applies to the whole inventory. To migrate it, create a smart rule (NEW) on each group or asset that contains the devices that the rule must monitor. For a device that is not in a group or an asset, create the rule on the device.
+- **Global smart rules**: There is no global smart rule (NEW). A global legacy smart rule applies either to all assets or only to the assets for which it is active. See [Smart rules](/cockpit/smart-rules/). To migrate it, create a smart rule (NEW) only on the groups, assets, or devices for which the legacy smart rule is active. If a device is in more than one of these groups or assets, it is monitored by more than one rule and can trigger duplicate alarms, emails, SMS, or operations. Choose groups and assets that do not overlap.
 
 For details on creating rules, see [Creating your first smart rule](/streaming-analytics/smart-rules-plugin/#creating-your-first-smart-rule).
