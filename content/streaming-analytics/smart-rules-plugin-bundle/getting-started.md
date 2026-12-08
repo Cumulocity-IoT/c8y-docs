@@ -6,7 +6,7 @@ layout: redirect
 
 ### What is the smart rules (NEW) plugin {#what-is-the-smart-rules-plugin}
 
-The smart rules (NEW) plugin lets you create and manage rules directly from the context of a device, group, or asset in applications such as Device Management, Cockpit, and Digital Twin Manager.
+The smart rules (NEW) plugin lets you create and manage rules directly from the context of a device, group, or asset in applications such as Device Management and Cockpit.
 
 Each rule is a **rule instance** of a **rule template**. A rule template defines what the rule does and which parameters you configure. The plugin offers two kinds of rule templates:
 
