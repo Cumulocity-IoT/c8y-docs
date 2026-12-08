@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Resizable Left Navigation Panel for Asset & Device Hierarchies (#12222) [GRAFT][release/cd] (#13783)
+title: Resizable left navigation panel for asset and device hierarchies
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -14,23 +14,4 @@ build_artifact:
 ticket: MTM-67127
 version: 1025.19.0
 ---
-# Backport
-
-This will backport the following commits from `develop` to `release/cd`:
-- [feat(Web SDK): [MTM-67127] Resizable Left Navigation Panel for Asset
-& Device Hierarchies
-(#12222)](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/12222)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-[MTM-67127]:
-https://cumulocity.atlassian.net/browse/MTM-67127?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ
-
-Co-authored-by: Paweł Rynarzewski <92171763+pawel-rynarzewski-c8y@users.noreply.github.com>
-Co-authored-by: Spec Implementer <spec-implementer@cumulocity.com>
-Co-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>
-Co-authored-by: Carlos Ceia <carlos.ceia@cumulocity.com>
+Users who browse large asset and device hierarchies often need more space to read long names in the left navigation panel. Previously, the panel had a fixed width, so long names were cut off. You can now resize the left navigation panel by dragging its edge to set the width that suits your work. The default width remains unchanged, so you can keep the existing layout if you do not resize the panel. Existing tenants, users, applications, and devices are not affected, and no action is required.
