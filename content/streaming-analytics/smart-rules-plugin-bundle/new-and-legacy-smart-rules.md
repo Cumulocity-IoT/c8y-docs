@@ -51,9 +51,9 @@ The parameters of an official rule template can differ from the parameters of th
 3. Click **Add rule**, select the matching official rule template, and click **OK**.
 4. At the top of the rule, enter a name. Enter the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
 5. Switch the new rule to **Active**.
-6. Check that the new rule works as expected. Then deactivate or delete the legacy smart rule in Cockpit.
+6. Check that the new rule works as expected. Then set the legacy smart rule to **Disabled** in its edit dialog in Cockpit, or delete it. Do not only set a legacy rule on a group to **Inactive**, because it stays active for the children of the group. See [To enable/disable a smart rule](/cockpit/smart-rules/#to-enabledisable-a-smart-rule).
 
-While both rules are active, both rules create alarms, emails, SMS, or operations. Deactivate or delete the legacy smart rule as soon as you have checked the new rule.
+While both rules are active, both rules create alarms, emails, SMS, or operations. Turn off the legacy smart rule as soon as you have checked the new rule.
 
 Take the following differences into account:
 

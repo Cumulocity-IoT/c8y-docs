@@ -51,7 +51,7 @@ Users with the **CEP management** permission with the ADMIN level can also creat
 
 ### Creating your first smart rule {#creating-your-first-smart-rule}
 
-This section shows you how to create a rule from an official rule template. The rule creates an alarm when a measurement value of a device is outside a threshold range. You do not need to create or open an Analytics Builder model.
+This section shows you how to create a rule from an official rule template. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
 
 At least one device must be registered in {{< product-c8y-iot >}}. Preferably, this device already sends measurements to {{< product-c8y-iot >}}.
 
@@ -70,11 +70,11 @@ At least one device must be registered in {{< product-c8y-iot >}}. Preferably, t
    - Optionally, add a note.
    - The **Device or group of devices** parameter takes its value from the current context. You cannot change it.
    - In **Input fragment and series**, enter the fragment and series of the measurement that the rule monitors, for example, `c8y_Temperature.T`.
-   - In **Threshold lower range** and **Threshold upper range**, enter the range of valid values.
+   - In **Threshold lower range** and **Threshold upper range**, enter the range of values for which the rule creates an alarm.
    - Optionally, change **Alarm type** and **Alarm text**.
 6. Click **Save** to save the rule. To save and activate the rule at the same time, switch the rule to **Active**.
 
-The rule is shown in the list of rules with its status (**Active** or **Inactive**). While the rule is active, it creates an alarm each time a measurement value is outside the threshold range.
+The rule is shown in the list of rules with its status (**Active** or **Inactive**). While the rule is active, it creates an alarm when a measurement value enters the threshold range, and clears the alarm when a value leaves the range.
 
 ![Smart rules list](/images/streaming-analytics/smart-rules-plugin/smart-rules-list.png)
 
