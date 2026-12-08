@@ -32,7 +32,7 @@ The general structure common to all {{< product-c8y-iot >}} applications include
 <tbody>
 <tr>
 <td style="text-align:left"><b>Navigator</b></td>
-<td style="text-align:left">On the left you find the navigator. At the top of the navigator the name and logo of the application is displayed, indicating which application you are currently using. Below you find a list of entries leading to the various pages of the application. The entries are grouped into menus and menu items. You can collapse or expand menus in the navigator by clicking the menu name. Clicking the small arrow at the very left of the top bar hides/or unhides the navigator. Per default, it is visible.</td>
+<td style="text-align:left">On the left you find the navigator. At the top of the navigator the name and logo of the application is displayed, indicating which application you are currently using. Below you find a list of entries leading to the various pages of the application. The entries are grouped into menus and menu items. You can collapse or expand menus in the navigator by clicking the menu name. Clicking the small arrow at the very left of the top bar hides/or unhides the navigator. Per default, it is visible. You can also change the width of the navigator, see [Resizing the navigator](#resizing-the-navigator).</td>
 </tr>
 <tr>
 <td style="text-align:left"><b>Page</b></td>
@@ -65,6 +65,22 @@ On smaller screens, the layout is slightly different. The navigator is hidden an
 {{< product-c8y-iot >}} applications provide tooltips when you hover over a particular screen element. When you use {{< product-c8y-iot >}} applications on touch devices, tooltips are shown when you touch a screen element for a longer time.
 {{< /c8y-admon-info >}}
 
+
+### Resizing the navigator {#resizing-the-navigator}
+
+If the names in the navigator are cut off, for example in large asset and device hierarchies, you can make the navigator wider.
+
+Drag the right edge of the navigator to the width you want. You can drag with a mouse, a finger or a pen. The navigator width can be between 200 pixels and half of the browser window width.
+
+To resize the navigator with the keyboard, select its right edge and use the left and right arrow keys. Press **Home** to set the minimum width and **End** to set the maximum width.
+
+To hide the navigator, drag its edge to less than 150 pixels. To show it again, click the arrow at the very left of the top bar, or drag from the left edge of the page below the top bar.
+
+The width is saved in your browser. It is not shared with other browsers or devices, and it is not part of your user settings.
+
+{{< c8y-admon-info >}}
+Resizing is not available on small screens, where the navigator uses the full width of the screen.
+{{< /c8y-admon-info >}}
 
 ### Application switcher {#application-switcher}
 
