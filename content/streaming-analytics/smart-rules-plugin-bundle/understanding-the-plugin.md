@@ -58,24 +58,19 @@ A rule has the following fields and properties:
 
 The deployment target defines which objects a rule applies to. The plugin shows it in the **Input source** section of the rule, below the name of the input source parameter.
 
-When you create a rule in the context of a group or an asset, you select the deployment target with radio buttons. For a device or a smart group, there is no choice, and the plugin shows the deployment target as text.
+When you create a rule in the context of an asset, you select the deployment target with radio buttons. For a device, a group, or a smart group, there is no choice, and the plugin shows the deployment target as text.
 
 |Context|Deployment target|Description|
 |:---|:---|:---|
-|Device|Device &lt;name&gt;|The rule applies to the device. There is no choice.|
-|Group|All devices of group &lt;name&gt;|The rule applies to all devices beneath the group, including the devices in its subgroups. This is the default.|
-|Group|Assets of group &lt;name&gt;|The rule applies to the assets beneath the group, including the assets in its subgroups, but not to the devices. This option is not available by default, see below.|
-|Smart group|All devices of smart group &lt;name&gt;|The rule applies to all devices in the smart group. There is no choice.|
+|Device|Device &lt;name&gt;|The rule applies to the device.|
+|Group|All devices of group &lt;name&gt;|The rule applies to all devices beneath the group, including the devices in its subgroups.|
+|Smart group|All devices of smart group &lt;name&gt;|The rule applies to all devices in the smart group.|
 |Asset|All devices of asset &lt;name&gt;|The rule applies to all devices beneath the asset, including the devices of its child assets. This is the default.|
 |Asset|Asset &lt;name&gt;|The rule applies only to the asset itself, not to the devices beneath it.|
 
-The **Assets of group** option is only shown if it is enabled for your tenant. If it is not enabled, the plugin shows **All devices of group** as text, and you cannot select a different deployment target for a group. To enable the option, contact [product support](/additional-resources/contacting-support/). An existing rule that already applies to the assets of a group keeps this deployment target and shows the option, also if it is not enabled for your tenant.
-
 To change the deployment target of an existing rule, switch the rule to **Inactive** first. While a rule is active, its deployment target is read-only.
 
-The following images show the deployment target for a group, with the **Assets of group** option enabled, and for an asset:
-
-![Deployment target for a group](/images/streaming-analytics/smart-rules-plugin/deployment-target-group.png)
+The following image shows the deployment target for an asset:
 
 ![Deployment target for an asset](/images/streaming-analytics/smart-rules-plugin/deployment-target-asset.png)
 
