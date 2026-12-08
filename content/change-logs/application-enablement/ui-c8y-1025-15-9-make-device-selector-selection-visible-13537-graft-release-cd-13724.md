@@ -16,5 +16,9 @@ version: 1025.15.9
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-04'
+  - label: apj.cumulocity.com
+    date: '2026-12-07'
+  - label: jp.cumulocity.com
+    date: '2026-12-07'
 ---
 In the group or device selector, the selected group or device now has a tinted background, a bar at its left edge and a semibold label, and screen readers identify it as the current item. Previously, only the icon color changed, which made the selection hard to see.
