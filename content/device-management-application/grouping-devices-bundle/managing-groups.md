@@ -17,7 +17,7 @@ helpcontent:
 
 ### To view groups {#to-view-groups}
 
-Click **Groups** in the navigator to see all groups in a list format. The list contains both groups and [smart groups](#using-smart-groups). Smart groups are marked with a small cogwheel in the folder icon <i class="c8y-icon c8y-icon-group-smart icon-20"></i>.
+Click **Groups** in the navigator to see all groups in a list format. The list contains both groups and [smart groups](#using-smart-groups).
 
 ![Groups list](/images/users-guide/DeviceManagement/devmgmt-groups.png)
 
@@ -46,7 +46,7 @@ The top menu bar of the **Subassets** page provides the following actions:
 * **Add asset** - Creates an asset based on an asset definition and adds it to the group. Asset definitions are managed in the Digital Twin Manager application, see [Working with assets](/dtm/asset-hierarchy/#to-create-an-asset).
 
 {{< c8y-admon-info >}}
-**Add asset** is only available on the **Subassets** page of a group. It is not available on the top-level **Groups** page and in smart groups.
+**Add asset** is only available on the **Subassets** page of a group. It is not available on the top-level **Groups** page.
 {{< /c8y-admon-info >}}
 
 ### To add a group {#to-add-a-group}
