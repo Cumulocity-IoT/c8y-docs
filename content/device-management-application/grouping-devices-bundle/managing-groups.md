@@ -78,11 +78,11 @@ You can delete a group either on top-level from the **Groups** page or from the 
 
 1. Hover over the respective entry you want to delete and click the delete icon <i class="dlt-c8y-icon-editing-trash text-danger icon-20"></i> at the right.
 2. In the resulting dialog box, select what to do with the devices in the group:
-    * **Keep all devices** - Deletes the group and all groups below it. Devices and other assets are not deleted, they are only removed from the deleted groups.
-    * **Delete all devices and their data** - Deletes the group, all groups below it and all devices and other assets in them, including child devices. To confirm, enter the name of the group.
+    * **Keep all devices** - Deletes the group and all groups and assets below it. Devices are not deleted, they are only removed from the deleted groups.
+    * **Delete all devices and their data** - Deletes the group and all groups, assets and devices below it, including child devices. To confirm, enter the name of the group.
 3. Click **Delete**.
 
-The group itself is deleted, even if it is also assigned to other groups. Groups and devices below it that are also assigned to another group are not deleted. They remain in the other group, together with everything assigned to them.
+The group itself is deleted, even if it is also assigned to other groups. Groups, assets and devices below it that are also assigned to another group are not deleted. They remain in the other group, together with everything assigned to them.
 
 {{< c8y-admon-important >}}
 Deleting a group is irreversible.
