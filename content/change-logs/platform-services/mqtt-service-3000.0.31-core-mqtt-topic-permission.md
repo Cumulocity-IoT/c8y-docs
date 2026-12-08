@@ -1,5 +1,5 @@
 ---
-date: 2026-12-07
+date: 2027-01-08
 title: MQTT Service has a dedicated permission for Core MQTT topics
 change_type:
   - value: change-QHu1GdukP
