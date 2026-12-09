@@ -91,6 +91,8 @@ For details, see [Define template parameters](/streaming-analytics/analytics-bui
 
 After you save the model, it is shown with the **Custom** label in the **Add rule** dialog. Create a rule from it in the same way.
 
+You can also create instances of the model in the Analytics Builder instance editor. These instances are shown as rules in the plugin only when their mode is set to **Production**. Instances in other modes are under development or testing and are not shown in the plugin.
+
 {{< c8y-admon-info >}}
 To change the logic of a rule template with the **Official** label, use **Create model from sample** in Analytics Builder to create a duplicate of the sample. The duplicate is shown with the **Custom** label. Changes to the duplicate do not affect the original sample.
 {{< /c8y-admon-info >}}
