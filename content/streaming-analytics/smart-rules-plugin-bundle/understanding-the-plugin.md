@@ -20,7 +20,7 @@ This process requires switching between applications and can be time-consuming w
 For detailed information about the instance editor workflow, refer to [Instance editor](/streaming-analytics/analytics-builder/#using-the-instance-editor).
 
 #### With the smart rules (NEW) plugin {#with-smart-rules-plugin}
-The smart rules (NEW) plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset. You do not switch to a different application. You also do not need to create an Analytics Builder model to use an official rule template.
+The smart rules (NEW) plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset. You do not switch to a different application. You also do not need to create an Analytics Builder model to use a rule template with the **Official** label.
 
 ### Rule templates and rule instances {#rule-templates-and-rule-instances}
 
@@ -35,16 +35,16 @@ The plugin shows all rule templates in one list, sorted by name. Each rule templ
 <tr><th align="left">Origin</th><th align="left">Description</th></tr>
 </thead>
 <tbody>
-<tr><td align="left"><b>Official</b></td><td align="left">A rule template that {{< product-c8y-iot >}} provides. Official rule templates are based on the Analytics Builder samples. They are managed by the system. You cannot edit or delete them, and they are not shown in the Analytics Builder model list.</td></tr>
+<tr><td align="left"><b>Official</b></td><td align="left">An Analytics Builder sample that {{< product-c8y-iot >}} provides as a rule template. It is managed by the system. You cannot edit or delete it, and it is not shown in the Analytics Builder model list.</td></tr>
 <tr><td align="left"><b>Custom</b></td><td align="left">A rule template that is created in your tenant. It is an Analytics Builder model with a template parameter with the value selection set to "From Context" and <b>Restrict to</b> set to the context types where the rule is available.</td></tr>
 </tbody>
 </table>
 
-![Add rule dialog with official and custom rule templates](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
+![Add rule dialog with Official and Custom labels](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
 
-When {{< product-c8y-iot >}} updates an official rule template, existing rules keep their configuration and continue to run.
+When {{< product-c8y-iot >}} updates a rule template with the **Official** label, existing rules keep their configuration and continue to run.
 
-Your administrator can restrict which official rule templates are available, see [Restricting the available official rule templates](#restricting-the-available-official-rule-templates).
+Your administrator can restrict which samples are available, see [Restricting the available samples](#restricting-the-available-official-rule-templates).
 
 ### Understanding the smart rules interface {#understanding-the-smart-rules-interface}
 
@@ -87,7 +87,7 @@ The following image shows the deployment target for an asset:
 
 You can activate or deactivate all instances of an Analytics Builder template model in one step. This includes the rules that you create from the template model with the smart rules (NEW) plugin, and the instances that you create in the instance editor. You do this in Analytics Builder, in the model editor or the instance editor of the template model. You need the **CEP management** permission with the ADMIN level. The **Smart rule instances** permission is not sufficient.
 
-Official rule templates are not shown in Analytics Builder. To activate or deactivate the rules of an official rule template, switch each rule to **Active** or **Inactive** in the smart rules (NEW) plugin.
+Rule templates with the **Official** label are not shown in the Analytics Builder model list. To activate or deactivate their rules, switch each rule to **Active** or **Inactive** in the smart rules (NEW) plugin.
 
 #### To activate or deactivate all instances of a template model {#to-activate-or-deactivate-all-instances-of-a-template-model}
 
@@ -115,7 +115,7 @@ If an instance cannot be activated or deactivated, the dialog shows the number o
 
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
-Rules of a custom rule template that you create with the smart rules (NEW) plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Official rule templates are not shown in Analytics Builder. You manage the rules of an official rule template only in the plugin.
+Rules of a custom rule template that you create with the smart rules (NEW) plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Rule templates with the **Official** label are not shown in the Analytics Builder model list. You manage their rules only in the plugin.
 
 Rules created in the Analytics Builder instance editor appear in the plugin only when the mode is set to **Production**. Non-production modes indicate the rule is under development or testing and not ready for production use.
 

@@ -90,7 +90,7 @@ Rules are configured by applications that have the smart rules (NEW) plugin inst
 
 The smart rules (NEW) sample allowlist is a tenant option that restricts which [Analytics Builder](#analytics-builder) samples are available as built-in [smart rules (NEW) templates](#smart-rule-new-template) in the smart rules (NEW) plugin. It contains the English names of the samples. If the tenant option does not exist, all samples are available.
 
-See also [Restricting the available official rule templates](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates) in the documentation.
+See also [Restricting the available samples](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates) in the documentation.
 
 {{< c8y-details title="Developer details" >}}
 The tenant option has the category `streaminganalytics` and the key `smartrules.samples.allowlist`. Its value is a JSON array of sample names, as a string.

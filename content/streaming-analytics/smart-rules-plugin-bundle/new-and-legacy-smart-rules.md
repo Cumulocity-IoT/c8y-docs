@@ -8,7 +8,7 @@ layout: redirect
 
 {{< product-c8y-iot >}} provides two versions of smart rules:
 
-- **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from official or custom rule templates. They run in Streaming Analytics.
+- **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from rule templates with the **Official** or **Custom** label. They run in Streaming Analytics.
 - **Legacy smart rules** are the rules that you create with the smart rules builder in applications such as Cockpit and Device Management, from the [Smart rules collection](/cockpit/smart-rules-collection/). They use the Smartrule microservice.
 
 Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart rules (NEW) for all new rules.
@@ -16,23 +16,23 @@ Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart 
 |Topic|Smart rules (NEW)|Legacy smart rules|
 |:---|:---|:---|
 |Status|Generally available.|Deprecated. Removal is planned for 2027.|
-|Rule templates|Official rule templates, and custom rule templates that you create in Analytics Builder.|A fixed set of rule templates.|
+|Rule templates|Analytics Builder samples with the **Official** label, and custom rule templates that you create in Analytics Builder.|A fixed set of rule templates.|
 |Where you create rules|The **Smart rules** tab with the **New** label of a device, group, or asset in Device Management, Cockpit, and other applications with the plugin.|In Cockpit, the **Smart rules** tab of a device or group, or the **Global smart rules** page. In Device Management, **Create smart rule** on an operation.|
 |Deployment target|A device, a group, or an asset. A rule on a group applies to all devices beneath the group, including the devices in its subgroups.|A device, a group and its direct children, or the whole inventory (global smart rules).|
 |Activating or deactivating many rules|All instances of a template model in one step, in Analytics Builder.|One rule at a time.|
-|Restricting the available rule templates|With the `smartrules.samples.allowlist` tenant option.|Not available.|
+|Restricting the available samples|With the `smartrules.samples.allowlist` tenant option.|Not available.|
 
 ### Migrating from legacy smart rules {#migrating-from-legacy-smart-rules}
 
 There is no automatic migration. Existing legacy smart rules continue to run unchanged until their removal. To migrate a legacy smart rule, create an equivalent smart rule (NEW), and then deactivate or delete the legacy smart rule. If you need help, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/).
 
-Most legacy rule templates have an official rule template with the same name:
+Most legacy rule templates have a rule template with the **Official** label and the same name:
 
-|Legacy rule template|Official rule template|
+|Legacy rule template|Rule template with the **Official** label|
 |:---|:---|
 |On alarm send SMS|On alarm send SMS|
 |On alarm send email|On alarm send email|
-|On alarm escalate it|No official rule template. Create a custom rule template in Analytics Builder.|
+|On alarm escalate it|None. Create a custom rule template in Analytics Builder.|
 |On alarm duration increase severity|On alarm duration increase severity|
 |On geofence create alarm|On geofence create alarm|
 |On geofence send email|On geofence send email|
@@ -42,13 +42,13 @@ Most legacy rule templates have an official rule template with the same name:
 |On measurement threshold create alarm|On measurement threshold create alarm|
 |On measurement explicit threshold create alarm|On measurement explicit threshold create alarm|
 
-The parameters of an official rule template can differ from the parameters of the legacy rule template with the same name. When you create the new rule, check each parameter. In the email and SMS rule templates, the subject and text support substitution identifiers such as `#{source.name}`, `#{severity}`, and `#{text}`. If your legacy smart rule uses [smart rule variables](/cockpit/smart-rules-collection/#smart-rule-variables), check that the new rule produces the text that you expect.
+The parameters of a rule template with the **Official** label can differ from the parameters of the legacy rule template with the same name. When you create the new rule, check each parameter. In the email and SMS rule templates, the subject and text support substitution identifiers such as `#{source.name}`, `#{severity}`, and `#{text}`. If your legacy smart rule uses [smart rule variables](/cockpit/smart-rules-collection/#smart-rule-variables), check that the new rule produces the text that you expect.
 
 #### To migrate a legacy smart rule {#to-migrate-a-legacy-smart-rule}
 
 1. In Cockpit, open the legacy smart rule and note its parameters and its device or group.
 2. Navigate to the same device or group and click the **Smart rules** tab with the **New** label.
-3. Click **Add rule**, select the matching official rule template, and click **OK**.
+3. Click **Add rule**, select the matching rule template with the **Official** label, and click **OK**.
 4. At the top of the rule, enter a name. Enter the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
 5. Switch the new rule to **Active**.
 6. Check that the new rule works as expected. Then set the legacy smart rule to **Disabled** in its edit dialog in Cockpit, or delete it. Do not only set a legacy rule on a group to **Inactive**, because it stays active for the children of the group. See [To enable/disable a smart rule](/cockpit/smart-rules/#to-enabledisable-a-smart-rule).

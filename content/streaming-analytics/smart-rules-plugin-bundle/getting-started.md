@@ -10,8 +10,8 @@ The smart rules (NEW) plugin lets you create and manage rules directly from the 
 
 Each rule is a **rule instance** of a **rule template**. A rule template defines what the rule does and which parameters you configure. The plugin offers two kinds of rule templates:
 
-- **Official** rule templates are provided by {{< product-c8y-iot >}}. They are ready to use. You do not need to create or open an Analytics Builder model.
-- **Custom** rule templates are Analytics Builder models that are created in your tenant and that have template parameters with the value selection set to "From Context".
+- Rule templates with the **Official** label are Analytics Builder samples that {{< product-c8y-iot >}} provides. They are ready to use. You do not need to create or open an Analytics Builder model.
+- Rule templates with the **Custom** label are Analytics Builder models that are created in your tenant and that have template parameters with the value selection set to "From Context".
 
 The rules run in Streaming Analytics. For details about Analytics Builder, see [Analytics Builder](/streaming-analytics/analytics-builder/#getting-started).
 
@@ -51,18 +51,18 @@ Users with the **CEP management** permission with the ADMIN level can also creat
 
 ### Creating your first smart rule {#creating-your-first-smart-rule}
 
-This section shows you how to create a rule from an official rule template. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
+This section shows you how to create a rule from a rule template with the **Official** label. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
 
 At least one device must be registered in {{< product-c8y-iot >}}. Preferably, this device already sends measurements to {{< product-c8y-iot >}}.
 
-#### To create a smart rule from an official rule template {#to-create-a-smart-rule-from-an-official-rule-template}
+#### To create a smart rule from a rule template with the Official label {#to-create-a-smart-rule-from-an-official-rule-template}
 
 1. In the Device Management application, navigate to **Devices** > **All devices** and select a device.
 2. Click the **Smart rules** tab with the **New** label.
    ![Smart rules tab](/images/streaming-analytics/smart-rules-plugin/empty-smart-rule.png)
 3. Click **Add rule**.
    The **Add rule** dialog lists the rule templates that apply to the current context. Each rule template shows an **Official** or **Custom** label. To find a rule template, enter a part of its name, description, or tag in the search field.
-   ![Add rule dialog with official and custom rule templates](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
+   ![Add rule dialog with Official and Custom labels](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
 4. Select the rule template "On measurement explicit threshold create alarm" and click **OK**.
    The plugin creates the rule immediately as an inactive rule with a default name, and opens it. **Cancel** discards your unsaved changes, but does not remove the rule. If you do not want to keep the rule, click **Delete**.
 5. Configure the rule:
@@ -82,24 +82,24 @@ You can create rules from groups and assets in the same way. For a group or an a
 
 #### To create a smart rule from a custom rule template {#to-create-a-smart-rule-from-a-custom-rule-template}
 
-If the official rule templates do not cover your use case, a user with the **CEP management** permissions creates a custom rule template in Analytics Builder. A custom rule template is an Analytics Builder model with the following properties:
+If the rule templates with the **Official** label do not cover your use case, a user with the **CEP management** permissions creates a custom rule template in Analytics Builder. A custom rule template is an Analytics Builder model with the following properties:
 
 - The model has a template parameter for the input source, with **Value Selection** set to "From Context".
 - In this template parameter, **Restrict to** includes the context types where the rule is available, for example, "Device".
 
 For details, see [Define template parameters](/streaming-analytics/analytics-builder/#to-define-the-template-parameters-for-the-instances-of-the-current-model).
 
-After you save the model, it is shown with the **Custom** label in the **Add rule** dialog. Create a rule from it in the same way as from an official rule template.
+After you save the model, it is shown with the **Custom** label in the **Add rule** dialog. Create a rule from it in the same way.
 
 {{< c8y-admon-info >}}
-To change the logic of an official rule template, use **Create model from sample** in Analytics Builder to create a duplicate of the sample. The duplicate is a custom rule template. Changes to the duplicate do not affect the official rule template.
+To change the logic of a rule template with the **Official** label, use **Create model from sample** in Analytics Builder to create a duplicate of the sample. The duplicate is a custom rule template. Changes to the duplicate do not affect the original sample.
 {{< /c8y-admon-info >}}
 
 ### Troubleshooting {#troubleshooting}
 
 **A rule template is not shown in the Add rule dialog**
 
-- For an official rule template: Your administrator can restrict the available official rule templates, see [Restricting the available official rule templates](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates). If the list of official rule templates is not as expected, check the microservice log for warnings about the `smartrules.samples.allowlist` tenant option, for example, about a value that is not valid JSON or about unknown sample names. For details, see [Log files of the Apama-ctrl microservice](/streaming-analytics/troubleshooting/#logfiles).
+- For a rule template with the **Official** label: Your administrator can restrict the available samples, see [Restricting the available samples](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates). If the list of rule templates with the **Official** label is not as expected, check the microservice log for warnings about the `smartrules.samples.allowlist` tenant option, for example, about a value that is not valid JSON or about unknown sample names. For details, see [Log files of the Apama-ctrl microservice](/streaming-analytics/troubleshooting/#logfiles).
 - For a custom rule template: Make sure that the Analytics Builder model has a template parameter with the value selection set to "From Context", and that **Restrict to** includes the current context type.
 - Make sure that the current context matches the context types of the rule template. For example, a rule template that is restricted to "Groups" is not shown in the context of a device. To show it in the context of a device, select "Device" in the **Restrict to** dropdown.
 

@@ -64,7 +64,7 @@ Analytics Builder allows you to configure its settings by changing the tenant op
 
 Once you see this alarm, you can be sure that your change is effective.
 
-This alarm is also raised when you change the `smartrules.samples.allowlist` tenant option, which restricts the official rule templates of smart rules (NEW). In a multi-tenant Apama-ctrl microservice, a change of this tenant option does not raise the alarm and does not restart the microservice. For details, see [Restricting the available official rule templates](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates).
+This alarm is also raised when you change the `smartrules.samples.allowlist` tenant option, which restricts the Analytics Builder samples that are available in smart rules (NEW). In a multi-tenant Apama-ctrl microservice, a change of this tenant option does not raise the alarm and does not restart the microservice. For details, see [Restricting the available samples](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates).
 
 
 #### Safe mode on startup {#apama_safe_mode}
