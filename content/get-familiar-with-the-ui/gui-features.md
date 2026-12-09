@@ -70,7 +70,7 @@ On smaller screens, the layout is slightly different. The navigator is hidden an
 
 If the names in the navigator are cut off, for example in large asset and device hierarchies, you can make the navigator wider.
 
-Drag the right edge of the navigator to the width you want. You can drag with a mouse, a finger or a pen. The navigator width can be between 200 pixels and half of the browser window width.
+Drag the right edge of the navigator to the width you want. The navigator width can be between 200 pixels and half of the browser window width.
 
 To resize the navigator with the keyboard, move the focus to the resize handle at the right edge of the navigator, for example with the **Tab** key. Then use the left and right arrow keys to change the width in steps of 10 pixels. Press **Home** to set the minimum width and **End** to set the maximum width.
 
