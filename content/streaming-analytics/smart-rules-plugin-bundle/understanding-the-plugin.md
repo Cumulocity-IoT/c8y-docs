@@ -73,7 +73,7 @@ When you create a rule in the context of an asset, you select the deployment tar
 |:---|:---|:---|
 |Device|Device &lt;name&gt;|The rule applies to the device.|
 |Group|All devices of group &lt;name&gt;|The rule applies to all devices beneath the group, including the devices in its subgroups.|
-|Smart group|All devices of smart group &lt;name&gt;|The rule applies to all devices in the smart group.|
+|[Smart group](/glossary/#smart-group)|All devices of smart group &lt;name&gt;|The rule applies to all devices in the smart group.|
 |Asset|All devices of asset &lt;name&gt;|The rule applies to all devices beneath the asset, including the devices of its child assets. This is the default.|
 |Asset|Asset &lt;name&gt;|The rule applies only to the asset itself, not to the devices beneath it.|
 
@@ -119,14 +119,14 @@ Rules of a custom rule template that you create with the smart rules plugin are 
 
 Rules created in the Analytics Builder instance editor appear in the smart rules plugin only when the mode is set to **Production**. Non-production modes indicate the rule is under development or testing and not ready for deployment.
 
-The instance editor validates the instance name. The instance name is required and must be unique among the instances of the model. You can only deploy the instance after you enter a unique, non-empty instance name.
+In the instance editor, the instance name must be unique among the instances of the model. In the plugin, it must be unique among the rules of the device, group, or asset.
 
 {{< c8y-admon-info>}}
 This validation applies only to models configured with template parameters with the value selection set to "From Context".
 {{< /c8y-admon-info>}}
 
 - When the instance name is empty, a message **Set distinct instance name to select production mode** is displayed below the mode field.
-- If you enter a duplicate instance name, an error message **Instance name already exists** appears below the instance name field and prevents you from proceeding.
+- If you enter a duplicate instance name, an error message **Instance name already exists** appears below the instance name field. You cannot select **Production** mode or activate the instance until you change the name.
 
 ![Production mode validation](/images/streaming-analytics/smart-rules-plugin/production-mode-validation.png)
 
