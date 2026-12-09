@@ -9,7 +9,7 @@ component:
   - value: component-LcWEQW5gs
     label: MQTT
 build_artifact:
-  - value: tc-hc5Tfixeqqei
+  - value: tc-hc5Teqqei
     label: mqtt-service
 issue: MTM-64099
 version: 0.9.6
