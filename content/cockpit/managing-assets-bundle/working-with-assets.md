@@ -94,6 +94,10 @@ To delete a group either on top-level from the **Groups** page or from the **Sub
 
 In the resulting dialog box, you can select to also delete all devices inside the selected asset and all its subassets.
 
+{{< c8y-admon-important >}}
+Deleting a group without its devices does not delete the local smart rules created in the **Smart rules** tab of the group. These smart rules stay active for the devices they were activated for, but they are no longer shown in the UI. Before you delete a group, delete its local smart rules in the **Smart rules** tab of the group. For details, see [To delete a smart rule](/cockpit/smart-rules/#to-delete-a-smart-rule).
+{{< /c8y-admon-important >}}
+
 ### To assign devices to a group {#to-assign-devices-to-a-group}
 
 Before adding a device to the asset hierarchy, it must be connected to {{< product-c8y-iot >}}. Connecting devices to the platform is done in the Device Management application. For details on connecting devices refer to [Device Management application](/device-management-application/registering-devices/).
