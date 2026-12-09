@@ -14,22 +14,4 @@ build_artifact:
 ticket: MTM-67547
 version: 1025.21.1
 ---
-# Backport
-
-This will backport the following commits from `develop` to `release/cd`:
-- [fix(Web SDK): [MTM-67547] fix control names and announcements in the
-asset
-selector](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/12818)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-[MTM-67547]:
-https://cumulocity.atlassian.net/browse/MTM-67547?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ
-
-Co-authored-by: Carlos Ceia <carlos.ceia@cumulocity.com>
-Co-authored-by: Claude Opus 5 <noreply@anthropic.com>
-Co-authored-by: Paweł Rynarzewski <92171763+pawel-rynarzewski-c8y@users.noreply.github.com>
+Screen readers now read each asset row in the asset selector by its asset name, and the column filter field has a screen reader label that matches its placeholder text. In the column view, each column has a name, and screen readers announce the column that opens when you move into a group.
