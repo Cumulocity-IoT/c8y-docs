@@ -49,11 +49,11 @@ The parameters of a rule template with the **Official** label can differ from th
 1. In Cockpit, open the legacy smart rule and note its parameters and its device or group.
 2. Navigate to the same device or group and click the **Smart rules** tab with the **New** label.
 3. Click **Add rule**, select the matching rule template with the **Official** label, and click **OK**.
-4. At the top of the rule, enter a name. Enter the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
-5. Switch the new rule to **Active**.
-6. Check that the new rule works as expected. Then set the legacy smart rule to **Disabled** in its edit dialog in Cockpit, or delete it. Do not only set a legacy rule on a group to **Inactive**, because it stays active for the children of the group. See [To enable/disable a smart rule](/cockpit/smart-rules/#to-enabledisable-a-smart-rule).
+4. At the top of the rule, enter a name. Enter the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target). Click **Save**, but do not activate the rule yet.
+5. In Cockpit, set the legacy smart rule to **Disabled** in its edit dialog. Do not only set a legacy rule on a group to **Inactive**, because it stays active for the children of the group. See [To enable/disable a smart rule](/cockpit/smart-rules/#to-enabledisable-a-smart-rule).
+6. Switch the new rule to **Active**, and check that it works as expected. Then you can delete the legacy smart rule.
 
-While both rules are active, both rules create alarms, emails, SMS, or operations. Turn off the legacy smart rule as soon as you have checked the new rule.
+Disable the legacy smart rule before you activate the new rule. While both rules are active, both rules create alarms, emails, SMS, or operations.
 
 Take the following differences into account:
 
