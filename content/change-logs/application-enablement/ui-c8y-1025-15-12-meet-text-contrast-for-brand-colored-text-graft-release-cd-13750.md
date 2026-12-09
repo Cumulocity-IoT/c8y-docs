@@ -16,5 +16,9 @@ version: 1025.15.12
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-07'
+  - label: apj.cumulocity.com
+    date: '2026-12-08'
+  - label: jp.cumulocity.com
+    date: '2026-12-08'
 ---
 Links, default button text, and active list item text in the Web SDK now use a darker shade of the brand color. This shade meets the 4.5:1 contrast ratio that the Web Content Accessibility Guidelines (WCAG) require for normal text. For tenants with a custom brand color, the Web SDK automatically creates the readable shade from that color, and borders and backgrounds keep the original brand color.
