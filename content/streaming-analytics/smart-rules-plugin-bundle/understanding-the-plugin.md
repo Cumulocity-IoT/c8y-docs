@@ -83,37 +83,9 @@ The following image shows the deployment target for an asset:
 
 ![Deployment target for an asset](/images/streaming-analytics/smart-rules-plugin/deployment-target-asset.png)
 
-### Activating or deactivating all instances of a template model {#activating-or-deactivating-all-instances-of-a-template-model}
-
-You can activate or deactivate all instances of an Analytics Builder template model in one step. This includes the rules that you create from the template model with the smart rules (NEW) plugin, and the instances that you create in the instance editor. You do this in Analytics Builder, in the model editor or the instance editor of the template model. You need the **CEP management** permission with the ADMIN level. The **Smart rule instances** permission is not sufficient.
-
-#### To activate or deactivate all instances of a template model {#to-activate-or-deactivate-all-instances-of-a-template-model}
-
-1. In Analytics Builder, open the model editor or the instance editor of the template model.
-2. In the top bar, click the instance summary, for example, "3/5 instances active".
-3. Select **Activate all** or **Deactivate all**.
-
-   **Activate all** is only shown if the template model has at least one instance in **Production** mode and not all instances are active. **Deactivate all** is only shown if the template model has active instances.
-
-   ![Instance summary menu with Activate all and Deactivate all](/images/streaming-analytics/smart-rules-plugin/activate-all-instances-menu.png)
-4. Check the summary in the confirmation dialog and click **Activate all** or **Deactivate all**.
-
-   ![Confirmation dialog for activating all instances](/images/streaming-analytics/smart-rules-plugin/activate-all-instances-dialog.png)
-
-The instances are changed one at a time, and the dialog shows the progress. You can cancel the operation. In this case, the operation stops after the current instance.
-
-**Deactivate all** deactivates all active instances of the template model. **Activate all** activates the inactive instances in **Production** mode, except for the following instances, which the summary lists as skipped:
-
-- Instances without a name.
-- Instances with a required parameter that has no value.
-
-Instances in other modes are not activated.
-
-If an instance cannot be activated or deactivated, the dialog shows the number of failed instances. Click **Show details** to see the affected instances and the reason. The instances that were changed successfully keep their new state. The operation does not undo them.
-
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
-When you create a rule in the plugin from a rule template with the **Custom** label, the rule is also shown as an instance in the instance editor of the Analytics Builder model. You can edit or delete the rule there.
+When you create a rule in the plugin from a rule template with the **Custom** label, the rule is also shown as an instance in the instance editor of the Analytics Builder model. You can edit or delete the rule there. To activate or deactivate all rules of the rule template in one step, see [Activating and deactivating all instances](/streaming-analytics/analytics-builder/#activating-and-deactivating-all-instances).
 
 In the instance editor, the instance name must be unique among the instances of the model. In the plugin, it must be unique among the rules of the device, group, or asset.
 
