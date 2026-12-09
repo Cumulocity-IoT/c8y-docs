@@ -100,7 +100,7 @@ To change the logic of an official rule template, use **Create model from sample
 **A rule template is not shown in the Add rule dialog**
 
 - For an official rule template: Your administrator can restrict the available official rule templates, see [Restricting the available official rule templates](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates). If the list of official rule templates is not as expected, check the microservice log for warnings about the `smartrules.samples.allowlist` tenant option, for example, about a value that is not valid JSON or about unknown sample names. For details, see [Log files of the Apama-ctrl microservice](/streaming-analytics/troubleshooting/#logfiles).
-- For a custom rule template: Make sure that the Analytics Builder model has a template parameter with the value selection set to "From Context".
+- For a custom rule template: Make sure that the Analytics Builder model has a template parameter with the value selection set to "From Context", and that **Restrict to** includes the current context type.
 - Make sure that the current context matches the context types of the rule template. For example, a rule template that is restricted to "Groups" is not shown in the context of a device. To show it in the context of a device, select "Device" in the **Restrict to** dropdown.
 
 **Previously created rules are not shown in the list of rules**
