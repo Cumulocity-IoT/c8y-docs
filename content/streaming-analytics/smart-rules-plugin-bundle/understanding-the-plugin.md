@@ -83,31 +83,6 @@ The following image shows the deployment target for an asset:
 
 ![Deployment target for an asset](/images/streaming-analytics/smart-rules-plugin/deployment-target-asset.png)
 
-#### Deployment target in the Smart Rules API {#deployment-target-in-the-smart-rules-api}
-
-In the Smart Rules API, the deployment target of a rule instance is defined by its `context` object. The `context` object contains the `id` of the device, group, or asset, and the following optional lookup options:
-
-|Lookup option|Description|Default when omitted|
-|:---|:---|:---|
-|`subDevices`|Includes the child devices of the context.|`true`|
-|`recurseGroups`|Includes the subgroups of a group, recursively.|`true`|
-|`recurseAssets`|Includes the child assets of an asset, recursively.|`true`|
-|`subAssets`|Includes the child assets of the context.|`false`|
-|`selectRoot`|Includes the context object itself. A device is always included, regardless of this option.|`false`|
-
-A `context` object with only an `id` behaves like the default deployment target in the plugin: for a device, the rule applies to the device. For a group or an asset, the rule applies to all devices beneath it. The API stores the resolved values of all five lookup options with the rule instance, and returns them in every response.
-
-The deployment targets of the plugin correspond to the following lookup options:
-
-|Deployment target|`subDevices`|`recurseGroups`|`recurseAssets`|`subAssets`|`selectRoot`|
-|:---|:---|:---|:---|:---|:---|
-|Device &lt;name&gt;, All devices of group &lt;name&gt;, All devices of smart group &lt;name&gt;, All devices of asset &lt;name&gt; (the defaults)|`true`|`true`|`true`|`false`|`false`|
-|Asset &lt;name&gt;|`false`|`false`|`false`|`false`|`true`|
-
-When you update a rule instance, the lookup options that you omit keep their current values. You cannot change the `id` of the context. To apply a rule to a different device, group, or asset, delete the rule instance and create a new one.
-
-The Smart Rules API is documented in the [{{< openapi >}}](https://cumulocity.com/api/smartrules).
-
 ### Activating or deactivating all instances of a template model {#activating-or-deactivating-all-instances-of-a-template-model}
 
 You can activate or deactivate all instances of an Analytics Builder template model in one step. This includes the rules that you create from the template model with the smart rules (NEW) plugin, and the instances that you create in the instance editor. You do this in Analytics Builder, in the model editor or the instance editor of the template model. You need the **CEP management** permission with the ADMIN level. The **Smart rule instances** permission is not sufficient.

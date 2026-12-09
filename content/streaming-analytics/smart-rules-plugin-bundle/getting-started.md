@@ -34,8 +34,6 @@ The **Smart rule instances** permission under [global roles](/standard-tenant/ma
 
 In the REST API, the permissions are `ROLE_SMART_RULE_INSTANCES_READ` and `ROLE_SMART_RULE_INSTANCES_ADMIN`.
 
-The Smart Rules API applies the same permissions. To read rule templates and rule instances, you need the **Smart rule instances** or the **CEP management** permission with the READ or ADMIN level. To create, update, or delete rule instances, you need one of these permissions with the ADMIN level.
-
 The following default global roles include the **Smart rule instances** permission:
 
 |Global role|Smart rule instances permission|
