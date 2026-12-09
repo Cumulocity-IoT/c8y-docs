@@ -113,7 +113,7 @@ If an instance cannot be activated or deactivated, the dialog shows the number o
 
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
-Rules of a rule template with the **Custom** label that you create with the smart rules (NEW) plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Rule templates with the **Official** label are not shown in the Analytics Builder model list. You manage their rules only in the plugin.
+When you create a rule in the plugin from a rule template with the **Custom** label, the rule is also shown as an instance in the instance editor of the Analytics Builder model. You can edit or delete the rule there.
 
 In the instance editor, the instance name must be unique among the instances of the model. In the plugin, it must be unique among the rules of the device, group, or asset.
 
