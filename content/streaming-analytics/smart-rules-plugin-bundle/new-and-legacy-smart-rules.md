@@ -32,7 +32,7 @@ Most legacy rule templates have a rule template with the **Official** label and 
 |:---|:---|
 |On alarm send SMS|On alarm send SMS|
 |On alarm send email|On alarm send email|
-|On alarm escalate it|None. Create a rule template in Analytics Builder. It is shown with the **Custom** label.|
+|On alarm escalate it|None. See the differences below.|
 |On alarm duration increase severity|On alarm duration increase severity|
 |On geofence create alarm|On geofence create alarm|
 |On geofence send email|On geofence send email|
@@ -59,5 +59,6 @@ Take the following differences into account:
 
 - **Rules on a group**: A legacy smart rule on a group applies to the group and its direct children. A smart rule (NEW) on a group applies to all devices beneath the group, including the devices in its subgroups. If the group has subgroups, the new rule can apply to more devices than the legacy smart rule.
 - **Global smart rules**: There is no global smart rule (NEW). A global legacy smart rule applies either to all assets or only to the assets for which it is active. See [Smart rules](/cockpit/smart-rules/). To migrate it, create a smart rule (NEW) only on the groups, assets, or devices for which the legacy smart rule is active. If a device is in more than one of these groups or assets, it is monitored by more than one rule and can trigger duplicate alarms, emails, SMS, or operations. Choose groups and assets that do not overlap.
+- **On alarm escalate it**: The legacy rule combines the "On alarm send email" and "On alarm send SMS" rules. When an alarm occurs, it sends emails or SMS in one or more escalation steps. There is no rule template for it in smart rules (NEW). Create an Analytics Builder model that implements the escalation steps that you need, for example, based on the "On alarm send email" and "On alarm send SMS" samples. The model is shown in the **Add rule** dialog with the **Custom** label. See [To create a smart rule from a rule template with the Custom label](/streaming-analytics/smart-rules-plugin/#to-create-a-smart-rule-from-a-custom-rule-template).
 
 For details on creating rules, see [Creating your first smart rule](/streaming-analytics/smart-rules-plugin/#creating-your-first-smart-rule).
