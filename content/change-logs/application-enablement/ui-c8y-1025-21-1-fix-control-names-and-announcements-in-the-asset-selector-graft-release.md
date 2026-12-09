@@ -1,6 +1,6 @@
 ---
 date: ""
-title: fix control names and announcements in the asset selector [GRAFT][release/cd] (#13791)
+title: Fixed control names and announcements in the asset selector
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
