@@ -69,7 +69,12 @@ When you select a model, the URL of the page changes to include the model. You c
 
 You can also view the logs of a model from the model editor. See [Viewing the logs of a model](/streaming-analytics/analytics-builder/#viewing-the-logs-of-a-model).
 
-Smart rules (NEW) are Analytics Builder model instances. Rule templates with the **Official** label are not in the model list, so for their rules, do not select a model. These messages start with `[model=<ID of the rule>]`, and the messages about creating, updating, or deleting a rule include its name. Messages of legacy smart rules are also only shown when no model is selected. For a rule with the **Custom** label, select the model and then the instance.
+Smart rules (NEW) are Analytics Builder model instances. How you find the messages of a rule depends on the label of its rule template:
+
+- **Official**: These rule templates are not in the **Model** drop-down list. Do not select a model, and look for the entries that show `[model=<ID of the rule>]`. When the rule is created, updated, or deleted, the message also shows the name of the rule template and the name of the rule.
+- **Custom**: Select the rule template in the **Model** drop-down list, and then select the rule in the **Instance** drop-down list.
+
+The messages of legacy smart rules are also only shown when no model is selected.
 
 ### Automatic refresh {#logs-auto-refresh}
 
