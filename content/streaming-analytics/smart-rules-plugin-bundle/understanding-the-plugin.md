@@ -106,7 +106,7 @@ The deployment targets of the plugin correspond to the following lookup options:
 
 When you update a rule instance, the lookup options that you omit keep their current values. You cannot change the `id` of the context. To apply a rule to a different device, group, or asset, delete the rule instance and create a new one.
 
-For the complete description of the Smart Rules API, see **[TODO PAB-5551: link to the Smart Rules API in the {{< openapi >}} once it is published (PAB-5450, T053). The URL is https://cumulocity.com/api/<subfolder>, where <subfolder> is the value that the Smart Rules entry in the release-preview.yml workflow of Cumulocity-IoT/cumulocity-openapi sets. That entry does not exist yet (T003). Data Preparation uses the subfolder data-preparation, not its group name dataprep.]**
+The Smart Rules API is documented in the [{{< openapi >}}](https://cumulocity.com/api/smartrules).
 
 ### Activating or deactivating all instances of a template model {#activating-or-deactivating-all-instances-of-a-template-model}
 
