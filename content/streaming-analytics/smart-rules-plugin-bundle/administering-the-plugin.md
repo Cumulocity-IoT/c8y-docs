@@ -6,7 +6,7 @@ layout: redirect
 
 ### Restricting the available samples {#restricting-the-available-official-rule-templates}
 
-By default, the **Add rule** dialog of the smart rules (NEW) plugin offers all Analytics Builder samples that can be used as rules, with the **Official** label. As an administrator, you can restrict them to a list that you define, for example, to offer only the samples that your users need.
+By default, the **Add rule** dialog of the smart rules (NEW) plugin offers every Analytics Builder sample that can be used as a rule template. These rule templates are shown with the **Official** label. As an administrator, you can restrict them to the samples that your users need.
 
 You restrict the samples with the `smartrules.samples.allowlist` tenant option in the `streaminganalytics` category. The value is a JSON array of the English names of the samples, as a string. For example:
 
@@ -29,7 +29,7 @@ The tenant option has the following effect:
 
 Always use the English name of a sample, also if your users work with a different language. The restriction applies to all languages. Names that do not match a sample are ignored, and the microservice logs a warning.
 
-The restriction also applies to the **Samples** page in Analytics Builder. Samples that are not in the list are not shown there, including samples that are not offered in the **Add rule** dialog, such as "Aggregate measurements per input source". To keep such a sample available in Analytics Builder, add its name to the list.
+The restriction also applies to the **Samples** page in Analytics Builder.
 
 To find the English names of the samples, change the language of the UI to English, see [To change the language of the UI](/get-familiar-with-the-ui/user-settings/#to-change-the-language-of-the-ui), and open the **Samples** page in Analytics Builder. Do this before you create the tenant option. Once the restriction is in effect, the **Samples** page only shows the samples in the list.
 
@@ -38,8 +38,7 @@ To find the English names of the samples, change the language of the UI to Engli
 The microservice reads the tenant option when it starts:
 
 - If your tenant has its own Apama-ctrl microservice, the microservice restarts automatically when you change the tenant option. It raises a "tenant_option_change" alarm before it restarts.
-- If your tenant uses a multi-tenant Apama-ctrl microservice, the microservice reads the tenant option of the tenant that owns the microservice, not of your tenant. A change takes effect only after the microservice is restarted manually. Contact the owner of the microservice, or [{{< company-c8y >}} support](/additional-resources/contacting-support/).
-- If the microservice cannot read the tenant option, it ignores the restriction and offers all samples. The microservice logs a warning.
+- If your tenant uses a multi-tenant Apama-ctrl microservice, the microservice reads the tenant option of the tenant that owns the microservice. A change takes effect only after a manual restart of the microservice. To request a restart, contact the owner of the microservice or [{{< company-c8y >}} support](/additional-resources/contacting-support/).
 
 #### What happens to existing rules {#what-happens-to-existing-rules-when-you-restrict-the-official-rule-templates}
 
