@@ -851,6 +851,10 @@ Remove one or more fragments from an event of a specific type.
 
 Create parameter update events for a device. This event always has the type `c8y_ParameterUpdate` and contains the fragments and properties specified in the payload. If `change detect` is enabled, events are only created if the given state in the event was not already known at the time. 
 
+{{< c8y-admon-info >}}
+Template 408 requires the Device Parameter microservice (`device-parameter`). If the microservice is not subscribed to the tenant, no parameter update events are created. Your tenant administrator or service provider can check this under [Subscribed microservices](/standard-tenant/ecosystem/#subscribed-microservices).
+{{< /c8y-admon-info >}}
+
 |Position|Parameter|Mandatory|Type|Default value|
 |:-------|:-------|:-------|:-------|:---|
 |1|text|NO|String|Parameter 'c8y_RelayStatus' was updated|
