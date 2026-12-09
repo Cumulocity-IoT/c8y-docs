@@ -167,12 +167,13 @@ GET /inventory/managedObjects/5413?withLatestValues=true
 
 ### Implications & precondition
 
-This feature introduces an additional operation upon measurement creation.
-This results in performance degradation, depending on the number of series
-stored per measurement, reaching from 5% for single series in each measurement to
-more than 20% in case of 50 series per measurement. Such drawback applies if the text index is disabled. In other cases,
-the performance degradation can be much higher, up to more than 100%. Therefore
-disabling the text index is considered as a precondition.
+This feature updates the device managed object each time a measurement that matches the configuration is created. This additional write slows down measurement creation, depending on the number of series stored per measurement: from about 5% for a single series per measurement to more than 20% for 50 series per measurement.
+
+These figures apply when the inventory (managed objects) has no text index covering all fields. With a text index on all fields, the slowdown can be much higher, up to more than 100%. Before you enable the feature, limit the inventory text index to fields that rarely change, such as IDs, names and types. Remove it completely only if full-text search on managed objects (the `text` parameter of `GET /inventory/managedObjects`) is not used, because that search needs a text index.
+
+{{< c8y-admon-info >}}
+Tenants created with version 10.18 or later already have a text index on a restricted set of fields. On environments hosted by Cumulocity, the text index cannot be checked or changed from the tenant. Contact product support, who will have it checked and, if needed, changed.
+{{< /c8y-admon-info >}}
 
 ### Limitations
 
