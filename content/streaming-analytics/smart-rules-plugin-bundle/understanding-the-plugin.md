@@ -28,10 +28,17 @@ A **rule template** defines the logic of a rule and the parameters that you conf
 
 The plugin shows all rule templates in one list, sorted by name. Each rule template has an origin label:
 
-|Origin|Description|
-|:---|:---|
-|**Official**|A rule template that {{< product-c8y-iot >}} provides. Official rule templates are based on the Analytics Builder samples. They are managed by the system. You cannot edit or delete them, and they are not shown in the Analytics Builder model list.|
-|**Custom**|A rule template that is created in your tenant. It is an Analytics Builder model with a template parameter with the value selection set to "From Context".|
+<table>
+<col style="width: 20%;">
+<col style="width: 80%;">
+<thead>
+<tr><th align="left">Origin</th><th align="left">Description</th></tr>
+</thead>
+<tbody>
+<tr><td align="left"><b>Official</b></td><td align="left">A rule template that {{< product-c8y-iot >}} provides. Official rule templates are based on the Analytics Builder samples. They are managed by the system. You cannot edit or delete them, and they are not shown in the Analytics Builder model list.</td></tr>
+<tr><td align="left"><b>Custom</b></td><td align="left">A rule template that is created in your tenant. It is an Analytics Builder model with a template parameter with the value selection set to "From Context" and <b>Restrict to</b> set to the context types where the rule is available.</td></tr>
+</tbody>
+</table>
 
 When {{< product-c8y-iot >}} updates an official rule template, existing rules keep their configuration and continue to run.
 
