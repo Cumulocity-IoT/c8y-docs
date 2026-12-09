@@ -61,7 +61,7 @@ A rule has the following fields and properties:
 | **Parameters**       | The parameters of the rule template.<br>The input source parameter takes its value from the current device, group, or asset context. You cannot change the context. For a group or an asset, you select the deployment target, see [Selecting the deployment target](#selecting-the-deployment-target).<br>You can edit all other parameters. |
 | **Active/Inactive**  | Switch the rule to **Active** to save and activate it.<br>While the rule is active, all fields and properties are read-only. To edit the rule, switch it to **Inactive**. |
 
-![Rule from a custom rule template in the smart rules (NEW) plugin](/images/streaming-analytics/smart-rules-plugin/rule-editor.png)
+![Rule from a template in the smart rules (NEW) plugin](/images/streaming-analytics/smart-rules-plugin/rule-editor.png)
 
 ### Selecting the deployment target {#selecting-the-deployment-target}
 
@@ -115,7 +115,7 @@ If an instance cannot be activated or deactivated, the dialog shows the number o
 
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
-Rules of a custom rule template that you create with the smart rules (NEW) plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Rule templates with the **Official** label are not shown in the Analytics Builder model list. You manage their rules only in the plugin.
+Rules of a rule template with the **Custom** label that you create with the smart rules (NEW) plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Rule templates with the **Official** label are not shown in the Analytics Builder model list. You manage their rules only in the plugin.
 
 Rules created in the Analytics Builder instance editor appear in the plugin only when the mode is set to **Production**. Non-production modes indicate the rule is under development or testing and not ready for production use.
 

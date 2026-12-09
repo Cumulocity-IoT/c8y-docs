@@ -49,7 +49,7 @@ The **Alarms** tab provides information on the alarms of a device. See [Working 
 
 ### Smart rules (NEW) {#smart-rules}
 
-The **Smart rules** tab with the **New** label shows the rules of the device. On this tab, you create, edit, activate, deactivate, and delete rules. You create a rule from a rule template with the **Official** label, which is ready to use, or from a custom rule template that is built with Analytics Builder.
+The **Smart rules** tab with the **New** label shows the rules of the device. On this tab, you create, edit, activate, deactivate, and delete rules. You create a rule from a rule template with the **Official** label, which is ready to use, or from a rule template with the **Custom** label that is built with Analytics Builder.
 
 ![Smart rules new tab](/images/streaming-analytics/smart-rules-plugin/smart-rules-list.png)
 

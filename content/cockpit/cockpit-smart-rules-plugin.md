@@ -10,7 +10,7 @@ sector:
   - app_enablement
 ---
 
-With smart rules (NEW), you create and manage rules directly from the context of a device, group, or asset in applications such as Cockpit and Device Management. You create a rule from a rule template with the **Official** label, which is ready to use, or from a custom rule template that is built with Analytics Builder. The rules run in Streaming Analytics.
+With smart rules (NEW), you create and manage rules directly from the context of a device, group, or asset in applications such as Cockpit and Device Management. You create a rule from a rule template with the **Official** label, which is ready to use, or from a rule template with the **Custom** label that is built with Analytics Builder. The rules run in Streaming Analytics.
 
 {{< c8y-admon-info >}}
 Smart rules (NEW) replace the [legacy smart rules](/cockpit/smart-rules/), which are deprecated. For guidance, see [Smart rules (NEW) and legacy smart rules](/streaming-analytics/smart-rules-plugin/#new-and-legacy-smart-rules).
