@@ -12,4 +12,6 @@ Connecting equipment to the internet requires secure and robust device managemen
 - **[Configuration management](/device-management-application/managing-device-data/#managing-configurations)**: Easily change the settings of your devices by applying new configurations.
 - **[Connection](/device-management-application/monitoring-and-controlling-devices/#connection-monitoring) and [connectivity](/device-management-application/connectivity/) monitoring**: Quickly identify devices that stopped communicating and identify the underlying issue.
 - **[Remote troubleshooting](/cloud-remote-access/cra-introduction/)**: Use a set of tools to resolve identified issues and minimize downtimes.
-- **[Device replacement](/device-management-application/viewing-all-devices/#to-replace-a-device)**: Replace your physical devices without loosing the data history.
+- **[Device replacement](/device-management-application/viewing-all-devices/#to-replace-a-device)**: Replace your physical devices without losing the data history.
+
+[AI agents](/concepts/concepts-introduction/#ai-agents) use the same device data as you do and run with the permissions of a user.

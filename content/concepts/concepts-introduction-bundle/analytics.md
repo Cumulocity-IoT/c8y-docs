@@ -11,3 +11,4 @@ Not all metrics and insights rely solely on real-time incoming data. Metrics lik
 
 Bear in mind that the real value of AI/ML comes with the operationalization of the created models. You need to close the loop onto the incoming IoT data and switch from historical insight generation to real-time insight generation. Here again does our [Streaming Analytics application](/streaming-analytics/introduction-analytics/#home) come into play to support you in orchestrating the flow of data towards the deployed model and afterwards working with the model output to, for example, raise an alarm or trigger a workflow. For more information on machine learning capabilities, refer to the [Machine Learning introduction](/machine-learning/ml-introduction/).
 
+To query and work with your data in natural language, see [AI agents](/concepts/concepts-introduction/#ai-agents).
