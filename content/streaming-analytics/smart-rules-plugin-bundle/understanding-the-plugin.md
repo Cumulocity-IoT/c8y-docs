@@ -40,6 +40,8 @@ The plugin shows all rule templates in one list, sorted by name. Each rule templ
 </tbody>
 </table>
 
+![Add rule dialog with official and custom rule templates](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
+
 When {{< product-c8y-iot >}} updates an official rule template, existing rules keep their configuration and continue to run.
 
 Your administrator can restrict which official rule templates are available, see [Restricting the available official rule templates](#restricting-the-available-official-rule-templates).
