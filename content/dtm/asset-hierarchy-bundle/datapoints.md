@@ -115,9 +115,7 @@ For the warning and error indicators in the **Source** column, see [Source warni
 
 Use the **Copy** action to copy the values of a data point to the clipboard without selecting them manually. This is useful when you need a value elsewhere, for example, the series key of a data point or the ID of its source device in a dashboard configuration, an API request, or a support ticket.
 
-Your administrator defines which values can be copied, for example, **Series key** and **Device ID**. If no values are defined, the **Copy** action is not available. The action is available to all users, and it also copies values of columns that are hidden.
-
-Each data point with at least one value to copy shows the **Copy** icon <i class="dlt-c8y-icon-copy icon-16"></i> at the right of its row:
+Your administrator defines which values can be copied, for example, **Series key** and **Device ID**. The action is available to all users, and it also copies values of columns that are hidden. Each data point with at least one value to copy shows the **Copy** icon <i class="dlt-c8y-icon-copy icon-16"></i> at the right of its row:
 
 ![Copy action in the data points list](/images/dtm/data-points/asset-data-points-copy-action.png)
 
@@ -128,12 +126,12 @@ Each data point with at least one value to copy shows the **Copy** icon <i class
 
 A message, for example, "Device ID copied to clipboard.", confirms that the value was copied.
 
-The **Copy** dialog shows the data point as its title and lists each value with its name. In the following example, the dialog for the data point `c8y_Temperature → T` lists the **Series key** `c8y_Temperature#T` and the **Device ID** `67324267`:
+The **Copy** dialog shows the data point below its header and lists each value with its name. In the following example, the dialog for the data point `c8y_Temperature` → `T` lists the **Series key** `c8y_Temperature#T` and the **Device ID** `67324267`:
 
 ![Copy dialog with the values of a data point](/images/dtm/data-points/asset-data-points-copy-dialog.png)
 
 {{< c8y-admon-info>}}
-Only values that exist for the data point are listed. For example, a data point without a source device has no **Device ID**, so it offers only the **Series key**, which is copied directly. If a data point has no value to copy, the **Copy** icon is not shown in its row.
+Only values that exist for the data point are listed. For example, a data point without a source device has no **Device ID**, so it offers only the **Series key**, which is copied directly.
 {{< /c8y-admon-info>}}
 
 ### To create linked data points {#to-create-linked-datapoints}
