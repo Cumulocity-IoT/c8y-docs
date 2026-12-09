@@ -18,6 +18,10 @@ version: 27.329.0
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-03'
+  - label: apj.cumulocity.com
+    date: '2026-12-09'
+  - label: jp.cumulocity.com
+    date: '2026-12-09'
 ---
 {{< c8y-admon-preview >}}
 This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.
