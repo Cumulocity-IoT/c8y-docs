@@ -157,7 +157,7 @@ node scripts/lint-llmstxt.mjs
 
 Skills are task-focused instructions at `/docs/skills/`, written for AI agents first and people second. Each skill describes one task, for example sending an operation to a device, with the REST API requests it needs. Every skill is published as an agent skill (`/docs/skills/<topic>/<name>/index.md`, the same text as its `SKILL.md` in the download) and as a page for people. Documentation pages show the skills for their topic in a **Skills** tab, and each skill links to the API operations it uses.
 
-These documentation skills are not the Claude Code skills in `.claude/skills/`, which help to maintain this repository.
+These documentation skills are not the agent skills in `.agents/skills/`, which help to maintain this repository.
 
 Links are written in one direction only:
 
@@ -201,7 +201,7 @@ To add a topic, add a folder with an `_index.md` (copy one, then change `title`,
 
    `api` lists only operations of the APIs in `data/apis.json`. Requests to microservices without a published OpenAPI specification (for example `/service/opcua-mgmt-service/...`) appear only in the text of the skill.
 
-3. Write the body as described in the "Skills" section of `.github/copilot-instructions.md`: `### To ...` procedures, REST requests in `http` code blocks, each linked to its operation in the API reference. Skills show REST requests only, no CLI commands.
+3. Write the body as described in the "Skills" section of `.agents/rules/style-guide.instructions.md`: `### To ...` procedures, REST requests in `http` code blocks, each linked to its operation in the API reference. Skills show REST requests only, no CLI commands.
 4. Link the skill from the documentation. Add `skills:` to the front matter of the page, or of the block in its `<page>-bundle/` folder that covers the task:
 
    ```yaml
@@ -245,7 +245,7 @@ The **Download all skills** button on the **Skills** card of the home page gives
 
 The build publishes the files and a `skills/download/manifest.json` that lists them, all and per topic (`layouts/skills/list.md`, with the text from `layouts/partials/skills/skill.txt`). The card buttons come from `layouts/partials/skills/download-button.html`. They zip the files in the browser (`static/js/skills-download.js`, which loads JSZip from `static/js/vendor/jszip.min.js` on the first download), so there is no fixed ZIP URL.
 
-For an AI-assisted review, use the Claude Code skill `doc-skills` (`.claude/skills/doc-skills/`) or the Copilot prompt `c8y-skill-review.prompt.md`.
+For an AI-assisted review, use the agent skill `doc-skills` (`.agents/skills/doc-skills/`) or the Copilot prompt `c8y-skill-review.prompt.md`.
 
 The templates live in the theme: `layouts/skills/` (skill page, topic page, the `/skills/` redirect, and their Markdown versions), `layouts/partials/skills/`, the **Skills** tab in `layouts/_default/bundle.html` with `initPageTabs()` in `static/js/main.js`, and the styles in `assets/scss/_page-tabs.scss`.
 

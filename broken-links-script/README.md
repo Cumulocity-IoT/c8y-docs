@@ -365,8 +365,8 @@ third-party page throwing a harmless error?) before deciding where to apply
 a fix - in the Markdown content, `excludedLinks`, `resourceMocks`, the
 Cypress exception list, or the checker scripts themselves.
 
-If you're working with Claude Code, the `fix-broken-links` skill
-(`.claude/skills/fix-broken-links/SKILL.md`) automates this: point it at a
+If you're working with an AI agent such as Claude Code, the `fix-broken-links` skill
+(`.agents/skills/fix-broken-links/SKILL.md`) automates this: point it at a
 workflow run (or let it infer one from the current branch/PR/issue) and it
 will fetch the run's logs, triage each failure, apply the appropriate fix,
 and open a PR.
