@@ -41,7 +41,7 @@ Most legacy rule templates have a rule template with the **Official** label and 
 |On measurement threshold create alarm|On measurement threshold create alarm|
 |On measurement explicit threshold create alarm|On measurement explicit threshold create alarm|
 
-The parameters of a rule template with the **Official** label can differ from the parameters of the legacy rule template with the same name. When you create the new rule, check each parameter. In the email and SMS rule templates, the subject and text support substitution identifiers such as `#{source.name}`, `#{severity}`, and `#{text}`. If your legacy smart rule uses [smart rule variables](/cockpit/smart-rules-collection/#smart-rule-variables), check that the new rule produces the text that you expect.
+The parameters of a rule template with the **Official** label can differ from the parameters of the legacy rule template with the same name. When you create the new rule, check each parameter.
 
 #### To migrate a legacy smart rule {#to-migrate-a-legacy-smart-rule}
 
