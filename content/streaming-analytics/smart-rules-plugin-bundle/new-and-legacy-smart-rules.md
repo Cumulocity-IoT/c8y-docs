@@ -20,6 +20,7 @@ Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart 
 |Where you create rules|The **Smart rules** tab with the **New** label of a device, group, or asset in Device Management, Cockpit, and other applications with the plugin.|In Cockpit, the **Smart rules** tab of a device or group, or the **Global smart rules** page. In Device Management, **Create smart rule** on an operation.|
 |Deployment target|A device, a group, or an asset. A rule on a group applies to all devices beneath the group, including the devices in its subgroups.|A device, a group and its direct children, or the whole inventory (global smart rules).|
 |Activating or deactivating many rules|All instances of a template model in one step, in Analytics Builder.|One rule at a time.|
+|Programmatic access|The Smart Rules API, documented in the [{{< openapi >}}](https://cumulocity.com/api/smartrules).|The REST API of the Smartrule microservice.|
 |Restricting the available samples|With the `smartrules.samples.allowlist` tenant option.|Not available.|
 
 ### Migrating from legacy smart rules {#migrating-from-legacy-smart-rules}
