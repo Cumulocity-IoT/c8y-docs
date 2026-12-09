@@ -87,8 +87,6 @@ The following image shows the deployment target for an asset:
 
 You can activate or deactivate all instances of an Analytics Builder template model in one step. This includes the rules that you create from the template model with the smart rules (NEW) plugin, and the instances that you create in the instance editor. You do this in Analytics Builder, in the model editor or the instance editor of the template model. You need the **CEP management** permission with the ADMIN level. The **Smart rule instances** permission is not sufficient.
 
-Rule templates with the **Official** label are not shown in the Analytics Builder model list. To activate or deactivate their rules, switch each rule to **Active** or **Inactive** in the smart rules (NEW) plugin.
-
 #### To activate or deactivate all instances of a template model {#to-activate-or-deactivate-all-instances-of-a-template-model}
 
 1. In Analytics Builder, open the model editor or the instance editor of the template model.
