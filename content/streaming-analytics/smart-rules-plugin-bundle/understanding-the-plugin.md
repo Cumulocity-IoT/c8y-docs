@@ -4,7 +4,7 @@ title: Understanding the smart rules (NEW) plugin
 layout: redirect
 ---
 
-### Analytics Builder workflow versus smart rules plugin {#analytics-builder-workflow-versus-smart-rules-plugin}
+### Analytics Builder workflow versus smart rules (NEW) plugin {#analytics-builder-workflow-versus-smart-rules-plugin}
 
 #### Standard Analytics Builder workflow {#standard-analytics-builder-workflow}
 In the standard Analytics Builder workflow, to deploy analytics instances, users must switch from their primary workflow to the Analytics Builder:
@@ -19,8 +19,8 @@ This process requires switching between applications and can be time-consuming w
 
 For detailed information about the instance editor workflow, refer to [Instance editor](/streaming-analytics/analytics-builder/#using-the-instance-editor).
 
-#### With smart rules plugin {#with-smart-rules-plugin}
-The smart rules plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset. You do not switch to a different application. You also do not need to create an Analytics Builder model to use an official rule template.
+#### With the smart rules (NEW) plugin {#with-smart-rules-plugin}
+The smart rules (NEW) plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset. You do not switch to a different application. You also do not need to create an Analytics Builder model to use an official rule template.
 
 ### Rule templates and rule instances {#rule-templates-and-rule-instances}
 
@@ -97,10 +97,10 @@ Official rule templates are not shown in Analytics Builder. To activate or deact
 
    **Activate all** is only shown if the template model has at least one instance in **Production** mode and not all instances are active. **Deactivate all** is only shown if the template model has active instances.
 
-   ![Instance summary menu with Activate all and Deactivate all](/images/streaming-analytics/smart-rules-plugin/bulk-instances-menu.png)
+   ![Instance summary menu with Activate all and Deactivate all](/images/streaming-analytics/smart-rules-plugin/activate-all-instances-menu.png)
 4. Check the summary in the confirmation dialog and click **Activate all** or **Deactivate all**.
 
-   ![Confirmation dialog for activating all rules](/images/streaming-analytics/smart-rules-plugin/bulk-activate-dialog.png)
+   ![Confirmation dialog for activating all instances](/images/streaming-analytics/smart-rules-plugin/activate-all-instances-dialog.png)
 
 The instances are changed one at a time, and the dialog shows the progress. You can cancel the operation. In this case, the operation stops after the current instance.
 
@@ -115,9 +115,9 @@ If an instance cannot be activated or deactivated, the dialog shows the number o
 
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
-Rules of a custom rule template that you create with the smart rules plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Official rule templates are not shown in Analytics Builder. You manage the rules of an official rule template only in the smart rules plugin.
+Rules of a custom rule template that you create with the smart rules (NEW) plugin are also shown in the instance editor of the rule template in Analytics Builder. You can edit or delete them there. Official rule templates are not shown in Analytics Builder. You manage the rules of an official rule template only in the plugin.
 
-Rules created in the Analytics Builder instance editor appear in the smart rules plugin only when the mode is set to **Production**. Non-production modes indicate the rule is under development or testing and not ready for deployment.
+Rules created in the Analytics Builder instance editor appear in the plugin only when the mode is set to **Production**. Non-production modes indicate the rule is under development or testing and not ready for deployment.
 
 In the instance editor, the instance name must be unique among the instances of the model. In the plugin, it must be unique among the rules of the device, group, or asset.
 

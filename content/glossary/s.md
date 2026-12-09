@@ -60,7 +60,7 @@ A smart rule (NEW) instance is a rule that you create with the smart rules (NEW)
 See also [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#rule-templates-and-rule-instances) in the documentation.
 
 {{< c8y-details title="Developer details" >}}
-A smart rule (NEW) instance is an Analytics Builder model instance in production mode. In the inventory, it is stored as a managed object of type `c8y_TemplateInstance`.
+A smart rule (NEW) instance is an Analytics Builder model instance in **Production** mode. In the inventory, it is stored as a managed object of type `c8y_TemplateInstance`.
 {{< /c8y-details >}}
 
 ### Smart rule (NEW) template {#smart-rule-new-template}
@@ -78,7 +78,7 @@ With smart rules, you can analyze real-time data and perform actions based on pr
 
 The platform provides two versions of this feature:
 - Smart rules (NEW) plugin: Provides built-in [smart rule (NEW) templates](#smart-rule-new-template) that are based on [Analytics Builder](#analytics-builder) samples, and template models that you build with Analytics Builder. You create [instances](#smart-rule-new-instance) from them as simple forms in any application with the plugin (such as [Cockpit](#cockpit-application) and [Device Management](#device-management-application)).
-- Smart rules collection (legacy): Provides a fixed set of rule templates, configured using a simple wizard in the [Cockpit application](#cockpit-application). Legacy smart rules are deprecated, and their removal is planned for 2027.
+- Legacy smart rules (Smart rules collection): Provides a fixed set of rule templates, configured using a simple wizard in the [Cockpit application](#cockpit-application). Legacy smart rules are deprecated, and their removal is planned for 2027.
 
 See also [Smart rules (NEW) plugin](/cockpit/cockpit-smart-rules-plugin/), [Smart rules (NEW) and legacy smart rules](/streaming-analytics/smart-rules-plugin/#new-and-legacy-smart-rules), or [Smart rules collection](/cockpit/smart-rules-collection/) in the documentation.
 

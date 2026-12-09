@@ -19,7 +19,7 @@ The rules run in Streaming Analytics. For details about Analytics Builder, see [
 
 Before you use the smart rules (NEW) plugin, make sure that the following requirements are met:
 
-- The tenant is subscribed to a Streaming Analytics microservice that supports the Analytics Builder capability.
+- The tenant is subscribed to an Apama-ctrl microservice variant that supports Analytics Builder, see [Microservice runtime and applications](/streaming-analytics/introduction-analytics/#microservice-and-applications).
 - The smart rules (NEW) plugin is installed in the application that you want to use.
 - You have the required permissions to view or manage smart rules (NEW). See [Managing permissions to smart rules (NEW) instances](#managing-permissions-to-smart-rules-instances).
 
