@@ -8,7 +8,7 @@ layout: redirect
 
 The smart rules (NEW) plugin lets you create and manage rules directly from the context of a device, group, or asset in applications such as Device Management and Cockpit.
 
-Each rule is a **rule instance** of a **rule template**. A rule template defines what the rule does and which parameters you configure. The plugin offers two kinds of rule templates:
+Each rule is an **instance** of a **rule template**. A rule template defines what the rule does and which parameters you configure. The plugin offers two kinds of rule templates:
 
 - Rule templates with the **Official** label are Analytics Builder samples that {{< product-c8y-iot >}} provides. They are ready to use. You do not need to create or open an Analytics Builder model.
 - Rule templates with the **Custom** label are Analytics Builder models that are created in your tenant and that have template parameters with the value selection set to "From Context".
