@@ -130,5 +130,4 @@ This validation applies only to models configured with template parameters with 
 
 ![Production mode validation](/images/streaming-analytics/smart-rules-plugin/production-mode-validation.png)
 
-
 This validation ensures that all production-ready rules have proper identification and prevents deployment conflicts.
