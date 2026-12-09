@@ -6,7 +6,7 @@ outputs:
   - json
   - markdown
 sector:
-  - app_enablement
+  - ai
 weight: 55
 ---
 
@@ -74,10 +74,10 @@ AI Workbench discovers the APIs of your tenant automatically and caches them for
 - The code runs in an isolated V8 sandbox without network access. Every API call passes through a single gate that adds the authentication of the user.
 - API calls run with the permissions of the user who uses the agent or the MCP client. The code cannot access more data than the user, but it can change or delete data the user has access to.
 - To discover the available APIs, AI Workbench uses its own service user with read permissions. This only determines which APIs are listed, not which data an agent can access.
-- Each run is limited to 120 seconds of runtime, 50 milliseconds of CPU time, and 200 calls of APIs and discovery functions. The memory of the sandbox is limited as well.
+- Each run is limited in runtime, CPU time, and the number of calls of APIs and discovery functions. The memory of the sandbox is limited as well. For the values, see [Quotas](/service-terms/quotas/#ai-agents).
 
 {{< c8y-admon-important >}}
-The [AI agent availability switch](/ai/control-panel/#ai-agent-availability) of the control panel blocks all agents of the AI Agent Manager, including their use of code mode. It does not block MCP clients that connect to AI Workbench directly. To prevent direct access, unsubscribe your tenant from the AI Workbench microservice.
+The [AI agent availability switch](/ai/control-panel/#ai-agent-availability) of the control panel blocks all agents of the AI Agent Manager, including their use of code mode. It does not block MCP clients that connect to AI Workbench directly. To prevent direct access, [disable the user](/standard-tenant/managing-users/#to-disableenable-a-user) that the external agent uses to connect.
 {{< /c8y-admon-important >}}
 
 ### Prerequisites {#prerequisites}
@@ -106,6 +106,8 @@ You can also use AI Workbench from MCP-capable clients outside of {{< product-c8
 - **URL**: `https://<your-tenant-domain>/service/ai-workbench/mcp`
 - **Transport**: Streamable HTTP
 - **Authentication**: An `Authorization` header with every request, either Basic authentication with your {{< product-c8y-iot >}} credentials or a Bearer token. With a session cookie only, the code runs, but its API calls fail.
+
+Use a dedicated user for each external client, with only the permissions that the client needs. You can then disable this user without affecting other users.
 
 For example, a configuration for an MCP client could look like this. The exact format depends on your client:
 

@@ -74,7 +74,7 @@ The columns of the `inventory` table are:
 * `childAdditions` contains a list of IDs of services linked to a device.
 * `childAssets` contains a list of IDs of child assets of an asset.
 * `childDevices` contains a list of IDs of child devices of an asset or device.
-* `someproperty` contains 10. {{< product-c8y-iot >}} creates additional columns in the `inventory` table when there are top-level properties of an atomic type in the managed object (character strings, numbers, booleans).
+* `someproperty` contains 10. {{< product-c8y-iot >}} creates additional columns in the `inventory` table when there are non-struct top-level properties in the managed object (character strings, numbers, booleans, lists).
 
 Additional columns may be visible depending on your use of {{< product-c8y-iot >}}. For example, once the device has emitted measurements, you will see a column `supportedMeasurements` with a list of the measurement fragments sent by the device.
 
@@ -309,7 +309,7 @@ The columns represent the [properties of a {{< product-c8y-iot >}} operation](ht
 
 {{< product-c8y-iot >}} relies on JSON as data exchange format in its APIs. JSON data types map to Iceberg data types as follows:
 
-* Strings parsed as timestamps become the Iceberg `timestamptz` data type. Otherwise, they become the Iceberg `string` data type.
+* Strings parsed as timestamps become the Iceberg `timestamptz` data type. Otherwise, they become the Iceberg `string` data type. A date that does not exist, such as February 30, is not a timestamp.
 * Numbers are stored as Iceberg `decimal` with a maximum precision of 38 and scale of 9.
 * Booleans (true/false) map to the equivalent Iceberg `boolean` data type.
 * JSON lists become the equivalent Iceberg `list` data type.
@@ -532,6 +532,8 @@ The same rule applies to fragment (table) names and to a number in the first pos
     // ...
 }
 ```
+
+**Required value missing**: A record has no value for a required column. The service stores no row for such a record. It writes the whole record to the `cdc_rejected.trash` table, and the `path` column holds the missing column. The latest data tables have no trash table. The service skips the record there and raises only the alarm.
 
 **Size exceeded**: Data exceeding the maximum permissible size of 32,768 characters for a string field or the maximum size of a list field (128 elements).
 

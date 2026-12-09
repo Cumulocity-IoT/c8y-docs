@@ -1,7 +1,6 @@
 ---
 date: '2026-09-21'
-title: >-
-  Cumulocity Streaming Analytics runtime images move to Debian 13 and Java 25
+title: Cumulocity Streaming Analytics runtime images move to Debian 13 and Java 25
 change_type:
   - value: change-inv-3bw8e
     label: Announcement
@@ -13,6 +12,18 @@ build_artifact:
   - value: tc-KXXmo2SUR
     label: apama-in-c8y
 ticket: PAM-35403
+version: 27.254.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-11-24'
+  - label: apj.cumulocity.com
+    date: '2026-11-24'
+  - label: jp.cumulocity.com
+    date: '2026-11-24'
+  - label: us.cumulocity.com
+    date: '2026-11-24'
+  - label: cumulocity.com
+    date: '2026-11-24'
 ---
 
 In an upcoming release, the {{< product-c8y-iot >}} Streaming Analytics (Apama) runtime images are upgraded to Debian 13 (Trixie) as their base operating system, replacing Debian 12 (Bookworm). The upgrade also introduces a new Java version and changes the location of the Python 3 interpreter.
