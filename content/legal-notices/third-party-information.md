@@ -18,7 +18,7 @@ Customers with access to the {{< c8y-resources-server >}} find the third-party t
 
 ### {{< product-c8y-iot >}} Edge {#cumulocity-edge}
 
-Third-party terms are specific to each {{< product-c8y-iot >}} Edge release. Edge customers find them in the [`Third-Party-Information/Cumulocity-Edge/`]({{< c8y-resources-server-link >}}Third-Party-Information/Cumulocity-Edge/) directory of the {{< c8y-resources-server >}}, in the subdirectory for the year and then the full version number of the release, for example `2026/2026.0.1/`. If you do not have credentials for the {{< c8y-resources-server >}}, [contact {{< product-c8y-iot >}} Support](/additional-resources/contacting-support/).
+Third-party terms are specific to each {{< product-c8y-iot >}} Edge release. Edge customers find them in the [`Third-Party-Information/Cumulocity-Edge/`]({{< c8y-resources-server-link >}}Third-Party-Information/Cumulocity-Edge/) directory of the {{< c8y-resources-server >}}, in the subdirectory for the year and then the full version number of the release, for example `2026/2026.0.1/`. If you do not have credentials for the {{< c8y-resources-server >}}, [contact {{< company-c8y >}} Support](/additional-resources/contacting-support/).
 
 ### Other deliverables {#other-deliverables}
 
