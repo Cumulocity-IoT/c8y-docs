@@ -15,6 +15,6 @@ ticket: PAB-5367
 version: 27.306.0
 ---
 
-In the model editor or the instance editor of an Analytics Builder template model, you can now activate or deactivate all instances in one step. Click the instance summary in the top bar, for example "3/5 instances active", and select **Activate all** or **Deactivate all**. This also applies to the rules that you create with smart rules (NEW) from a custom rule template. You need the **CEP management** permission with the ADMIN level.
+In the model editor or the instance editor of an Analytics Builder template model, you can now activate or deactivate all instances in one step. Click the instance summary in the top bar, for example "3/5 instances active", and select **Activate all** or **Deactivate all**. This also applies to the rules that you create with smart rules (NEW) from a template model. You need the **CEP management** permission with the ADMIN level.
 
-For details, see [Activating or deactivating all rules of a rule template](/streaming-analytics/smart-rules-plugin/#activating-or-deactivating-all-rules-of-a-rule-template).
+For details, see [Activating or deactivating all instances of a template model](/streaming-analytics/smart-rules-plugin/#activating-or-deactivating-all-instances-of-a-template-model).

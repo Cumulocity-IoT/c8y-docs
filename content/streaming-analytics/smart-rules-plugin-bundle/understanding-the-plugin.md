@@ -83,35 +83,35 @@ The following image shows the deployment target for an asset:
 
 ![Deployment target for an asset](/images/streaming-analytics/smart-rules-plugin/deployment-target-asset.png)
 
-### Activating or deactivating all rules of a rule template {#activating-or-deactivating-all-rules-of-a-rule-template}
+### Activating or deactivating all instances of a template model {#activating-or-deactivating-all-instances-of-a-template-model}
 
-You can activate or deactivate all rules of a custom rule template in one step. You do this in Analytics Builder, in the model editor or the instance editor of the rule template. You need the **CEP management** permission with the ADMIN level. The **Smart rule instances** permission is not sufficient.
+You can activate or deactivate all instances of an Analytics Builder template model in one step. This includes the rules that you create from the template model with the smart rules (NEW) plugin, and the instances that you create in the instance editor. You do this in Analytics Builder, in the model editor or the instance editor of the template model. You need the **CEP management** permission with the ADMIN level. The **Smart rule instances** permission is not sufficient.
 
 Official rule templates are not shown in Analytics Builder. To activate or deactivate the rules of an official rule template, switch each rule to **Active** or **Inactive** in the smart rules (NEW) plugin.
 
-#### To activate or deactivate all rules of a rule template {#to-activate-or-deactivate-all-rules-of-a-rule-template}
+#### To activate or deactivate all instances of a template model {#to-activate-or-deactivate-all-instances-of-a-template-model}
 
-1. In Analytics Builder, open the model editor or the instance editor of the custom rule template.
+1. In Analytics Builder, open the model editor or the instance editor of the template model.
 2. In the top bar, click the instance summary, for example, "3/5 instances active".
 3. Select **Activate all** or **Deactivate all**.
 
-   **Activate all** is only shown if the rule template has at least one rule in **Production** mode and not all rules are active. **Deactivate all** is only shown if the rule template has active rules.
+   **Activate all** is only shown if the template model has at least one instance in **Production** mode and not all instances are active. **Deactivate all** is only shown if the template model has active instances.
 
    ![Instance summary menu with Activate all and Deactivate all](/images/streaming-analytics/smart-rules-plugin/bulk-instances-menu.png)
 4. Check the summary in the confirmation dialog and click **Activate all** or **Deactivate all**.
 
    ![Confirmation dialog for activating all rules](/images/streaming-analytics/smart-rules-plugin/bulk-activate-dialog.png)
 
-The rules are changed one at a time, and the dialog shows the progress. You can cancel the operation. In this case, the operation stops after the current rule.
+The instances are changed one at a time, and the dialog shows the progress. You can cancel the operation. In this case, the operation stops after the current instance.
 
-**Deactivate all** deactivates all active rules of the rule template. **Activate all** activates the inactive rules in **Production** mode, except for the following rules, which the summary lists as skipped:
+**Deactivate all** deactivates all active instances of the template model. **Activate all** activates the inactive instances in **Production** mode, except for the following instances, which the summary lists as skipped:
 
-- Rules without a name.
-- Rules with a required parameter that has no value.
+- Instances without a name.
+- Instances with a required parameter that has no value.
 
-Rules in other modes are not activated.
+Instances in other modes are not activated.
 
-If a rule cannot be activated or deactivated, the dialog shows the number of failed rules. Click **Show details** to see the affected rules and the reason. The rules that were changed successfully keep their new state. The operation does not undo them.
+If an instance cannot be activated or deactivated, the dialog shows the number of failed instances. Click **Show details** to see the affected instances and the reason. The instances that were changed successfully keep their new state. The operation does not undo them.
 
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
