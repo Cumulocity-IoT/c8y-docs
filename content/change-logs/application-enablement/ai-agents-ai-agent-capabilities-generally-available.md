@@ -27,7 +27,7 @@ Key capabilities include:
 - Code mode, in which an agent writes and runs code against the APIs of your tenant in an isolated sandbox. Multi-step tasks need fewer round trips to the model and fewer tokens. MCP clients outside of {{< product-c8y-iot >}}, such as AI coding assistants, can use code mode as well.
 - Tool approval per tool, so that a user approves or denies a call before the tool runs.
 - A model configuration for the tenant, with Anthropic, OpenAI, Google Gemini, and Azure OpenAI as tested providers, and a different provider or model for single agents where needed.
-- A kill switch that turns off all AI agents of the tenant at once.
+- The AI circuit breaker, which turns off all AI agents of the tenant at once.
 - An audit trail of every agent run and its tool calls, and an export of traces to your own OpenTelemetry collector.
 - A REST API to call and manage agents from your own applications.
 
