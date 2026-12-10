@@ -12,5 +12,5 @@ sector:
 helpcontent:
 - label: smart-rules-plugin
   title: Smart rules (NEW)
-  content: "The smart rules (NEW) plugin lets you create, activate, and manage rules directly from asset, device, and group contexts in applications like Device Management and Cockpit. You create rules from rule templates with the **Official** label, which are ready to use, or from rule templates with the **Custom** label that you build in Analytics Builder. The rules run in Streaming Analytics."
+  content: "The smart rules (NEW) plugin lets you create, activate, and manage rules directly from asset, device, and group contexts in applications like Device Management and Cockpit. You create rules from prebuilt Analytics Builder samples or from your own Analytics Builder models. The rules run in Streaming Analytics."
 ---
