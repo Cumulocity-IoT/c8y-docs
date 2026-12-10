@@ -80,22 +80,23 @@ The rule is shown in the list of rules with its status (**Active** or **Inactive
 
 You can create rules from groups and assets in the same way. For a group or an asset, you also select the deployment target, see [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
 
-#### To create a smart rule from a rule template with the Custom label {#to-create-a-smart-rule-from-a-custom-rule-template}
+#### Creating your own rule templates {#creating-your-own-rule-templates}
 
-If the rule templates with the **Official** label do not cover your use case, a user with the **CEP management** permissions creates a rule template in Analytics Builder. Such a rule template is an Analytics Builder model with the following properties:
+If the samples do not cover your use case, you can create your own rule template in Analytics Builder. You need the **CEP management** permissions. You can do this in two ways:
+
+- **Customize a sample**: Use **Create model from sample** to create a copy of a sample, and change the copy as required. Changes to the copy do not affect the original sample. See [Creating a model from a sample](/streaming-analytics/analytics-builder/#creating-a-model-from-a-sample).
+- **Build your own model**: Create a new model and add the blocks that you need. See [Adding a new model](/streaming-analytics/analytics-builder/#adding-a-new-model).
+
+To use the model as a rule template, it must have the following properties:
 
 - The model has a template parameter for the input source, with **Value Selection** set to "From Context".
 - In this template parameter, **Restrict to** includes the context types where the rule is available, for example, "Device".
 
 For details, see [Define template parameters](/streaming-analytics/analytics-builder/#to-define-the-template-parameters-for-the-instances-of-the-current-model).
 
-After you save the model, it is shown with the **Custom** label in the **Add rule** dialog. Create a rule from it in the same way.
+After you save the model, it is shown in the list of rule templates in the **Add rule** dialog, with the **Custom** label.
 
 You can also create instances of the model in the Analytics Builder instance editor. These instances are shown as rules in the plugin only when their mode is set to **Production**. Instances in other modes are under development or testing and are not shown in the plugin.
-
-{{< c8y-admon-info >}}
-To change the logic of a rule template with the **Official** label, use **Create model from sample** in Analytics Builder to create a duplicate of the sample. The duplicate is shown with the **Custom** label. Changes to the duplicate do not affect the original sample.
-{{< /c8y-admon-info >}}
 
 ### Troubleshooting {#troubleshooting}
 
