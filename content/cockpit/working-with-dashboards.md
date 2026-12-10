@@ -140,8 +140,6 @@ Every dashboard keeps a version history by default. To stop storing versions of 
 Turning off the version history permanently deletes all stored versions of the dashboard. You cannot restore them afterwards.
 {{< /c8y-admon-caution >}}
 
-Existing dashboards keep their version history until you turn it off.
-
 ### To copy a dashboard from one object to another {#to-copy-a-dashboard-from-one-object-to-another}
 
 1. Click **More...** in the top menu bar and from the context menu select **Copy dashboard**.
