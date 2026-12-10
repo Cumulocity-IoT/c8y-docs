@@ -1,6 +1,6 @@
 ---
 date: ""
-title: let object agents call MCP tools (#993)
+title: Object agents can call MCP tools with API
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
