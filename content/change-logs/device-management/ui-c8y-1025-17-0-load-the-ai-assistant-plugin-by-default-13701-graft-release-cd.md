@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Load the Assistant plugin by default in Device Management
+title: Assistant plugin is loaded by default in the Device Management application
 product_area: Device management & connectivity
 change_type:
   - value: change-QHu1GdukP
