@@ -14,4 +14,4 @@ build_artifact:
 ticket: MTM-68861
 version: 1025.17.0
 ---
-The AI Assistant plugin adds AI-based help to the Device Management application. Previously, the Device Management application did not load this plugin by default. Now, the Device Management application loads the AI Assistant plugin automatically, so the AI Assistant is available as soon as you open the application. All users who open the Device Management application see the Assistant when the provider is configured and the kill switch is off. Existing tenants, users, applications, and devices require no changes to use the Assistant.
+The Assistant plugin adds AI-based help to applications. Previously, the Device Management application did not load this plugin by default. Now, the Device Management application loads the Assistant plugin automatically, so the Assistant is available as soon as you open the application. Existing tenants, users, applications, and devices require no changes to use the Assistant. The Assistant is shown only if your user and your tenant meet the [requirements](/assistant/administering-the-assistant/#requirements).
