@@ -8,15 +8,20 @@ layout: redirect
 
 {{< product-c8y-iot >}} provides two versions of smart rules:
 
-- **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from rule templates with the **Official** or **Custom** label. They run in Streaming Analytics.
+- **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from prebuilt Analytics Builder samples or from your own Analytics Builder models. They run in Streaming Analytics.
 - **Legacy smart rules** are the rules that you create with the smart rules builder in applications such as Cockpit and Device Management, from the [Smart rules collection](/cockpit/smart-rules-collection/). They use the Smartrule microservice.
 
 Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart rules (NEW) for all new rules.
 
+Smart rules (NEW) have the following advantages:
+
+- **Prebuilt or your own rules**: Use a prebuilt Analytics Builder sample as it is, customize a sample, or build your own model in Analytics Builder. See [To create a smart rule from a rule template with the Custom label](/streaming-analytics/smart-rules-plugin/#to-create-a-smart-rule-from-a-custom-rule-template).
+- **Changes to the hierarchy**: A rule on a group or an asset applies to all devices beneath it, including the devices in its subgroups or child assets. When devices are added to or removed from the group or asset, the rule automatically applies to the added devices and stops applying to the removed devices.
+
 |Topic|Smart rules (NEW)|Legacy smart rules|
 |:---|:---|:---|
 |Status|Generally available.|Deprecated. Removal is planned for 2027.|
-|Rule templates|Analytics Builder samples with the **Official** label, and Analytics Builder models with the **Custom** label that you create in your tenant.|A fixed set of rule templates.|
+|Rule templates|Prebuilt Analytics Builder samples and your own Analytics Builder models.|A fixed set of rule templates.|
 |Where you create rules|The **Smart rules** tab with the **New** label of a device, group, or asset in Device Management, Cockpit, and other applications with the plugin.|In Cockpit, the **Smart rules** tab of a device or group, or the **Global smart rules** page. In Device Management, **Create smart rule** on an operation.|
 |Deployment target|A device, a group, or an asset. A rule on a group applies to all devices beneath the group, including the devices in its subgroups.|A device, a group and its direct children, or the whole inventory (global smart rules).|
 |Restricting the available samples|With the `smartrules.samples.allowlist` tenant option.|Not available.|
