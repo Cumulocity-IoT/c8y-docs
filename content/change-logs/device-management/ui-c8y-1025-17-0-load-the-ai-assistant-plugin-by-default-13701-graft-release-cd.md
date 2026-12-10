@@ -1,6 +1,6 @@
 ---
 date: ""
-title: load the AI Assistant plugin by default (#13701) [GRAFT][release/cd] (#13733)
+title: Load the Assistant plugin by default in Device Management
 product_area: Device management & connectivity
 change_type:
   - value: change-QHu1GdukP
