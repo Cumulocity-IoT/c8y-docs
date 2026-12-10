@@ -55,6 +55,8 @@ If your function throws synchronously, the returned promise rejects, or the retu
 - The platform does not retry the message.
 - The shard continues processing the next message.
 
+If a rule keeps failing, only its first failure is reported in full. The platform counts the further failures and reports them together, in one log entry and one alarm at least once a minute, with the number of failures and the last error. When the rule stops failing, its next failure is reported in full again.
+
 To drop a message without raising an error, return an empty array (`[]`).
 
 ### Logs {#logs}
