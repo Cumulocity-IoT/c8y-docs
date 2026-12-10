@@ -24,6 +24,7 @@ Apart from filtering for text there are several other options:
 - In case of date fields (for example **Registration date**), you specify a date range to filter for.
 - In the **Status** column you can filter for various criteria representing the send, push or maintenance status of the device.
 - In the **Alarm** column the filtering options you may select correspond to the alarm types (critical, major, minor, warning, no alarms).
+- In the **Group** column, select groups from the group tree. To show the subgroups of a group, click the arrow at the left of its name. The filter shows only the devices assigned directly to the selected groups; devices in their subgroups are not included. To include them, select each subgroup that holds devices.
 - For custom columns, select **Only rows where value is defined** to filter based on whether the fragment exists, or specify one or more filter terms the entry must match.
 
 Finally, click **Apply** to carry out the filtering.
