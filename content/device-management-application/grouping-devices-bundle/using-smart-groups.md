@@ -35,6 +35,8 @@ The new group will appear as a top-level group in the **Groups** menu of the nav
 
 Below the smart group name and description you can see the filter criteria which have been applied on building the smart group. You can edit the filter settings here and adjust your selection.
 
+As the devices of a smart group result from its filter criteria, **Assign devices**, **Add group** and **Add asset** are not available in smart groups.
+
 ![Smart groups](/images/users-guide/DeviceManagement/devmgmt-groups-smartgroups-filter.png)
 
 ### To delete a smart group {#to-delete-a-smart-group}
