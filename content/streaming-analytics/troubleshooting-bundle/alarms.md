@@ -30,7 +30,6 @@ The following is a list of the alarms. The information further down below explai
 
 - [Change in tenant options and restart of Apama-ctrl](#tenant_option_change)
 - [Safe mode on startup](#apama_safe_mode)
-- [Deactivating models in the Apama-ctrl-starter microservice](#apama_ctrl_starter)
 - [High memory usage](#high-memory-usage)
 - [Warning or higher level logging from an EPL file](#apama_ctrl_fatalcritwarn)
 - [An EPL file throws an uncaught exception](#apama_ctrl_error)
@@ -90,17 +89,6 @@ See [Audit logs](/standard-tenant/monitoring/#audit-logs) and
 [Audit API](https://{{< domain-c8y >}}/api/core/#tag/Audit-API) in the {{< openapi >}} for details of accessing the audit logs.
 
 In safe mode, all previously active analytic models and EPL apps are deactivated and must be manually re-activated.
-
-
-#### Deactivating models in the Apama-ctrl-starter microservice {#apama_ctrl_starter}
-
-This alarm is raised when Apama-ctrl switches from the fully capable microservice to the Apama-ctrl-starter microservice with more than 3 active models.
-
-- Alarm type: `apama_ctrl_starter`
-- Alarm text: The following models were de-activated as Analytics Builder is restricted to &lt;activate limit&gt; active models: (&lt;models&gt;).
-- Alarm severity: MINOR
-
-With the Apama-ctrl-starter microservice, a user can have a maximum of 3 active models. For example, a user is working with the fully capable Apama-ctrl microservice and has 5 active models, and then switches to Apama-ctrl-starter. Since Apama-ctrl-starter does not allow more than 3 active models, it deactivates all the active models (5) and raises an alarm to notify the user.
 
 
 #### High memory usage {#high-memory-usage}
