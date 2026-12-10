@@ -21,7 +21,7 @@ helpcontent:
 
 ### Overview
 
-In the data explorer, data points (measurements or sensor data) can be visualized.
+Use the data explorer to visualize data points (measurements or sensor data).
 
 {{< c8y-admon-req >}}
 ROLES & PERMISSIONS:
@@ -30,7 +30,7 @@ ROLES & PERMISSIONS:
 - To visualize already selected data points: READ permission for permission type "Measurements" or READ permission for "Measurements" in the inventory roles
 - To send as widget to report/dashboard: ADMIN permission for permission type "Inventory"
 
-Note that data points existing in the data point library are visible by anyone without the need of any permission.
+Data points in the data point library are visible to all authenticated users of the tenant, regardless of their permissions.
 {{< /c8y-admon-req >}}
 
 The data explorer is available for all assets at once or just for a particular asset. To access the data explorer:
@@ -55,14 +55,6 @@ The data points properties are pre-filled as follows:
 There can be more than one matching data point entry in the data point library. In this case, the first one is selected automatically by the system.
 
 For details on modifying the visualization in general, see [Changing data explorer visualization](#changing-visualization). For details on customizing the properties of a particular data point, see [To customize data point properties](#to-customize-data-point-properties).
-
-**Example:**
-
-Let's assume you have a temperature data point defined in the library and a device which sends temperature measurements (matching by fragment and series with the data point in the library). If you create an "On measurement threshold create alarm" smart rule and select the data point from the library, then it will use the settings from the library to decide whether to create an alarm.
-
-{{< c8y-admon-info >}}
-Data points are visible to all authenticated users of the tenant, regardless of their inventory role permission.
-{{< /c8y-admon-info >}}
 
 {{< c8y-admon-related >}}
 
@@ -90,7 +82,7 @@ To remove a data point from the data point list, click the menu icon <i class="d
 
 You can customize the visualization of a particular data point to your preferences. To do so, expand the data point entry in the data point list.
 
-The following fields may be modified:
+You can change the following fields:
 
 <table>
 <col style="width:15%">
@@ -120,36 +112,36 @@ The following fields may be modified:
 </tr>
 <tr>
 <td style="text-align:left">Yellow range min/max</td>
-<td style="text-align:left">Defines the range when MINOR alarms should be raised by threshold rule.  </td>
+<td style="text-align:left">Range in which a threshold rule raises MINOR alarms.  </td>
 </tr>
 <tr>
 <td style="text-align:left">Red range min/max</td>
-<td style="text-align:left">Defines the range when CRITICAL alarms should be raised by threshold rule.</td>
+<td style="text-align:left">Range in which a threshold rule raises CRITICAL alarms.</td>
 </tr>
 <tr>
 <td style="text-align:left">Display</td>
-<td style="text-align:left">Value displayed when data is aggregated. May be "Minimum", "Maximum", "Minimum and maximum", "Average", "Count" or "Sum". While aggregation is active, multiple functions can be displayed at once, see <a href="/cockpit/data-explorer/#aggregation-functions">Aggregation functions</a>.</td>
+<td style="text-align:left">Value displayed when data is aggregated. Possible values are "Minimum", "Maximum", "Minimum and maximum", "Average", "Count" or "Sum". While aggregation is active, multiple functions can be displayed at once, see <a href="/cockpit/data-explorer/#aggregation-functions">Aggregation functions</a>.</td>
 </tr>
 <tr>
 <td style="text-align:left">Chart type</td>
-<td style="text-align:left">The type of chart used for the visualization. May be one of "Line", "Points", "Line and points", "Bars", "Step before" (alternating between vertical and horizontal segments, as in a step function) or "Step after" (alternating between horizontal and vertical segments). Default value is "line".</td>
+<td style="text-align:left">The type of chart used for the visualization. Possible values are "Line", "Points", "Line and points", "Bars", "Step before" (alternating between vertical and horizontal segments, as in a step function) or "Step after" (alternating between horizontal and vertical segments). Default value is "Line".</td>
 </tr>
 <tr>
 <td style="text-align:left">Y axis</td>
-<td style="text-align:left">Defines where the y-axis is shown. May be one of "Auto", "Left", "Right". Default value is "Auto". </td>
+<td style="text-align:left">Defines where the y-axis is shown. Possible values are "Auto", "Left", and "Right". Default value is "Auto". </td>
 </tr>
 </tbody>
 </table>
 
 ### To add or clone a configuration{#to-add-or-clone-a-configuration}
 
-Configurations in the data explorer let you create, save, and manage different configurations tailored to your specific needs - whether for individual devices, projects, or use cases. Each configuration stores your selected data points, chart layout, time range, and all visual customizations. Configurations are saved automatically in your browser's local storage, so any updates (like adding or removing data points or changing the visualization) are preserved instantly.
+Configurations let you save different setups of the data explorer, for example for different devices or projects. Each configuration stores your selected data points, chart layout, time range, and visual settings. Configurations are saved automatically in the local storage of your browser, so every change is kept immediately.
 
 You can switch between multiple configurations using the configuration menu, located at the top left of the **Data explorer** page. This menu provides the following actions:
 
-- Create new configuration – Start from a blank configuration with no data points or settings applied.
-- Clone a configuration – Duplicate the current configurations to use it as a starting point for a new setup.
-- Delete all configurations (except the active one) – Clean up your saved configurations by removing all others, keeping only the currently active configuration.
+- Create new configuration – Start with an empty configuration.
+- Clone a configuration – Duplicate the current configuration to use it as a starting point.
+- Delete all configurations (except the active one) – Delete all configurations except the one you are using.
 
 Each configuration has a unique URL that can be shared with other users. To use the shared configuration URL, those users must have access to the referenced devices and data points.
 
@@ -159,9 +151,9 @@ Each configuration has a unique URL that can be shared with other users. To use 
 Since configurations are stored locally, they are tied to your browser and device. Clearing browser data will remove them.
 {{< /c8y-admon-info >}}
 
-### Y-axis behaviour {#y-axis-behaviour}
+### Y-axis behavior {#y-axis-behaviour}
 
-Per default, the first data point is positioned to the left y-axis and the remaining data points to the right. This behavior can be changed by modifying the respective value "Y-axis" for a particular data point (to "Left" or "Right", see above).
+By default, the first data point is positioned to the left y-axis and the remaining data points to the right. This behavior can be changed by modifying the respective value "Y-axis" for a particular data point (to "Left" or "Right", see above).
 
 Each data point is shown on its own y-axis, unless the following condition is met:
 
@@ -177,15 +169,15 @@ In the **Alarms/Events** card, click **Add alarm/event** to add an alarm or even
 
 In the upcoming dialog, you can select an alarm or event from the list of recent alarms and events. Click **Add** to add your selection.
 
-Expand an event, to modify its properties.
+Expand an event to modify its properties.
 
-Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> and in the context menu select **Remove**, to remove the entry from the list.
+Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> and in the context menu select **Remove** to remove the entry from the list.
 
-As with data points, you can turn the visibility of an alarm/ event in the data explorer on and off by using the toggle.
+As with data points, you can turn the visibility of an alarm or event in the data explorer on and off by using the toggle.
 
 ### To export measurement data {#to-export-measurement-data}
 
-You may download measurement data as CSV or Excel files. The exported data shows the following information, divided into columns:
+You can download measurement data as CSV or Excel files. The exported data shows the following information, divided into columns:
 
 - Time when the specific measurement was taken
 - Source of the measurement
