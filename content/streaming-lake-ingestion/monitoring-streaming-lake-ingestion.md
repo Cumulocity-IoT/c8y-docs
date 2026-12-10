@@ -24,13 +24,19 @@ To monitor Streaming Lake Ingestion, open the Administration application and cli
 
 #### Summary tiles {#summary-tiles}
 
-* **Health**: Whether Streaming Lake Ingestion is set up for your tenant and can write to your lakehouse, for example, "Provisioned", "Setting up", "Setup incomplete", "Setup failed", or "Lake access refused". If a setup step is missing, the tile names what does not work and what to do. The tile also shows:
+* **Health**: Whether Streaming Lake Ingestion is currently set up for your tenant and can write to your lakehouse. The tile also shows:
   * **Lake access**: The result of the regular check whether the service can write to your lakehouse.
   * **Initial inventory load**: The status of the load that copies the current inventory data into your lakehouse when setup completes.
   * **Connect to DataHub**: The values your Iceberg services, tools, and libraries need to read your tables, and a credential to sign in with. Shown when setup is complete. For details, see [Connecting to the lakehouse](/streaming-lake-ingestion/connecting-to-the-lakehouse/).
 * **Data quality**: The number of active alarms of the service, split into recurring and quiet alarms. A schema alarm is quiet when it had no new occurrence for 7 days. The tile shows the most recent alarm and the alarm that has been quiet the longest. It shows a warning while schema alarms recur, and an error while any other alarm is active.
 * **Schema changes**: The number of new tables and new columns in the last 7 days, and the date of the last change.
-* **Ingestion**: The share of the message backlog in use and the time the service last finished a batch, read from the Messaging Service. From 50%, the tile shows a warning. If the last batch is more than 15 minutes old and messages are waiting, processing has stopped. If the last batch is more than 15 minutes old and nothing is waiting, no new data arrives. The tile appears only if you can open the Messaging Service pages.
+* **Ingestion**: How your data moves into your lakehouse. Incoming data waits as messages in a backlog until Streaming Lake Ingestion writes it to the lakehouse in the next batch, so new data reaches the lakehouse within minutes. The tile shows:
+  * The share of the backlog in use. {{< company-c8y >}} sets the size of the backlog and monitors the processing, so you do not need to act on this value in normal operation. The share rises when you send a large amount of data at once, for example, in a bulk import, and falls again as Streaming Lake Ingestion writes the waiting messages to the lakehouse. From 50%, the tile shows a warning.
+  * **Last processed**: The time Streaming Lake Ingestion last finished a batch, and the number of messages waiting. If no messages are waiting, no new data has arrived since the last batch. If messages are waiting and the last batch is more than 15 minutes old, the tile shows a warning. {{< company-c8y >}} monitors such delays, so you do not need to act.
+
+{{< c8y-admon-info >}}
+The **Ingestion** tile appears only if you can open the [Messaging Service](/standard-tenant/monitoring/#messaging-service) pages in the Administration application: the Messaging Service preview feature is enabled for your tenant, and you have the READ permission for "Tenant statistics".
+{{< /c8y-admon-info >}}
 
 The service automatically updates the lakehouse schema when the structure of the incoming data changes. It reports schema changes as {{< product-c8y-iot >}} events and schema violations as alarms. Until setup completes, no alarms or events are shown.
 
@@ -64,12 +70,12 @@ To see events, your user needs the READ permission for **Identity** (ROLE_IDENTI
 
 ### Offloading failure alarms {#offloading-failure-alarms}
 
-When the service repeatedly fails to offload your data, for example, because it cannot access the storage of your lakehouse or the catalog, it retries with a growing delay and raises an alarm with the severity MAJOR. You see the alarm under **Active alarms** on the [**Monitoring** page](#monitoring-page) and in the alarm viewer. While the alarm is active, no new data reaches the affected tables.
+If Streaming Lake Ingestion cannot write your data to the lakehouse, it raises an alarm with the severity MAJOR. You see the alarm under **Active alarms** on the [**Monitoring** page](#monitoring-page) and in the alarm viewer. Each alarm shows which tables do not receive new data:
 
-Each part of the service raises its own alarm type:
+* **Change history not updated** (`c8y_StreamingLakeIngestion_CdcWriterInitializationFailed`): New data does not reach the change data capture tables, which hold the complete history of your data.
+* **Latest inventory not updated** (`c8y_StreamingLakeIngestion_LatestWriterInitializationFailed`): The `latest_inventory` tables keep the state they had when the failure began.
+* **New data not queryable** (`c8y_StreamingLakeIngestion_AppenderInitializationFailed`): Streaming Lake Ingestion writes the data files but does not add them to your tables, so queries do not show new data.
 
-* **Offloading stopped: change data** (`c8y_StreamingLakeIngestion_CdcWriterInitializationFailed`): The service cannot write the data files of the change data capture tables to your lakehouse.
-* **Offloading stopped: latest inventory** (`c8y_StreamingLakeIngestion_LatestWriterInitializationFailed`): The service cannot write the data files of the `latest_inventory` tables to your lakehouse.
-* **Offloading stopped: new data not committed** (`c8y_StreamingLakeIngestion_AppenderInitializationFailed`): The service cannot commit new data files to the tables, so new data does not appear in queries.
+In the alarm viewer, the alarm text starts with "Offloading into the data lake has stopped".
 
-The alarm text starts with "Offloading into the data lake has stopped" and ends with the cause of the failure. The **Monitoring** page shows the text below the alarm name. The service retries automatically and clears the alarm when that part of the service works again. If the alarm stays active, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/).
+You do not need to act on these alarms. {{< company-c8y >}} receives an alert when your data waits too long to reach the lakehouse. Streaming Lake Ingestion retries automatically and clears the alarm when it can write to the lakehouse again. If an alarm stays active, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/).
