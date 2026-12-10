@@ -25,6 +25,17 @@ To grant a permission to a user, assign the required permission strings, such as
 {{< /c8y-details >}}  
 
 
+### Principal {#principal}
+
+A principal is a named credential for the [Iceberg catalog](#iceberg-catalog), with a client ID and a client secret. Clients use a principal to sign in to the catalog and read the [lakehouse](#lakehouse). The **Connect to DataHub** dialog manages one principal, named `datahub`. To use one principal per application, create more principals with the API.
+
+See [Managing credentials with the API](/streaming-lake-ingestion/connecting-to-the-lakehouse/#managing-credentials-with-the-api) in the documentation.
+
+{{< c8y-details title="Developer details" >}}
+You manage principals with the API at `/service/offloading/api/v1/principals`. A tenant can have up to 100 principals.
+{{< /c8y-details >}}
+
+
 ### Private Preview {#private-preview}
 
 Private Preview denotes a feature release stage in the [Continuous Deployment model](#continuous-deployment) where a new feature is made available to a limited, invitation-only group of selected customers for feedback and testing, as opposed to [Public Preview](#public-preview) and [General Availability](#ga).
@@ -33,7 +44,7 @@ See also [Preview features](/service-terms/previews/) in the documentation.
 
 ### Processing mode {#processing-mode}
 
-The processing mode is a mechanism that allows clients to control how {{< product-c8y-iot >}} handles incoming data ([measurements](#measurement) and [events](#event)) with respect to data persistence and real-time processing. Modes include: PERSISTENT (default), TRANSIENT (process, don't store), QUIESCENT (store, suppress notifications), and CEP (process transiently, suppress notifications).  
+The processing mode is a mechanism that allows clients to control how {{< product-c8y-iot >}} handles incoming data ([measurements](#measurement) and [events](#event)) with respect to data persistence and real-time processing. Modes include: PERSISTENT (default), TRANSIENT (process, do not store in the operational store), QUIESCENT (store and process, suppress notifications), and CEP (process, do not store in the operational store, suppress notifications). In all modes, [Streaming Lake Ingestion](#streaming-lake-ingestion) stores the data in the [lakehouse](#lakehouse).  
 
 {{< c8y-details title="Developer details" >}}
 For REST, the processing mode is specified using the `X-Cumulocity-Processing-Mode` HTTP header. For MQTT, specific topics are used (s/, t/, q/, c/) to specify the processing mode.

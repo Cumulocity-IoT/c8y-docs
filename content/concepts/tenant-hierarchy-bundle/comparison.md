@@ -30,7 +30,7 @@ Before going into detail with certain use cases we must clarify the general setu
 
 Handling everything in a single tenant usually starts by creating an asset hierarchy in which you create separate folders for your customers. Details of the asset hierarchy can be customized but at some point you will probably end up with one folder for each customer. Your customers will then only have access to their folders and will not be able to see anything outside of that folder.
 
-#### Multi-tenancy {#multi-tenancy}
+#### Multi-tenancy {#comparison-multi-tenancy}
 
 Creating a tenant for each customer will separate your customers at the tenant level. Your customers will get access to their tenants only and can work in this tenant the same way you do in yours (with whatever specific access you want to grant them). In the use cases we will assume that the customer is the admin of his tenant and therefore has full access.
 
@@ -238,4 +238,7 @@ If you are dealing with a single tenant it will be easier to do analytics across
 
 ##### {{< product-c8y-iot >}} DataHub {#datahub}
 
-{{< product-c8y-iot >}} DataHub currently does not support RBAC. Users who have access to DataHub on the tenant can offload any measurements, events, alarms, and inventory details into the same data lake regardless of the permission in use. Although it might be possible to restrict the offloading job to just data for a user this would require careful and manual configuration. DataHub currently only supports one data lake folder connection per tenant. Also note that only one user is created to access the data lake from analytical tools, therefore enforcing security on the data in the data lake is also currently not possible.
+DataHub 2.0 does not apply the permissions of {{< product-c8y-iot >}}, such as inventory roles, to the lakehouse. [Streaming Lake Ingestion](/streaming-lake-ingestion/datahub-2-overview/) writes all data of a tenant into the lakehouse of the tenant, and every [principal](/streaming-lake-ingestion/connecting-to-the-lakehouse/#managing-credentials-with-the-api) of the tenant can read all of its tables. Only users with ADMIN permission for "Offloading" (ROLE_OFFLOADING_ADMIN) and the initial tenant administration can create principals. The query engine or business intelligence tool that reads the lakehouse is responsible for access control:
+
+* With the RBAC approach, the data of all customers is in one lakehouse. To separate the customers, define access rules in the query engine, for example, row filters on the devices of each customer. Give the principal only to the query engine and not to its users: a client with the principal reads all tables directly and bypasses the rules of the query engine.
+* With the multi-tenancy approach, each tenant has its own lakehouse and its own principals, so the data of each customer is separated. To analyze the data of several customers together, connect the query engine to the lakehouse of each tenant, with a principal of that tenant.
