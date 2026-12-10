@@ -26,8 +26,8 @@ In particular, the following components are outside the scope of this agreement:
 {{< product-c8y-iot >}} is available in the following environment options. These service terms refer to them wherever terms differ between environment types.
 
 * **Starter (Shared Cloud):** A convenient way to try {{< product-c8y-iot >}} with real devices, for exploration and pilot projects. A tenant on a shared cloud environment, with 30-day data retention and up to 2.5 million messages per month.
-* **{{< product-c8y-iot >}} Standard Dedicated Environment:** An environment with dedicated resources hosted on a {{< company-c8y >}}-selected hyperscaler and region. Includes tenant hierarchy and branding as standard with up to 250 million messages per month.
-* **{{< product-c8y-iot >}} Advanced Dedicated Environment:** An environment with dedicated resources, with these main differences from the Standard Dedicated Environment: high availability through an active-active setup across three data centers; Customers on the annual release option can select when regular update occurs, selection of hyperscaler, and geographic region; and unlimited messages.
+* **{{< product-c8y-iot >}} Standard Dedicated Environment:** An environment with dedicated resources hosted on a {{< company-c8y >}}-selected hyperscaler and region. Includes branding as standard with up to 250 million messages per month.
+* **{{< product-c8y-iot >}} Advanced Dedicated Environment:** An environment with dedicated resources, with these main differences from the Standard Dedicated Environment: tenant hierarchy and high availability through an active-active setup across three data centers; Customers on the annual release option can select when regular update occurs, selection of hyperscaler, and geographic region; and unlimited messages.
 * **Public Shared Cloud:** One or multiple tenants on a shared cloud environment, with configurable data retention and up to 250 million messages per month included.
 
 For the purposes of this document Starter (Shared Cloud) and Public Shared Cloud are referred to as Shared Cloud. Where there is a difference this will be explicitly called out.
@@ -109,7 +109,7 @@ In the interest of transparency and to ensure a mutual understanding of the serv
 | ----------------------------------------------- | ----------------------- |
 | Starter (Shared Cloud)                          | 95.00%                  |
 | Shared Cloud                                    | 99.00%                  |
-| Standard Dedicated Environment                  | 99.00%                  |
+| Standard Dedicated Environment                  | 99.50%                  |
 | Advanced Dedicated Environment                  | 99.90%                  |
 | Advanced Dedicated Environment - Non-production | 95.00%                  |
 
@@ -144,10 +144,10 @@ Planned and unplanned downtimes are communicated via the appropriate {{< product
 The availability of the status page itself is not included in the calculation of service availability.
 {{< /c8y-admon-info >}}  
 
-Service-impacting changes and planned downtimes are announced on the {{< product-c8y-iot >}} status page at least **7 days prior to the event**. Additional updates with more detailed information may be provided as the event approaches. 
+Service-impacting changes and planned downtimes are announced on the {{< product-c8y-iot >}} status page at least **7 days prior to the event**. Additional updates with more detailed information may be provided as the event approaches.
 
 {{< c8y-admon-info >}}
-Emergency maintenance may be announced on short notice or without prior warning. 
+Emergency maintenance may be announced on short notice or without prior warning.
 {{< /c8y-admon-info >}}  
 
 ### Service credit commitment
@@ -164,7 +164,14 @@ For services with 99.90% availability target (Advanced Dedicated Environment):
 | 99.00% to < 99.50%   | 15%                                                                    |
 | < 99.00%             | 25%                                                                    |
 
-For services with 99.00% availability target (Public Shared Cloud and Standard Dedicated):
+
+For services with 99.50% availability target (Standard Dedicated):
+
+| Monthly availability | Credit (% of monthly fee) |
+| -------------------- | ---------------------------------------------------------------------- |
+| 98.50% to < 99.50%   | 10%                                                                    |
+| < 98.50%             | 25%                                                                    |
+For services with 99.00% availability target (Public Shared Cloud):
 
 | Monthly availability | Credit (% of monthly fee) |
 | -------------------- | ---------------------------------------------------------------------- |
