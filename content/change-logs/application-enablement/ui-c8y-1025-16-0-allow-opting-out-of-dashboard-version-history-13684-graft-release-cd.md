@@ -1,6 +1,6 @@
 ---
 date: ""
-title: allow opting out of dashboard version history (#13684) [GRAFT][release/cd] (#13767)
+title: Dashboard version history can be turned off
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -14,20 +14,4 @@ build_artifact:
 ticket: MTM-67432
 version: 1025.16.0
 ---
-# Backport
-
-This will backport the following commits from `develop` to `release/cd`:
-- [feat(Web SDK): [MTM-67432] allow opting out of dashboard version
-history
-(#13684)](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/13684)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-[MTM-67432]:
-https://cumulocity.atlassian.net/browse/MTM-67432?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ
-
-Co-authored-by: Paweł Rynarzewski <92171763+pawel-rynarzewski-c8y@users.noreply.github.com>
+Previously, every dashboard kept a version history and you could not turn it off. Now, you can turn off the version history of a dashboard: on the **Version history** tab, switch off **Keep version history** and save the dashboard. Cockpit asks you to confirm before it permanently deletes the stored versions of the dashboard. Existing dashboards keep their version history until you turn it off, and you do not need to take any action.
