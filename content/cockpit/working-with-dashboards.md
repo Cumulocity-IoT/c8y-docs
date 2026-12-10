@@ -123,9 +123,24 @@ The widgets and content on the dashboard are locked in order to prevent accident
 
 It is possible to restore your dashboard to a previous state using the version history. Navigate to the dashboard settings and open the **Version history** tab. This section will display a list of previous versions of your dashboard, including timestamps for each version. Hovering over a desired version from the list will reveal the **Restore** button.
 
-When a new version is created in the version history, it includes a brief description of the changes made. A new version is added each time when saving the dashboard in edit mode or when editing the general settings of the dashboard.
+When a new version is created in the version history, it includes a brief description of the changes made. A new version is added each time you save the dashboard in edit mode or edit the general settings of the dashboard, unless you [turned off the version history](#to-turn-off-the-version-history).
 
 <img src="/images/users-guide/cockpit/cockpit-dashboard-restore.png" name="Restore dashboard state"/>
+
+### To turn off the version history of a dashboard {#to-turn-off-the-version-history}
+
+Every dashboard keeps a version history by default. To stop storing versions of a dashboard, turn the version history off:
+
+1. Navigate to the dashboard settings and open the **Version history** tab.
+2. Switch off **Keep version history**.
+3. Save the dashboard.
+4. Confirm that you want to delete the stored versions.
+
+{{< c8y-admon-caution >}}
+Turning off the version history permanently deletes all stored versions of the dashboard. You cannot restore them afterwards.
+{{< /c8y-admon-caution >}}
+
+Existing dashboards keep their version history until you turn it off.
 
 ### To copy a dashboard from one object to another {#to-copy-a-dashboard-from-one-object-to-another}
 
