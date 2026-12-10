@@ -1,6 +1,6 @@
 ---
 date: ""
-title: load the AI Assistant plugin by default (#13778) [GRAFT][release/cd] (#13787)
+title: Load the Assistant plugin by default in Administration app
 product_area: Platform services
 change_type:
   - value: change-QHu1GdukP
