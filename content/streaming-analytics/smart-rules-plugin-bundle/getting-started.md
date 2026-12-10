@@ -51,11 +51,11 @@ Users with the **CEP management** permission with the ADMIN level can also creat
 
 ### Creating your first smart rule {#creating-your-first-smart-rule}
 
-This section shows you how to create a rule from a rule template with the **Official** label. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
+This section shows you how to create a rule from a prebuilt Analytics Builder sample. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
 
 At least one device must be registered in {{< product-c8y-iot >}}. Preferably, this device already sends measurements to {{< product-c8y-iot >}}.
 
-#### To create a smart rule from a rule template with the Official label {#to-create-a-smart-rule-from-an-official-rule-template}
+#### To create a smart rule from a prebuilt sample {#to-create-a-smart-rule-from-a-prebuilt-sample}
 
 1. In the Device Management application, navigate to **Devices** > **All devices** and select a device.
 2. Click the **Smart rules** tab with the **New** label.

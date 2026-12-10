@@ -20,7 +20,7 @@ This process requires switching between applications and can be time-consuming w
 For detailed information about the instance editor workflow, refer to [Instance editor](/streaming-analytics/analytics-builder/#using-the-instance-editor).
 
 #### With the smart rules (NEW) plugin {#with-smart-rules-plugin}
-The smart rules (NEW) plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset. You do not switch to a different application. You also do not need to create an Analytics Builder model to use a rule template with the **Official** label.
+The smart rules (NEW) plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset, without switching applications. You can create a rule directly from a prebuilt sample, without creating an Analytics Builder model.
 
 ### Rule templates and rule instances {#rule-templates-and-rule-instances}
 
