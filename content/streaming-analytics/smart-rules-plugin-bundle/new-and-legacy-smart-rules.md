@@ -30,9 +30,9 @@ Smart rules (NEW) have the following advantages:
 
 There is no automatic migration. Existing legacy smart rules continue to run unchanged until their removal. To migrate a legacy smart rule, create an equivalent smart rule (NEW), and then deactivate or delete the legacy smart rule. If you need help, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/).
 
-Most legacy rule templates have a rule template with the **Official** label and the same name:
+Most legacy rule templates have a prebuilt Analytics Builder sample with the same name:
 
-|Legacy rule template|Rule template with the **Official** label|
+|Legacy rule template|Prebuilt Analytics Builder sample|
 |:---|:---|
 |On alarm send SMS|On alarm send SMS|
 |On alarm send email|On alarm send email|
@@ -46,13 +46,13 @@ Most legacy rule templates have a rule template with the **Official** label and 
 |On measurement threshold create alarm|On measurement threshold create alarm|
 |On measurement explicit threshold create alarm|On measurement explicit threshold create alarm|
 
-The parameters of a rule template with the **Official** label can differ from the parameters of the legacy rule template with the same name. When you create the new rule, check each parameter.
+The parameters of a prebuilt sample can differ from the parameters of the legacy rule template with the same name. When you create the new rule, check each parameter.
 
 #### To migrate a legacy smart rule {#to-migrate-a-legacy-smart-rule}
 
 1. In Cockpit, open the legacy smart rule and note its parameters and its device or group.
 2. Navigate to the same device or group and click the **Smart rules** tab with the **New** label.
-3. Click **Add rule**, select the matching rule template with the **Official** label, and click **OK**.
+3. Click **Add rule**, select the matching rule template and click **OK**.
 4. At the top of the rule, enter a name. Enter the parameter values of the legacy smart rule. If the plugin offers a choice of deployment target, select it. See [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target). Click **Save**, but do not activate the rule yet.
 5. In Cockpit, set the legacy smart rule to **Disabled** in its edit dialog. Do not only set a legacy rule on a group to **Inactive**, because it stays active for the children of the group. See [To enable/disable a smart rule](/cockpit/smart-rules/#to-enabledisable-a-smart-rule).
 6. Switch the new rule to **Active**, and check that it works as expected. Then you can delete the legacy smart rule.
