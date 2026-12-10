@@ -14,4 +14,4 @@ build_artifact:
 ticket: MTM-69089
 version: 1025.20.0
 ---
-The AI Assistant plugin did not load by default in Administration, unlike Cockpit and Device Management. Administration now loads the Assistant plugin by default.
+The Assistant plugin did not load by default in Administration, unlike Cockpit and Device Management. Administration now loads the Assistant plugin by default.
