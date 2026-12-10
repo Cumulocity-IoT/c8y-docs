@@ -28,8 +28,8 @@ Key capabilities include:
 - Export and import of rules, for example, to move a rule from a test tenant to a production tenant.
 - A logs page and a diagnostics download for troubleshooting deployed rules.
 
-Data Preparation is available in tenants for which AI agent capabilities have been activated. It no longer appears under **Manage preview features** in the Administration application.
+Data Preparation is available in tenants for which AI agent capabilities have been activated. To activate AI agent capabilities for your tenant, contact [product support](/additional-resources/contacting-support/). Tenants that enabled Data Preparation during the Public Preview keep their access, and so do tenants on the shared instance at eu-latest.cumulocity.com.
 
-**TODO: confirm how AI agent capabilities are activated for a tenant, and what happens to tenants that enabled Data Preparation during the Public Preview.**
+Data Preparation no longer appears under **Manage preview features** in the Administration application.
 
 For details, see [Data Preparation](/data-preparation/).
