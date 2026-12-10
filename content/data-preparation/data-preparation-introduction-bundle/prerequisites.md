@@ -26,6 +26,6 @@ We recommend using Anthropic `claude-haiku-5-5` as the provider for optimal resu
 
 ### Availability {#availability}
 
-Data Preparation is available in tenants for which AI agent capabilities have been activated. To activate AI agent capabilities for your tenant, contact [product support](/additional-resources/contacting-support/).
+Data Preparation is available in tenants for which AI agent capabilities have been activated. AI agent capabilities are activated for all tenants on the shared instance at eu-latest.cumulocity.com. To activate AI agent capabilities for a tenant on another instance, contact [product support](/additional-resources/contacting-support/).
 
-Tenants that enabled Data Preparation during the Public Preview keep their access, and so do tenants on the shared instance at eu-latest.cumulocity.com.
+Tenants that enabled Data Preparation during the Public Preview keep their access.
