@@ -1,6 +1,6 @@
 ---
 date: ""
-title: resolve agents of microservices and without x-from-app (#978)
+title: Resolve agents of microservices and agents without the x-from-app header
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
