@@ -1,18 +1,31 @@
 ---
-date: 
-title: "Data Preparation: smart functions send every number as a float and report values they cannot convert"
-product_area: "Device management & connectivity"
+date: '2026-12-03'
+title: >-
+  Data Preparation: smart functions send every number as a float and report
+  values they cannot convert
+product_area: Device management & connectivity
 change_type:
-  - value: "change-VSkj2iV9m"
-    label: "Fix"
+  - value: change-VSkj2iV9m
+    label: Fix
 component:
-  - value: "component-dPrp1xK9z"
-    label: "Data Preparation"
+  - value: component-dPrp1xK9z
+    label: Data Preparation
 build_artifact:
-  - value: "tc-KXXmo2SUR"
-    label: "apama-in-c8y"
-ticket: "PAM-35437"
-version: "27.310.0"
+  - value: tc-KXXmo2SUR
+    label: apama-in-c8y
+ticket: PAM-35437
+version: 27.310.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-03'
+  - label: apj.cumulocity.com
+    date: '2026-11-24'
+  - label: jp.cumulocity.com
+    date: '2026-11-24'
+  - label: us.cumulocity.com
+    date: '2026-11-24'
+  - label: cumulocity.com
+    date: '2026-11-24'
 ---
 {{< c8y-admon-preview >}}
 This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.

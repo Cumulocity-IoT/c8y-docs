@@ -23,7 +23,7 @@ DataHub 2.0 streams your data into the lakehouse continuously, replacing [DataHu
 
 At a high level, the service consists of three parts:
 
-* **Data ingestion**: The service subscribes to the real-time data feed from the {{< product-c8y-iot >}} Messaging Service (powered by [Apache Pulsar](http://pulsar.apache.org/)).
+* **Data ingestion**: The service subscribes to the real-time data feed from the {{< product-c8y-iot >}} Messaging Service (powered by [Apache Pulsar](http://pulsar.apache.org/)). It receives the same data as Streaming Analytics. This includes data sent with the TRANSIENT or CEP [processing mode](/glossary/#processing-mode), which the operational store does not store.
 * **Processing and optimization**: It intelligently batches, structures, and writes this data into [Apache Iceberg](https://iceberg.apache.org/) tables within your lakehouse.
 * **Data access**: The structured data is almost immediately available for high-performance querying from multiple endpoints, such as Jupyter notebooks, AI/ML platforms like TensorFlow or PyTorch, or Business Intelligence tools.
 

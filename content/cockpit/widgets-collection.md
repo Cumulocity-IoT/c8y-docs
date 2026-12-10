@@ -301,6 +301,32 @@ A simple example looks like this:
 
 ![HTML widget](/images/users-guide/cockpit/cockpit-widget-html.png)
 
+#### Creating the widget code with AI {#html-ai-code-assistant}
+
+In the **AI Code Assistant** section of the widget configuration, you describe the widget that you want in plain language, and an AI agent writes the code for you. You then refine the result with further messages or edit the code yourself.
+
+{{< c8y-admon-info >}}
+The **AI Code Assistant** section is only visible if the [AI Agent Manager](/ai/aim-introduction/) is available in your tenant, an administrator has configured a model, and your user has permission to use AI agents. The AI Agent Manager is in Public Preview. For details, see [Prerequisites](/ai-intro/ai-overview/#prerequisites).
+{{< /c8y-admon-info >}}
+
+To create the code of the widget with AI:
+
+1. In the widget configuration, open the **AI Code Assistant** section.
+2. Optionally, select an asset in the **Asset selection** section. The agent receives the selected asset as context.
+3. Describe the widget in the chat, for example, "Create a widget that shows the current measurement of this device." Alternatively, select one of the suggestions: **Measurement widget**, **Device status widget**, or **Critical alarm widget**.
+4. Wait until the chat shows **Widget created**. The code editor now contains the new code, and the preview shows the result.
+5. To change the widget, send another message that describes the change. With each message, the agent receives the current code of the widget, including the changes that you made in the code editor.
+6. Click **Save**.
+
+Note the following:
+
+- The agent creates a web component for the advanced mode. When the agent creates code, the widget switches to advanced mode, and the new code replaces the existing code and CSS of the widget.
+- The chat keeps every version of the code. To return to an earlier version, expand its **Widget created** entry in the chat and click **Revert to this version**.
+- To look up the data of your tenant, for example, the measurements that a device sends, the agent sends read requests to the {{< product-c8y-iot >}} REST API with your permissions. If a tool call requires approval, the chat asks you first. For details, see [Requiring user approval](/ai/tools-mcp/#user-approval).
+- Review the code before you save the widget. In advanced mode, you are responsible for proper sanitization, see the styling and security considerations above.
+
+The chat uses the agent `c8y-html-widget`, which appears in the AI Agent Manager as a [subscribed agent](/ai/agents/#subscribed-agents). To change its behavior, see [Overriding subscribed agents](/ai/agents/#aligning-subscribed-agents).
+
 **Legacy widget compatibility**
 
 {{< c8y-admon-important >}}
