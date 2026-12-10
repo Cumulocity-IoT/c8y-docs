@@ -1,5 +1,5 @@
 ---
-date: 2025-08-07
+date: '2025-08-07'
 title: MQTT Service device isolation is enabled by default
 change_type:
   - value: change-3BQrQ6adS
@@ -13,6 +13,17 @@ build_artifact:
     label: mqtt-service
 issue: MTM-64099
 version: 0.9.6
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-09'
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-09'
+  - label: cumulocity.com
+    date: '2026-12-09'
 ---
 
 {{< c8y-admon-caution >}}

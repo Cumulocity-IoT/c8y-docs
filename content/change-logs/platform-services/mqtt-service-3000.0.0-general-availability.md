@@ -1,7 +1,6 @@
 ---
-date: 2026-04-07
-title: >-
-  MQTT Service is now generally available
+date: '2026-04-07'
+title: MQTT Service is now generally available
 change_type:
   - value: change-inv-3bw8e
     label: Announcement
@@ -16,7 +15,15 @@ ticket: MTM-64362
 version: 3000.0.0
 environment_availability:
   - label: eu-latest.cumulocity.com
-    date: 2026-04-02
+    date: 2026-04-02T00:00:00.000Z
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-09'
+  - label: cumulocity.com
+    date: '2026-12-09'
 ---
 
 {{< company-c8y >}} is pleased to announce that the {{< product-c8y-iot >}} MQTT Service is now generally available.

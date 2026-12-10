@@ -1,6 +1,8 @@
 ---
-date: 2025-10-02
-title: MQTT Service Java client SDK is replaced by direct Messaging Service connections
+date: '2025-10-02'
+title: >-
+  MQTT Service Java client SDK is replaced by direct Messaging Service
+  connections
 change_type:
   - value: change-pXAlHAWka
     label: Preview
@@ -13,6 +15,17 @@ build_artifact:
     label: mqtt-service
 issue: MTM-64302
 version: 0.9.21
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-09'
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-09'
+  - label: cumulocity.com
+    date: '2026-12-09'
 ---
 
 {{< c8y-admon-caution >}}
