@@ -20,7 +20,7 @@ ROLES & PERMISSIONS:
 
 ### AI agent runs {#ai-agent-runs}
 
-The **Observability** page shows all agent runs in your tenant and the tool calls of each run. Use it to see which agents run, who runs them, whether they succeed, how long they take, and how many tokens they use. To open it, navigate to **AI Agent Manager** > **Observability** in the Administration application. The page remains available while AI agents are disabled with the [AI circuit breaker](/ai/control-panel/#ai-agent-availability), so you can still review past agent runs.
+The **Observability** page shows all agent runs in your tenant and the tool calls of each run. Use it to see which agents run, who runs them, whether they succeed, how long they take, and how many tokens they use. To open it, navigate to **AI Agent Manager** > **Observability** in the Administration application. The page remains available while AI agents are disabled with the [kill switch](/ai/control-panel/#ai-agent-availability), so you can still review past agent runs.
 
 The list shows the agent runs of your tenant, newest first. For the information that is shown for each run, see [What is recorded](/ai/observability/#what-is-recorded).
 

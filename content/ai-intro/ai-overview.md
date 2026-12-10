@@ -29,7 +29,7 @@ The agentic AI capabilities consist of four parts:
 - **Expert agents**: Predefined agentic workflows that come with the {{< product-c8y-iot >}} applications to perform specific tasks. In Cockpit, the Assistant helps you create and update dashboards. In Data Preparation, the Assistant helps you prepare and harmonize your device data and bring it into the {{< product-c8y-iot >}} canonical data format. For details, see [Expert agents](/ai-intro/expert-agents/).
 - **Agent enablement**: Functionality to build your own agents in the AI Agent Manager, to customize the agents that applications provide, and to give agents access to your tenant and to other systems through [tools](/glossary/#tool), [MCP](/glossary/#mcp) servers, and [AI Workbench](/glossary/#ai-workbench) with [code mode](/glossary/#code-mode). External agents can connect to the AI Workbench and MCP tools as well. You can use your agents in your applications, in Analytics Builder models, and through the REST API. For details, see [Agent enablement](/ai-intro/agent-enablement/).
 - **Data and context**: The data that agents work with. You can choose which data you want to allow agents to only read and which changes they are allowed to make with or without human approval. Agents can also look up the {{< product-c8y-iot >}} documentation, and the Assistant is aware of which device, group, or dashboard you are looking at. For details, see [Data and context](/ai-intro/data-and-context/).
-- **Governance and safety**: You can set controls that define what an agent can change: the model configuration, the permissions, the tool approval, the AI circuit breaker that stops all agents at once, and the audit trail of all agent runs. For details, see [Governance and safety](/ai-intro/ai-governance/).
+- **Governance and safety**: You can set controls that define what an agent can change: the model configuration, the permissions, the tool approval, the kill switch that stops all agents at once, and the audit trail of all agent runs. For details, see [Governance and safety](/ai-intro/ai-governance/).
 
 The following diagram shows how a request flows through these parts:
 
@@ -40,7 +40,7 @@ flowchart TB
   external["External agents<br/>(for example, AI coding assistants)"]
   subgraph aim["AI Agent Manager"]
     agents["Agents<br/>(expert agents and your own agents)"]
-    controls["Governance<br/>(AI circuit breaker, tool approval, audit trail)"]
+    controls["Governance<br/>(kill switch, tool approval, audit trail)"]
   end
   llm["LLM provider<br/>(model configuration)"]
   subgraph tools["Tools"]
@@ -66,7 +66,7 @@ flowchart TB
 4. The AI Agent Manager runs the tool and returns the result to the model, until the model produces the final answer.
 5. The AI Agent Manager records the run and its tool calls in the audit trail.
 
-Note that external agents use their own LLM and connect to the AI Workbench directly. Their API calls run with the permissions of the user who connects. The model configuration of the AI Agent Manager and the AI circuit breaker do not apply to them. For details, see [AI Workbench and code mode](/ai/ai-workbench/).
+Note that external agents use their own LLM and connect to the AI Workbench directly. Their API calls run with the permissions of the user who connects. The model configuration of the AI Agent Manager and the kill switch do not apply to them. For details, see [AI Workbench and code mode](/ai/ai-workbench/).
 
 ### Capabilities summary {#capabilities-summary}
 
@@ -82,7 +82,7 @@ Note that external agents use their own LLM and connect to the AI Workbench dire
 | Data and context | AI Workbench | Lets agents use code mode to write and run code against the APIs of your tenant. External agents can connect to it as well | Public Preview | [AI Workbench and code mode](/ai/ai-workbench/) |
 | Governance and safety | Model configuration | Sets the LLM provider and model for all agents or for single agents | Public Preview | [Model configuration](/ai/control-panel/#model-configuration) |
 | Governance and safety | Tool approval | Asks a user to approve a tool call before it runs | Public Preview | [Governance and safety](/ai-intro/ai-governance/#tool-approval) |
-| Governance and safety | AI circuit breaker | Turns off all AI agents of the tenant at once, for example, when an agent behaves unexpectedly | Public Preview | [AI agent availability](/ai/control-panel/#ai-agent-availability) |
+| Governance and safety | Kill switch | Turns off all AI agents of the tenant at once, for example, when an agent behaves unexpectedly | Public Preview | [AI agent availability](/ai/control-panel/#ai-agent-availability) |
 | Governance and safety | Observability | Records every agent run and its tool calls, and exports traces to your own collector | Public Preview | [Observability](/ai/observability/) |
 
 ### Prerequisites {#prerequisites}
