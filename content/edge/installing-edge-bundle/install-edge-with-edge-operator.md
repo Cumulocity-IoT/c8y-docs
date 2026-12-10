@@ -8,17 +8,6 @@ This method is suitable for users who already have a Kubernetes cluster and want
 
 You will need Helm version 3.x available on your system. Refer to [Installing Helm](https://helm.sh/docs/intro/install/) for the installation instructions.
 
-{{< c8y-admon-info >}}
-Edge is tested and officially supported on Kubernetes version 1.36.x, which is the recommended version. Support is limited to this version, as earlier Kubernetes versions are either out of support or approaching end of support.
-Edge supports deployment on CNCF-certified Kubernetes distributions, provided they use upstream Kubernetes version 1.36.x and meet the documented resource and environment prerequisites.
-
-**Important:**
-* Edge requires that your Kubernetes cluster has support for **LoadBalancer services**.
-* Edge requires that your Kubernetes cluster does not have an **Ingress provider** (for example, Traefik) enabled on common ports that would block those used by Edge, such as ports 80 and 443.
-* Edge requires that your Kubernetes cluster has **dynamic volume provisioning** enabled with a default storage class.
-* Edge is tested and supported on **single-node Kubernetes clusters** only.
-{{< /c8y-admon-info >}}
-
 Because resource consumption can be very use-case specific, many containers have memory limits significantly higher than the memory request. Workloads that consume a lot of memory can result in inevitable out-of-memory kills of processes on the host. In order to protect the underlying operating system and Kubernetes infrastructure from this, we recommend setting reserved resources. See [Reserve Compute Resources for System Daemons](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/) for more details.
 
 ### Install Edge operator from Edge registry {#install-edge-operator-from-edge-registry}
