@@ -149,7 +149,7 @@ Users with inventory roles for a group can access the devices in the group. If t
 
 ### Testing onDeviceCreate {#testing-ondevicecreate}
 
-When you run tests in the rule editor, the output of each test shows the devices, assets, and groups that `onDeviceCreate` would create for the test message. The test does not create them in the platform. Save the output as the expected output to detect changes to the created objects in later test runs. For details, see [Test data](/data-preparation/rule-editor/#inspecting-outputs).
+When you run tests in the rule editor, the output of each test shows the devices, assets, and groups that `onDeviceCreate` would create for the test message. The test does not create them in the platform. Save the output as the expected output to detect changes to the created objects in later test runs. For details, see [To inspect the objects that would be created](/data-preparation/rule-editor/#inspecting-created-objects).
 
 ### Ways to use onDeviceCreate {#ways-to-use-ondevicecreate}
 
