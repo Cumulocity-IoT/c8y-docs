@@ -3,7 +3,7 @@
 <https://cumulocity.com/guides> - releases 10.18 and older
 <https://cumulocity.com/docs> - CD and yearly releases
 
-**Built with [Hugo](https://gohugo.io/)** (version 0.92.1)
+**Built with [Hugo](https://gohugo.io/)** (extended edition, in the version that `HUGO_VERSION` in `.github/workflows/pull-request.yml` sets)
 
 ## Development environment
 

@@ -29,7 +29,7 @@ CI (`.github/workflows/pull-request.yml`) is the trust boundary and runs the ful
 
 | Check | Command | When |
 |---|---|---|
-| Build the site | `hugo` (CI uses Hugo extended 0.132.2) | Any change to `content/`, `data/`, `layouts/`, `themes/`, or `config.toml`. The build fails on unknown skill names and unknown APIs |
+| Build the site | `hugo` (Hugo extended, in the version that `HUGO_VERSION` in `.github/workflows/pull-request.yml` sets) | Any change to `content/`, `data/`, `layouts/`, `themes/`, or `config.toml`. The build fails on unknown skill names and unknown APIs |
 | Lint `llms.txt` | `node scripts/lint-llmstxt.mjs` (after `hugo`) | Changes to sectors, skills, or `llms.txt` templates |
 | Skill API references | `python3 scripts/check_skill_api_refs.py <skill file>` (needs network access to cumulocity.com) | Changes to `content/skills/` or `data/apis.json` |
 | Style | Review the changed text against the style guide | Any change to `content/` |
