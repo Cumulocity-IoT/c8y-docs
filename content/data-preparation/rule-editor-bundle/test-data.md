@@ -121,8 +121,6 @@ The details of an object show:
 - Its **External IDs**, or its **Path** if it is a group.
 - Its parents, in lists such as **2 parent devices**, **1 parent asset**, and **1 parent group**. A parent that already exists, and that `onDeviceCreate` does not return, is marked **(not in the tree)**.
 
-[PLACEHOLDER: screenshot of the expanded tree with one object selected, showing its JSON, external IDs, and parents]
-
 The test does not create anything in the platform. Each test starts as though no object `onDeviceCreate` returns exists yet, though it assumes that parents that it does not return, but names by an ID or a group path, already exist. Within each test, the later messages treat an object that an earlier message creates as existing.
 
 ##### Objects with several parents {#created-objects-several-parents}
@@ -139,7 +137,7 @@ onDeviceCreate would create 3 objects
     └── sensor-1 (device)    has 2 parents
 ```
 
-[PLACEHOLDER: screenshot of a tree in which one device appears under two groups, with the note above the tree and the "has 2 parents" tags]
+![The tree of objects that onDeviceCreate would create, with one device under two groups](/images/data-preparation/device-creation-tree.png)
 
 ##### Messages {#created-objects-messages}
 
@@ -176,7 +174,7 @@ To ensure the expected output can be compared, avoid using the current time (`ne
 2. Review the output and confirm it is correct.
 3. Below the output, click **Save expected output**.
 
-The current output is now stored as the expected output for that test. This includes any objects that `onDeviceCreate` would create. If the output later differs from the saved one, the button is called **Update expected output**. Click it and confirm to replace the saved expected output.
+The current output is now stored as the expected output for that test. This includes any objects that `onDeviceCreate` would create. Once an expected output exists, the button is called **Update expected output**. It is enabled only while the output differs from the saved one. Click it and confirm to replace the saved expected output.
 
 #### To detect regressions {#detecting-regressions}
 
