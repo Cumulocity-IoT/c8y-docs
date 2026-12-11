@@ -22,7 +22,7 @@ api:
     method: GET
     path: /tenant/tenants/{tenantId}/trusted-certificates/{fingerprint}
     title: Retrieve a stored certificate
-  - operation: putTrustedCertificateResourceTYPO
+  - operation: putTrustedCertificateResource
     method: PUT
     path: /tenant/tenants/{tenantId}/trusted-certificates/{fingerprint}
     title: Update a stored certificate
