@@ -1,5 +1,5 @@
 ---
-date: 2026-01-22
+date: '2026-01-22'
 title: MQTT Service enforces Common Name validation for certificate authentication
 change_type:
   - value: change-3BQrQ6adS
@@ -9,10 +9,21 @@ component:
   - value: component-LcWEQW5gs
     label: MQTT
 build_artifact:
-  - value: tc-hc5Tfixeqqei
+  - value: tc-hc5Teqqei
     label: mqtt-service
 issue: MTM-65164
 version: 0.9.44
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-09'
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-09'
+  - label: cumulocity.com
+    date: '2026-12-09'
 ---
 
 {{< c8y-admon-caution >}}

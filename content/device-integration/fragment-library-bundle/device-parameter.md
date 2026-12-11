@@ -46,6 +46,10 @@ POST /event/events
 
 {{< product-c8y-iot >}} provides the static SmartREST template 408 to create device parameter update events. This template enforces the event type as ```c8y_ParameterUpdate``` and features a change detection functionality. This means events are created only if the reported state differs from the currently known state in the inventory.
 
+{{< c8y-admon-info >}}
+Template 408 requires the Device Parameter microservice (`device-parameter`). If the microservice is not subscribed to the tenant, no parameter update events are created. Your tenant administrator or service provider can check this under [Subscribed microservices](/standard-tenant/ecosystem/#subscribed-microservices).
+{{< /c8y-admon-info >}}
+
 `408,,,,c8y_RelayStatus.left,BOOLEAN,true,c8y_RelayStatus.right,BOOLEAN,false`
 
 ### Parameter update {#parameter-update}

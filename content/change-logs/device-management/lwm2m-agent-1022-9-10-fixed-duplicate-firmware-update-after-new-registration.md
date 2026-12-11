@@ -1,5 +1,5 @@
 ---
-date: ''
+date: '2026-12-03'
 title: Fixed duplicate LWM2M firmware updates after a device registers again
 product_area: Device management & connectivity
 change_type:
@@ -13,6 +13,17 @@ build_artifact:
     label: lwm2m-agent
 ticket: DM-8240
 version: 1022.9.10
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-03'
+  - label: apj.cumulocity.com
+    date: '2026-12-08'
+  - label: jp.cumulocity.com
+    date: '2026-12-08'
+  - label: us.cumulocity.com
+    date: '2026-12-08'
+  - label: cumulocity.com
+    date: '2026-12-08'
 ---
 Previously, when an LWM2M device lost its connection during a firmware update and registered again while the LWM2M agent was still delivering the firmware, the agent could run the update twice in parallel for the same operation. As a result, the firmware operation could be set to SUCCESSFUL although the device had not installed the firmware, fail with the reason "Invalid firmware update state", or stay in EXECUTING.
 

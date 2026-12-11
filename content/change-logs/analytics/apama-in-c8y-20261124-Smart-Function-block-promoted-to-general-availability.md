@@ -1,5 +1,5 @@
 ---
-date:
+date: '2026-12-10'
 title: Smart Function block in Analytics Builder is now generally available
 change_type:
   - value: change-QHu1GdukP
@@ -13,6 +13,9 @@ build_artifact:
     label: apama-in-c8y
 ticket: PAB-5479
 version: 27.332.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-10'
 ---
 
 The [Smart Function](/streaming-analytics/block-reference/#smart-function) block, previously released in [Public Preview](/change-logs/?component=.component-M5-cepIIS#apama-in-c8y-20260129-add-smart-function-block-in-public-preview), is now Generally Available (GA).

@@ -15,7 +15,7 @@ The Core MQTT implementation of {{< product-c8y-iot >}} provides the following b
 * Standard IoT payload formats: Pre-defined payload formats to support IoT sensor readings, alarm management, remote control and device hierarchies.
 * Custom payload formats: Additional payload formats can be added.
 * Minimum traffic overhead.
-* Processing modes: Control whether data is persisted in {{< product-c8y-iot >}} database, transiently passed to real-time processing, processed using quiescent mode which ensures that real-time notifications are disabled or is processed using CEP mode that ensures data is transiently sent to real-time processing engine only with real-time notifications disabled.
+* Processing modes: Control whether data is persisted in the {{< product-c8y-iot >}} operational store, transiently passed to real-time processing, processed using quiescent mode, which ensures that real-time notifications are disabled, or processed using CEP mode, which ensures data is transiently sent to the real-time processing engine only with real-time notifications disabled.
 * Full bi-directional communication.
 * MQTT over WebSockets support.
 * TLS support.

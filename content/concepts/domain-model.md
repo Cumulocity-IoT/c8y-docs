@@ -53,53 +53,56 @@ The approach also enables developing generic application components. For example
 
 For more information about various Device Management functionalities and their associated fragments, see also [Fragment library](/device-integration/fragment-library/).
 
-While designing the data models, consider the following:
-1. There is no size or length constraint for a single fragment, but there is a limitation for the overall JSON document size, which may not exceed 16MiB for a single managed object entry within the inventory collection. We recommend you to keep it below 1 MiB.
-2. When designing asset hierarchies, use small groups with less than 1000 subassets. Each subitem in the asset hierarchy creates a reference record in the parent item. Therefore keep in mind the first recommendation regarding the JSON document size.
-3. When you include arrays of elements within fragments, keep the length of such collections below 1k elements.
-4. Each consecutive fragment added to the managed object at root level imposes a certain delay on querying such an item. If the performance of a query matters, it is recommended to nest custom fragments with information within a chosen single fragment effectively limiting the root fragments number. For example:
+#### Fragments, properties, and values {#fragments-properties-and-values}
+
+Each object in the domain model consists of fragments, properties, and values:
+
+* A **fragment** groups related properties of an object, for example `c8y_Position` with the latitude, longitude, and altitude of a device.
+* A **property** is a named field in a fragment or at the top level of an object, for example `lat` in `c8y_Position`.
+* A **value** is the content of a property, for example `51.211977`.
+
+Follow these rules when you design your own fragments:
+
+* **Put data into values, never into names.** Names describe the kind of information. Values contain the information. Timestamps, IDs, serial numbers, customer numbers, status values, and counters are data. If a name differs between two devices of the same kind, the name contains data.
+* **Group related properties into one fragment.** Properties that describe the same subject or that a device writes at the same time belong in one fragment. Avoid many small fragments.
+
+The following managed object breaks both rules. It puts the status and the customer number into names and splits the contract data into four fragments:
+
 ```json
 {
-    "id": "47035",
-    "type": "elstermetering_AS220",
-    "lastUpdated": "2010-11-13T18:28:36.000Z",
-    "c8y_ThreePhaseElectricitySensor": {},
-    "c8y_DeviceMetrics": {
-        "c8y_ConnectionMetrics": {
-            "failures": 0,
-            "successful": 1403,
-            "total": 1403
-        },
-        "c8y_Alarms": {
-            "requested": 100,
-            "successful": 100
-        },
-        "c8y_Measurements": {
-            "requested": 1303,
-            "successful": 1303
-        }
-    },
-    "c8y_DeviceMetricsConfiguration": {
-        "deviceRepresentationUpdateIntervalCron": "0 22 * * *",
-        "monitorApi": [
-            "measurements",
-            "alarms"
-        ]
+    "acme_Status_ACTIVE": {},
+    "acme_Customer_4711": {},
+    "acme_ContractStart": { "date": "2026-01-01" },
+    "acme_ContractEnd": { "date": "2028-12-31" }
+}
+```
+
+The following managed object stores the same data as values in one fragment:
+
+```json
+{
+    "acme_Contract": {
+        "status": "ACTIVE",
+        "customerId": "4711",
+        "startDate": "2026-01-01",
+        "endDate": "2028-12-31"
     }
 }
 ```
 
+Data in names and many small fragments degrade performance. To filter, sort, or aggregate data by values, use [DataHub 2.0](/streaming-lake-ingestion/querying-the-lakehouse/).
+
+When you design your data model, check the [domain model quotas](/service-terms/quotas/#domain-model) and the [DataHub 2.0 quotas](/service-terms/quotas/#datahub-2). Keep your data model within the DataHub 2.0 quotas, even if you do not use DataHub 2.0 currently. If you exceed a soft quota, performance can degrade, and {{< company-c8y >}} no longer guarantees the service-level agreements. If you exceed a hard quota, the service rejects the data.
+
 #### Naming conventions of fragments {#naming-conventions-of-fragments}
 
-Fragments use a naming convention to avoid conflicts between different parties supplying fragment information, similar to Java or other programming languages.
+Fragment names use a prefix to avoid conflicts between the parties that supply fragments, similar to package names in Java. In the electric meter example, `c8y_Position` combines "c8y" (short for {{< product-c8y-iot >}}), an underscore, and "Position". Use a prefix for your organization in your own fragments, for example `acme_`.
 
-In the example above, `c8y_Position` is a combination of "c8y" (a shorthand for "Cumulocity"), an underscore and "Position".
+Fragment and property names must follow these rules:
 
-{{< c8y-admon-important >}}
-Names used for fragments must not contain whitespaces nor the special characters `. , * [ ] ( ) @ $ / '`.
-{{< /c8y-admon-important >}}
+* The first character must be a letter (a-z, A-Z).
+* Names must not contain whitespace or the special characters `. , * [ ] ( ) @ $ / '`.
 
 Note that {{< product-c8y-iot >}} follows a document-oriented approach for storing data. All characteristics of an object can be inferred from the document with the object data itself. There is no explicit separate metadata model that must be configured and managed. However, applications can add own metadata and store values in the inventory additionally. For example, a vending application can maintain metadata about slot configurations of the diverse vending machine types in the inventory.
-
 
 The following sections are a walk-through of these concepts and will describe the ideas behind it and give you examples which use {{< product-c8y-iot >}}'s REST APIs as format. To use them with different programming languages, refer to the specified samples in the [{{< openapi >}}](https://{{< domain-c8y >}}/api/core).
