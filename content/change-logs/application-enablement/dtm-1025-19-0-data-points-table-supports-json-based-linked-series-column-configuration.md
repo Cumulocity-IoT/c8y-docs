@@ -1,5 +1,5 @@
 ---
-date: ""
+date: "2026-12-04"
 title: "Data point table supports JSON-based linked series column configuration"
 product_area: "Application enablement & solutions"
 change_type:
