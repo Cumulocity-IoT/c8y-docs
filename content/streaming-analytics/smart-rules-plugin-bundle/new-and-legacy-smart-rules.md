@@ -11,7 +11,7 @@ layout: redirect
 - **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from prebuilt Analytics Builder samples or from your own Analytics Builder models. They run in Streaming Analytics.
 - **Legacy smart rules** are the rules that you create with the smart rules builder in applications such as Cockpit and Device Management, from the [Smart rules collection](/cockpit/smart-rules-collection/). They use the Smartrule microservice.
 
-Legacy smart rules are deprecated. Their removal is planned for 2027. Use smart rules (NEW) for all new rules.
+Legacy smart rules are deprecated. Their removal is planned for H2 2027. Use smart rules (NEW) for all new rules.
 
 Smart rules (NEW) have the following advantages:
 
@@ -20,7 +20,7 @@ Smart rules (NEW) have the following advantages:
 
 |Topic|Smart rules (NEW)|Legacy smart rules|
 |:---|:---|:---|
-|Status|Generally available.|Deprecated. Removal is planned for 2027.|
+|Status|Generally available.|Deprecated. Removal is planned for H2 2027.|
 |Rule templates|Prebuilt Analytics Builder samples and your own Analytics Builder models.|A fixed set of rule templates.|
 |Where you create rules|The **Smart rules** tab with the **New** label of a device, group, or asset in Device Management, Cockpit, and other applications with the plugin.|In Cockpit, the **Smart rules** tab of a device or group, or the **Global smart rules** page. In Device Management, **Create smart rule** on an operation.|
 |Deployment target|A device, a group, or an asset. A rule on a group applies to all devices beneath the group, including the devices in its subgroups.|A device, a group and its direct children, or the whole inventory (global smart rules).|

@@ -78,7 +78,7 @@ With smart rules, you can analyze real-time data and perform actions based on pr
 
 The platform provides two versions of this feature:
 - Smart rules (NEW) plugin: Provides built-in [smart rules (NEW) templates](#smart-rule-new-template) that are based on [Analytics Builder](#analytics-builder) samples, and template models that you build with Analytics Builder. You create [instances](#smart-rule-new-instance) from them as simple forms in any application with the plugin (such as [Cockpit](#cockpit-application) and [Device Management](#device-management-application)).
-- Legacy smart rules (Smart rules collection): Provides a fixed set of rule templates, configured using a simple wizard in the [Cockpit application](#cockpit-application). Legacy smart rules are deprecated, and their removal is planned for 2027.
+- Legacy smart rules (Smart rules collection): Provides a fixed set of rule templates, configured using a simple wizard in the [Cockpit application](#cockpit-application). Legacy smart rules are deprecated, and their removal is planned for H2 2027.
 
 See also [Smart rules (NEW) plugin](/cockpit/cockpit-smart-rules-plugin/), [Smart rules (NEW) and legacy smart rules](/streaming-analytics/smart-rules-plugin/#new-and-legacy-smart-rules), or [Smart rules collection](/cockpit/smart-rules-collection/) in the documentation.
 
