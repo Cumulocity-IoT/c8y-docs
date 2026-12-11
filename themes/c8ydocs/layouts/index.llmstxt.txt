@@ -36,3 +36,5 @@ This file helps large language models navigate the Cumulocity documentation. Eac
   {{- $d := partial "page-description.html" (dict "page" . "length" 200) | default (printf "%s documentation." .Title) -}}
   {{- printf "- [%s](%s): %s\n" .Title $llm.Permalink $d -}}
 {{- end -}}
+
+This line is not a link bullet and must fail the llms.txt lint (throwaway).
