@@ -2,7 +2,7 @@
 agent: agent
 ---
 
-Write a change log entry from the provided input following the Cumulocity documentation style guide in .github/copilot-instructions.md.
+Write a change log entry from the provided input following the Cumulocity documentation style guide in .agents/rules/style-guide.instructions.md.
 
 Structure the entry with these three components in one flowing text:
 

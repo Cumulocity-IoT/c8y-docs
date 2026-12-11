@@ -6,7 +6,7 @@ Review the given skill, a file in content/skills/, and the documentation pages t
 
 Read first:
 - The "Skills" section of README.md, which describes the skill design.
-- .github/copilot-instructions.md, the Cumulocity documentation style guide, including its "Skills" rules.
+- .agents/rules/style-guide.instructions.md, the Cumulocity documentation style guide, including its "Skills" rules.
 
 Check the skill for:
 - Design: the file is in its topic folder, `content/skills/<topic>/<name>.md`, with a name of lowercase letters, digits, and hyphens. The front matter has `title`, `description`, `when` (when an agent should use the skill, usually starting with "the user wants to"), `weight`, no `sector` (the topic folder sets it), `requires` (`authentication` for every skill that sends REST requests), and `api`. `api` lists only operations of the APIs in data/apis.json, not requests to microservices without a published specification. Each `api` entry has `operation`, `method`, `path`, and `title`. `spec` is a key of data/apis.json or is left out for the Core API.

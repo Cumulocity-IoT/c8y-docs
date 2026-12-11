@@ -13,7 +13,8 @@ static/releases.json
 .hugo_build.lock
 pdf-generator/tmp/
 pdf-generator/node_modules/
-CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
 broken-links-script/cypress-output.log
 broken-links-script/link-check-report.md
 broken-links-script/link-check-result.json

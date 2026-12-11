@@ -2,7 +2,7 @@
 agent: agent
 ---
 
-Review the given text against the Cumulocity documentation style guide in .github/copilot-instructions.md.
+Review the given text against the Cumulocity documentation style guide in .agents/rules/style-guide.instructions.md.
 
 Check for adherence to:
 - Grammar and language rules (voice, tense, capitalization)
