@@ -1,5 +1,5 @@
 ---
-weight: 96
+weight: 99
 title: Utility
 layout: redirect
 ---
@@ -102,14 +102,14 @@ This category contains the following blocks:
 <th scope="row">Value</th>
 <td><span>The value to output.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td></td>
 </tr>
 <tr>
 <th scope="row">Type</th>
 <td><span>How to interpret the Value parameter and set the output type. If JSON is selected as the type, the Value parameter must be a valid JSON value.</span>
-<p>If the Type parameter remains unselected, the type of the output value is set based on the type of the input parameter value. If the value is either <tt>true</tt> or <tt>false</tt>, the output is a boolean value. If the value is a number, the output is a float value. If the value is a valid JSON, the output is a pulse with the properties from the object. In all other cases, the output is a string value.</p>
+<p>If the Type parameter remains unselected, the type of the output value is inferred from the text of the Value parameter. If the value is either <tt>true</tt> or <tt>false</tt>, the output is a boolean value. If the value is a number, the output is a float value. If the value is a valid JSON, the output is a pulse with the properties from the object. In all other cases, the output is a string value.</p>
 </td>
 <td><span><p>Option - one of:</p>
 <ul>
@@ -189,7 +189,7 @@ This category contains the following blocks:
 <p>To send a signal every 5 seconds:</p><ul> <li>Seconds: * / 5</li> </ul>
 <p>To send a signal on Europe/Berlin time zone:</p><ul> <li>Time Zone: Europe/Berlin</li> </ul>
 <p>The Days of Month and Days of Week parameters operate together such that if both are specified, then any match in either parameter triggers an output. For example, if Days of Month is set to 15 and Days of Week is set to 1, then there is an output on every Monday of the month and the 15th regardless of which day that is.</p>
-<p>The Last Trigger Time output is the model time at which the timer last fired, in seconds since the epoch. Connect it to any float input, for example the Time input of the Create Alarm block. To show it as a date in the Text Substitution block, use the Set Properties block to give it a property name that contains <tt>time</tt>, for example <tt>time</tt>, and then use <tt>#{time}</tt>.</p>
+<p>The Last Trigger Time output is the model time at which the timer last fired, in seconds since the epoch. Connect it to any float input, for example the Time input of the Alarm Output block. To show it as a date in the Text Substitution block, use the Set Properties block to give it a property name that contains <tt>time</tt>, for example <tt>time</tt>, and then use <tt>#{time}</tt>.</p>
 <p>This block is not supported in simulation mode.</p>
 
 

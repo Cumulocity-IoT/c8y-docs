@@ -1,5 +1,5 @@
 ---
-weight: 12
+weight: 11
 title: Overview of all blocks
 layout: redirect
 ---
@@ -20,7 +20,7 @@ The following table gives a brief description of all blocks that can be selected
 <tbody>
 <tr>
 <td><a href="#ai-agent-prompt">AI Agent Prompt</a></td>
-<td><span>This block queries an AI Agent manager agent using its inputs and produces the agent's text response as output.</span>
+<td><span>This block calls an AI agent of the AI Agent manager once for each activation of its input, and produces the agent's reply as output.</span>
 </td>
 </tr>
 <tr>
@@ -240,7 +240,7 @@ The following table gives a brief description of all blocks that can be selected
 </tr>
 <tr>
 <td><a href="#rate-limiter">Rate Limiter</a></td>
-<td><span>Suppresses all but the first message received per specified time period.</span>
+<td><span>Limits how often messages pass, for each device. Sends a limited number of messages in each time period to the rate limited output and the other messages to the suppressed output.</span>
 </td>
 </tr>
 <tr>
