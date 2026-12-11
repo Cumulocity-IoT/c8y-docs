@@ -42,7 +42,7 @@ Skip the build for small text-only edits during interactive work, but run it bef
 - `.agents/rules/` - path-scoped rules, with front matter for Copilot (`applyTo`) and Claude Code (`paths`).
 - `.github/prompts/` - Copilot prompt files for style reviews, skill reviews, and change log entries.
 
-`.claude/skills`, `.claude/rules/agents`, `.gemini/skills`, and `.github/instructions` are symbolic links to these folders. Edit the files in `.agents/`, not through the links. On Windows, enable symbolic links in Git (`git config core.symlinks true`, with Developer Mode on) before you clone.
+`.claude/skills`, `.claude/rules/agents`, `.gemini/skills`, and `.github/instructions` are symbolic links to these folders. Edit the files in `.agents/`, not through the links. On Windows, enable symbolic links in Git (`git config --global core.symlinks true`, with Developer Mode on) before you clone.
 
 ## Code review guidelines
 
