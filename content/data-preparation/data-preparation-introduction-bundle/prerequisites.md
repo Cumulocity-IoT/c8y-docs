@@ -24,7 +24,8 @@ The AI assistant helps you describe your business context and automatically gene
 
 We recommend using Anthropic `claude-haiku-5-5` as the provider for optimal results. Other Anthropic models, such as `claude-sonnet-5-5` or `claude-opus-5-5`, are likely to work as well, but they are not tested regularly.
 
-### Enabling Data Preparation public preview
+### Availability {#availability}
 
-To enable Data Preparation, open the right drawer (by clicking on your username initials) in the Administration application and select **Manage preview features**. Then activate the toggle next to **Data Preparation**.
+Data Preparation is available in tenants for which AI agent capabilities have been activated. AI agent capabilities are activated for all tenants on the shared instance at eu-latest.cumulocity.com. To activate AI agent capabilities for a tenant on another instance, contact [product support](/additional-resources/contacting-support/).
 
+Tenants that enabled Data Preparation during the Public Preview keep their access.
