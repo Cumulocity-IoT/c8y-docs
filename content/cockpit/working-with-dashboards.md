@@ -134,11 +134,13 @@ Every dashboard keeps a version history by default. To stop storing versions of 
 1. Navigate to the dashboard settings and open the **Version history** tab.
 2. Switch off **Keep version history**.
 3. Save the dashboard.
-4. Confirm that you want to delete the stored versions.
+4. If stored versions exist, confirm that you want to delete them.
 
 {{< c8y-admon-caution >}}
 Turning off the version history permanently deletes all stored versions of the dashboard. You cannot restore them afterwards.
 {{< /c8y-admon-caution >}}
+
+To turn the version history back on, switch on **Keep version history** and save the dashboard. New versions are kept from then on.
 
 ### To copy a dashboard from one object to another {#to-copy-a-dashboard-from-one-object-to-another}
 
