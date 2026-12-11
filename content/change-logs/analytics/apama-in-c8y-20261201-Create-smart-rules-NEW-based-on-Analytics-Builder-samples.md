@@ -23,7 +23,7 @@ This release includes the following changes:
 
 - **Restricting the samples**: Administrators can restrict the samples that are available in smart rules (NEW) with the `smartrules.samples.allowlist` tenant option. See [Restricting the available samples](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates).
 - **Deployment target selection**: For an asset, you select whether the rule applies to all devices beneath the asset or to the asset itself. For a group, the rule applies to all devices beneath the group, including the devices in its subgroups.
-- **Sizing guidance**: The documentation describes which factors drive the resource usage of smart rules (NEW), and when to move to a larger or dedicated microservice. See [Sizing guidance](/streaming-analytics/smart-rules-plugin/#sizing-guidance).
+- **Resource considerations**: The documentation describes the points to consider when you plan the microservice resources for smart rules (NEW). See [Resource considerations](/streaming-analytics/smart-rules-plugin/#resource-considerations).
 - **Roles**: The **Smart rule instances** READ and ADMIN permissions are assigned to the default global roles. Existing users of these roles receive access automatically. The Global Manager and business roles receive READ and ADMIN. The Global Reader and readers roles receive READ.
 
 For details, see [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#getting-started) and [Smart rules (NEW) and legacy smart rules](/streaming-analytics/smart-rules-plugin/#new-and-legacy-smart-rules).

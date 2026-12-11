@@ -49,13 +49,13 @@ When you remove a sample from the list, the existing rules that were created fro
 
 When you add the sample to the list again, it is shown again in the **Add rule** dialog, and you can create new rules from it.
 
-### Sizing guidance {#sizing-guidance}
+### Resource considerations {#resource-considerations}
 
 Smart rules (NEW) run in the Apama-ctrl microservice of your tenant, together with your Analytics Builder models and EPL apps. They share the CPU and memory of the microservice. For the available microservice variants, see [Microservice runtime and applications](/streaming-analytics/introduction-analytics/#microservice-and-applications).
 
 The smart rules (NEW) plugin requires a microservice variant with the Analytics Builder capability. The Apama-ctrl-smartrules and Apama-ctrl-smartrulesmt microservices do not support smart rules (NEW).
 
-The following factors drive the resource usage of smart rules (NEW):
+Consider the following points when you plan the microservice resources for your rules:
 
 - **The number of active rules.** Each active rule is an active Analytics Builder model instance.
 - **The number of devices per rule.** A rule on a group or an asset applies to every device beneath it. A rule on a group with 1,000 devices processes the data of 1,000 devices.
