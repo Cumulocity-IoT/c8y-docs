@@ -150,6 +150,32 @@ You can download the messages that are shown on the **Logs** page as a text file
 2. Optionally select a **Start** date and time, and an **End** date and time. If you select only a start, the logs up to now are downloaded. An end requires a start. The **Start** and **End** are in your browser's time zone. If no dates are selected, the last 10 minutes of logs are downloaded.
 3. Click **Download**.
 
+### Acknowledgment delayed alarm {#acknowledgement-delayed-alarm}
+
+Data Preparation acknowledges a device message after the rules have processed it. See [Message delivery](/data-preparation/smart-functions/#message-delivery). A multi-tenant microservice runs the rules of several tenants. It acknowledges the device messages of all its tenants together. Slow processing in one tenant therefore delays the acknowledgments of all tenants of the microservice.
+
+When your tenant has delayed the acknowledgments for more than 1 minute, Data Preparation raises the following alarm in your tenant:
+
+- Alarm type: `dataprep_AcknowledgementDelayed`
+- Alarm text: Device data processing in this tenant is delayed and is delaying acknowledgement of incoming device data. Likely cause: &lt;cause&gt;.
+- Alarm severity: MAJOR
+
+Data Preparation raises the alarm on the `data-prep-ctrl` microservice of your tenant. The alarm does not name or count the other tenants of the microservice that runs the rules. Data Preparation clears the alarm when your tenant no longer delays the acknowledgments. If the microservice that runs the rules restarts while the alarm is active, Data Preparation clears the alarm after the restart.
+
+Only a multi-tenant microservice raises this alarm. A dedicated (per-tenant) microservice runs the rules of your tenant only, so it does not raise the alarm. The tenant that owns the multi-tenant microservice does not get the alarm either.
+
+#### To resolve the acknowledgment delayed alarm {#resolve-acknowledgement-delayed-alarm}
+
+The alarm text gives the likely cause. Depending on the cause, do the following:
+
+- **slow processing** or **slow processing in rule "&lt;rule&gt;"**: A smart function takes a long time for each message, or it receives more messages than it can process. Check the rule on the **Logs** page. See [Viewing the logs](#view-logs). Make the smart function faster, or filter out the messages that it does not need to process. See [Runtime behavior and limits](/data-preparation/smart-functions/#resource-limits).
+- **slow Cumulocity lookup**: Data Preparation looks up each device of the output by its external ID in {{< product-c8y-iot >}}, and these lookups are slow. For example, many new devices send messages at the same time, or {{< product-c8y-iot >}} responds slowly. Data Preparation clears the alarm when the lookups catch up.
+- **slow output to Cumulocity**: Your rules produce more output than Data Preparation can send to {{< product-c8y-iot >}}. Reduce the output. For example, put several values of a message into one measurement instead of one measurement each.
+
+While the alarm is active, the rules process your device messages late, and more of your device messages wait for an acknowledgment. If the microservice that runs the rules restarts during this time, the source sends more messages again. See [Duplicate output after a restart](/data-preparation/smart-functions/#duplicate-output).
+
+If the alarm recurs after these changes, contact [{{< company-c8y >}} support](/additional-resources/contacting-support/). {{< company-c8y >}} support can move your tenant to a dedicated microservice.
+
 ### Downloading diagnostics {#download-diagnostics}
 
 The diagnostics archive collects information about the Data Preparation setup of your tenant into a single ZIP file.

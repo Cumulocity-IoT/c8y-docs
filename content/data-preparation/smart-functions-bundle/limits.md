@@ -109,3 +109,38 @@ When the runtime is reinstantiated, top-level code runs again. Be aware that:
 - You cannot rely on top-level `console.log` calls firing exactly once.
 - Initialization should be cheap and idempotent.
 
+### Message delivery {#message-delivery}
+
+Data Preparation delivers each device message to your rules at least once. An acknowledgment tells the source of the device messages that Data Preparation has finished with a message, so that the source does not send that message again.
+
+Data Preparation acknowledges a device message after the rules that match it have finished with it and Data Preparation has sent any output to {{< product-c8y-iot >}}. This includes a message whose smart function fails. The microservice that runs the rules can restart, for example, during a platform upgrade or after a failure. After the restart, the source sends again every message that Data Preparation had not yet acknowledged. A restart therefore does not lose device messages.
+
+The source does not send acknowledged messages again. Data Preparation sends acknowledgments every 5 seconds by default. A restart therefore repeats only the messages that arrived after the last acknowledgment.
+
+{{< c8y-admon-info >}}
+{{< company-c8y >}} turns on at-least-once delivery for each {{< product-c8y-iot >}} environment in turn. Until it is on for your environment, a restart of the microservice that runs the rules can lose the messages that the rules are processing, and the source does not send any message again.
+{{< /c8y-admon-info >}}
+
+### Duplicate output after a restart {#duplicate-output}
+
+The source sends again only messages that Data Preparation had not acknowledged. When the source sends a message again, the rules that match it run, whether or not they had already processed it before the restart. Data Preparation sends their output to {{< product-c8y-iot >}} in both cases. For a message that the rules had already processed, this output is a duplicate.
+
+The effect of a repeated output depends on its type:
+
+| Output | Effect when repeated |
+|--------|----------------------|
+| Measurement | {{< product-c8y-iot >}} stores a second measurement with the same values. |
+| Event | {{< product-c8y-iot >}} stores a second event. |
+| Alarm | If an active alarm with the same device and `type` exists, {{< product-c8y-iot >}} updates that alarm and increments its count. It does not create a second alarm. See [Alarm](/data-preparation/smart-functions/#alarm). |
+| Managed object | {{< product-c8y-iot >}} applies the same update again. Setting the same values twice has the same result as setting them once. |
+| Operation | {{< product-c8y-iot >}} creates a second operation, and the device can carry out the operation twice. |
+
+Data Preparation does not create a device twice. When a rule runs again, the external ID of the device already exists, and Data Preparation uses the existing device. See [Device onboarding](/data-preparation/device-onboarding/).
+
+#### To write rules that tolerate duplicates {#tolerate-duplicates}
+
+Follow these guidelines so that a repeated message does no harm:
+
+- Set the `time` of measurements, events, and alarms from the device payload or from `msg.time`, not from the current time. `msg.time` keeps its value when the source sends a message again. A repeated measurement then has the same time as the first measurement, which makes the repeated measurement easy to recognize. If you leave out `time`, Data Preparation uses the current time.
+- Use a fixed alarm `type` for each condition. A repeated alarm then updates the active alarm instead of creating a new alarm.
+- If your applications count or sum measurements or events, for example, in [Streaming Analytics](/streaming-analytics/), make sure that a repeated object after a restart does not cause a wrong result.
