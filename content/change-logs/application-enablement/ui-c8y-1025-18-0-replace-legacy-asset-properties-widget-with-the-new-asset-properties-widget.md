@@ -18,5 +18,9 @@ version: 1025.18.0
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-10'
+  - label: apj.cumulocity.com
+    date: '2026-12-11'
+  - label: jp.cumulocity.com
+    date: '2026-12-11'
 ---
 The "Asset properties" widget in {{< product-c8y-iot >}} that relied on a legacy implementation has been replaced by the new "Asset properties" widget from the Digital Twin Manager plugins. You see the updated layout and behavior when you view asset properties in dashboards and the asset details. Existing dashboards and applications that display the "Asset properties" widget use the new widget after this change, so review any custom layouts or settings that depend on the legacy widget and confirm they display the information you expect.
