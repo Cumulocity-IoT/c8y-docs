@@ -33,7 +33,8 @@ Events:
  Normal  InstallLoopBackOff   1m00s  cumulocityiotedge  waiting for mongo server to be ready
 ```
 
-MongoDB requires a CPU that supports AVX instructions. Ensure that the CPU type of the Kubernetes node supports AVX instructions. Use the command `lscpu` to check whether the CPU supports AVX instructions. 
+The Percona MongoDB image installed with Edge requires a CPU with an x86-64-v3 (or later) microarchitecture. Ensure that the CPU type of the Kubernetes node supports x86-64-v3. Use the command `/lib64/ld-linux-x86-64.so.2 --help | grep x86-64-v3` to check whether the CPU supports it. The output shows "supported" for a compatible CPU.
+
 Check the logs of the Edge operator, MongoDB and core pods to get more insights.
 
 The Edge operator logs:
