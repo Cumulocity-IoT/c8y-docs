@@ -6,17 +6,15 @@ sector:
   - getting_started
 ---
 
-Welcome to the {{< product-c8y-iot >}} platform user interface!
+This section introduces the {{< product-c8y-iot >}} platform user interface (UI).
 
-Learn how to access the platform, get introduced to the general functionalities applying to all {{< product-c8y-iot >}} applications, and customize your user settings according to your needs.
+It describes how to access the platform, which features all {{< product-c8y-iot >}} applications share, and how to customize your user settings.
 
-In the entire documentation you find detailed description on the usage of the respective applications and functionalities via the UI.
+For details on how to use each application in the UI, see the following sections:
 
-Specifically, check out the following sections:
-
-- [Platform administration > {{< standard-tenant >}} administration](/standard-tenant/) for details on the Administration application.
-- [Device management & connectivity > Device Management application](/device-management-application/) for details on the Device Management application.
-- [Application enablement & solutions > Cockpit](/cockpit/) for details on the Cockpit application.
+- [Platform administration > {{< standard-tenant >}} administration](/standard-tenant/) describes the Administration application.
+- [Device management & connectivity > Device Management application](/device-management-application/) describes the Device Management application.
+- [Application enablement & solutions > Cockpit](/cockpit/) describes the Cockpit application.
 
 ### Supported languages {#supported-languages}
 
@@ -27,8 +25,8 @@ The UI is available in the following languages:
 |English (default)|en|
 |English|en_US|
 |Brazilian Portuguese|pt_BR|
-|Chinese|zh_CN|
-|Chinese, traditional|zh_TW|
+|Chinese (simplified)|zh_CN|
+|Chinese (traditional)|zh_TW|
 |Dutch|nl|
 |French|fr|
 |German|de|
@@ -38,7 +36,7 @@ The UI is available in the following languages:
 |Spanish|es|
 
 {{< c8y-admon-info >}}
-* The UI does not support right-to-left (RTL) languages, such as Arabic and Hebrew. It does not provide a mirrored right-to-left layout, and it does not support bi-directional (BiDi) display or printing of text.
+* The UI does not support right-to-left (RTL) languages, such as Arabic and Hebrew. It does not provide a mirrored right-to-left layout, and it does not support bidirectional (BiDi) display or printing of text.
 * The contextual help that opens from the help icon is available in English only.
 {{< /c8y-admon-info >}}
 
