@@ -125,7 +125,7 @@ It is possible to restore your dashboard to a previous state using the version h
 
 When a new version is created in the version history, it includes a brief description of the changes made. A new version is added each time you save the dashboard in edit mode or edit the general settings of the dashboard, unless you [turned off the version history](#to-turn-off-the-version-history).
 
-Cockpit keeps the 10 most recent versions. The versions are stored in the dashboard itself, so they add to the size of the dashboard, see [To save a dashboard that is too large](#to-save-a-dashboard-that-is-too-large).
+The Cockpit application keeps the 10 most recent versions. The versions are stored in the dashboard itself, so they add to the size of the dashboard, see [To save a dashboard that is too large](#to-save-a-dashboard-that-is-too-large).
 
 <img src="/images/users-guide/cockpit/cockpit-dashboard-restore.png" name="Restore dashboard state"/>
 
@@ -146,15 +146,15 @@ To turn the version history back on, switch on **Keep version history** and save
 
 ### To save a dashboard that is too large {#to-save-a-dashboard-that-is-too-large}
 
-A dashboard and its stored versions are saved together in a single managed object, which has a maximum document size, see [Fragments](/concepts/domain-model/#fragments). A dashboard with large widgets, for example SCADA widgets with embedded images, can exceed this size. In this case, Cockpit cannot save the dashboard and opens the **Dashboard is too large to save** dialog. Select one of the following options:
+A dashboard and its stored versions are saved together in a single managed object, which has a maximum document size, see [Fragments](/concepts/domain-model/#fragments). A dashboard with large widgets, for example, SCADA widgets with embedded images, can exceed this size. In this case, the Cockpit application cannot save the dashboard and opens the **Dashboard is too large to save** dialog. Select one of the following options:
 
-- **Remove oldest version**: Cockpit removes the oldest stored version and tries to save again. If the dashboard is still too large, the dialog opens again.
-- **Turn off version history**: Cockpit deletes all stored versions, turns off the version history, and saves the dashboard.
-- **Cancel**: Cockpit does not save the dashboard. Your changes stay in edit mode, so you can change them and save again.
+- **Remove oldest version**: The Cockpit application removes the oldest stored version and tries to save again. If the dashboard is still too large, the dialog opens again.
+- **Turn off version history**: The Cockpit application deletes all stored versions, turns off the version history, and saves the dashboard.
+- **Cancel**: The Cockpit application does not save the dashboard. Your changes stay in edit mode, so you can change them and save again.
 
-If no stored version is left, or if the version history is already turned off, Cockpit shows a message instead of the dialog. The message lists how to reduce the size of the dashboard, from the least to the most drastic option: turn off the version history, reduce the size of the widget configurations, for example by using smaller embedded files in SCADA widgets, or remove widgets.
+If no stored version is left, or if the version history is already turned off, the Cockpit application shows a message instead of the dialog. The message lists how to reduce the size of the dashboard, from the least to the most drastic option: turn off the version history, reduce the size of the widget configurations, for example, by using smaller embedded files in SCADA widgets, or remove widgets.
 
-Cockpit shows this message in the same way when a dashboard is too large in other cases: when you create a dashboard or a report, when you paste a dashboard, or when you send a widget from the data point explorer to dashboards or reports. The message names the dashboards that cannot be saved. If a widget cannot be added to several dashboards, one message lists all of them.
+The Cockpit application shows this message in the same way when a dashboard is too large in other cases: when you create a dashboard or a report, when you paste a dashboard, or when you send a widget from the data point explorer to dashboards or reports. The message names the dashboards that cannot be saved. If a widget cannot be added to several dashboards, one message lists all of them.
 
 ### To copy a dashboard from one object to another {#to-copy-a-dashboard-from-one-object-to-another}
 
