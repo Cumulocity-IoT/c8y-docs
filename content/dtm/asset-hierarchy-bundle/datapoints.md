@@ -86,6 +86,10 @@ The **Data points** tab presents all relevant information about the data points 
 
 For linked data points, the **Source** column shows the name (or ID) of the source device and the fragment and series on the source device. Fragment and series are only shown for the source if they are different to fragment and series of the data point itself. Via the source context menu of linked data points, you get access to actions such as changing the source device or unlinking the data point.
 
+{{< c8y-admon-info>}}
+Administrators can change the columns of the **Data points** tab with the tenant option `assets.linkedseries.fragments.show` in the category `dtm`. The option can add columns that combine fields of the data point, such as a **Series key** column, hide columns initially, and add values to the **Copy** action. To show a hidden column, click **Configure columns**.
+{{< /c8y-admon-info>}}
+
 #### Understanding states {#understanding-states}
 
 The **Status** column provides immediate feedback on the state of a data point. Understanding these states is key to ensuring assets are receiving the expected data. States currently supported in the DTM application are:
@@ -106,6 +110,29 @@ The **Status** column depends on the latest measurement of the asset for the dat
 ![Asset Data point states](/images/dtm/data-points/asset-data-points-status.png)
 
 For the warning and error indicators in the **Source** column, see [Source warnings and errors](#source-warnings-and-errors).
+
+### To copy data point values {#to-copy-data-point-values}
+
+Use the **Copy** action to copy the values of a data point to the clipboard without selecting them manually. This is useful when you need a value elsewhere, for example, the series key of a data point or the ID of its source device in a dashboard configuration, an API request, or a support ticket.
+
+Your administrator defines which values can be copied, for example, **Series key** and **Device ID**. The action is available to all users, and it also copies values of columns that are hidden. Each data point with at least one value to copy shows the **Copy** icon <i class="dlt-c8y-icon-copy icon-16"></i> at the right of its row:
+
+![Copy action in the data points list](/images/dtm/data-points/asset-data-points-copy-action.png)
+
+1. Select an asset from the hierarchy on the **Assets** page and switch to the **Data points** tab in the asset details.
+2. Click the **Copy** icon in the row of the data point.
+   - If the data point has one value to copy, the value is copied to the clipboard directly.
+   - If the data point has several values to copy, the **Copy** dialog opens. Click **Copy** next to the value that you want to copy.
+
+A message, for example, "Device ID copied to clipboard.", confirms that the value was copied.
+
+The **Copy** dialog shows the data point below its header and lists each value with its name. In the following example, the dialog for the data point `c8y_Temperature` → `T` lists the **Series key** `c8y_Temperature#T` and the **Device ID** `67324267`:
+
+![Copy dialog with the values of a data point](/images/dtm/data-points/asset-data-points-copy-dialog.png)
+
+{{< c8y-admon-info>}}
+Only values that exist for the data point are listed. For example, a data point without a source device has no **Device ID**, so it offers only the **Series key**, which is copied directly.
+{{< /c8y-admon-info>}}
 
 ### To create linked data points {#to-create-linked-datapoints}
 
