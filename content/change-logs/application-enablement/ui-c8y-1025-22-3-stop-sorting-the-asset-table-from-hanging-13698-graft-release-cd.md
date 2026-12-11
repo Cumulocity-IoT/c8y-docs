@@ -1,6 +1,6 @@
 ---
 date: ""
-title: stop sorting the asset table from hanging (#13698) [GRAFT][release/cd] (#13822)
+title: Sorting the Asset table by computed columns no longer hangs
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
@@ -14,19 +14,6 @@ build_artifact:
 ticket: MTM-69086
 version: 1025.22.3
 ---
-# Backport
+In the Asset table widget, sorting by some computed columns, such as **Last measurement**, previously never finished if an asset had no measurement. The **Loading items...** spinner stayed on and the table did not respond. Now, the sort finishes and assets without a value are listed last.
 
-This will backport the following commits from `develop` to `release/cd`:
-- [fix(Web SDK): [MTM-69086] stop sorting the asset table from hanging
-(#13698)](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/13698)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-[MTM-69086]:
-https://cumulocity.atlassian.net/browse/MTM-69086?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ
-
-Co-authored-by: Paweł Rynarzewski <92171763+pawel-rynarzewski-c8y@users.noreply.github.com>
+The **Last measurement**, **Last device message**, and **Fieldbus item status** cells now load a single value, like the other computed columns. They update when the table is refreshed automatically or reloaded, and no longer update in real time.
