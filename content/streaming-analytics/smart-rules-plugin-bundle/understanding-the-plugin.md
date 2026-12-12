@@ -4,7 +4,7 @@ title: Understanding the smart rules (NEW) plugin
 layout: redirect
 ---
 
-### Analytics Builder workflow versus smart rules plugin {#analytics-builder-workflow-versus-smart-rules-plugin}
+### Analytics Builder workflow versus smart rules (NEW) plugin {#analytics-builder-workflow-versus-smart-rules-plugin}
 
 #### Standard Analytics Builder workflow {#standard-analytics-builder-workflow}
 In the standard Analytics Builder workflow, to deploy analytics instances, users must switch from their primary workflow to the Analytics Builder:
@@ -19,8 +19,32 @@ This process requires switching between applications and can be time-consuming w
 
 For detailed information about the instance editor workflow, refer to [Instance editor](/streaming-analytics/analytics-builder/#using-the-instance-editor).
 
-#### With smart rules plugin {#with-smart-rules-plugin}
-The smart rules plugin streamlines this process by enabling Analytics Builder model instance creation and deployment directly from device and group contexts, eliminating the need for switching to a different application.
+#### With the smart rules (NEW) plugin {#with-smart-rules-plugin}
+The smart rules (NEW) plugin lets you create, configure, and activate rules directly from the context of a device, group, or asset, without switching applications. You can create a rule directly from a prebuilt sample, without creating an Analytics Builder model.
+
+### Rule templates and rule instances {#rule-templates-and-rule-instances}
+
+A **rule template** defines the logic of a rule and the parameters that you configure. A **rule instance** is a rule that you create from a rule template for a specific device, group, or asset, with your own parameter values. In the plugin, a rule instance is shown as a rule.
+
+The plugin shows all rule templates in one list, sorted by name. Each rule template has an origin label:
+
+<table>
+<col style="width: 20%;">
+<col style="width: 80%;">
+<thead>
+<tr><th align="left">Origin</th><th align="left">Description</th></tr>
+</thead>
+<tbody>
+<tr><td align="left"><b>Official</b></td><td align="left">An Analytics Builder sample that {{< product-c8y-iot >}} provides as a rule template. It is managed by the system. You cannot edit or delete it, and it is not shown in the Analytics Builder model list.</td></tr>
+<tr><td align="left"><b>Custom</b></td><td align="left">A rule template that is created in your tenant. It is an Analytics Builder model with a template parameter with the value selection set to "From Context" and <b>Restrict to</b> set to the context types where the rule is available.</td></tr>
+</tbody>
+</table>
+
+![Add rule dialog with Official and Custom labels](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
+
+When {{< product-c8y-iot >}} updates a rule template with the **Official** label, existing rules keep their configuration and continue to run.
+
+Your administrator can restrict which samples are available, see [Restricting the available samples](#restricting-the-available-official-rule-templates).
 
 ### Understanding the smart rules interface {#understanding-the-smart-rules-interface}
 
@@ -28,30 +52,49 @@ A rule has the following fields and properties:
 
 |   Field              | Description           |
 |----------------------| ----------------------|
-| **Name**             | Automatically populated with the model name but can be customized for more descriptive names.<br>When creating multiple rules from the same model without changing the rule name, the plugin automatically appends #1, #2, #3, etc. to differentiate instances. Rules are sorted by instance name. |
+| **Name**             | The name of the rule. A name is mandatory. The name must be unique among the rules of the device, group, or asset.<br>The field is populated with the name of the rule template. When you create more than one rule from the same rule template without changing the name, the plugin appends #1, #2, #3, and so on. Rules are sorted by name. |
 | **Note**             | You can add a note for the rule.                                                                                                                                                                                                                                |
 | **Created**          | Shows the timestamp when the rule was created.                                                                                                                                                                                                               |
-| **Last Updated**     | Shows the timestamp when the rule was last updated.                                                                                                                                                                                                          |
-| **Model Name**       | Displays the name of the model associated with the rule. This field is read-only.                                                                                                                                        |
-| **Template parameters** | Template parameters configured as "From Context" are automatically populated based on your current device/group context.<br>Context-based parameters are read-only as they inherit values from the current context.<br>Non-context template parameters remain editable for user configuration. |
-| **Active/Inactive**  | Deploy the rule by toggling from inactive to active state.<br>Once the rule is deployed, all fields and properties become read-only unless the rule is undeployed.                                                        |
+| **Last updated**     | Shows the timestamp when the rule was last updated.                                                                                                                                                                                                          |
+| **Model name**       | Displays the name of the model associated with the rule. This field is read-only.                                                                                                                                        |
+| **Origin**           | The origin of the rule template, **Official** or **Custom**. This field is read-only. |
+| **Parameters**       | The parameters of the rule template.<br>The input source parameter takes its value from the current device, group, or asset context. You cannot change the context. For a group or an asset, you select the deployment target, see [Selecting the deployment target](#selecting-the-deployment-target).<br>You can edit all other parameters. |
+| **Active/Inactive**  | Switch the rule to **Active** to save and activate it.<br>While the rule is active, all fields and properties are read-only. To edit the rule, switch it to **Inactive**. |
+
+![Rule from a template in the smart rules (NEW) plugin](/images/streaming-analytics/smart-rules-plugin/rule-editor.png)
+
+### Selecting the deployment target {#selecting-the-deployment-target}
+
+The deployment target defines which objects a rule applies to. The plugin shows it in the **Input source** section of the rule, below the name of the input source parameter.
+
+When you create a rule in the context of an asset, you select the deployment target with radio buttons. For a device, a group, or a smart group, there is no choice, and the plugin shows the deployment target as text.
+
+|Context|Deployment target|Description|
+|:---|:---|:---|
+|Device|Device &lt;name&gt;|The rule applies to the device.|
+|Group|All devices of group &lt;name&gt;|The rule applies to all devices beneath the group, including the devices in its subgroups.|
+|[Smart group](/glossary/#smart-group)|All devices of smart group &lt;name&gt;|The rule applies to all devices in the smart group.|
+|Asset|All devices of asset &lt;name&gt;|The rule applies to all devices beneath the asset, including the devices of its child assets. This is the default.|
+|Asset|Asset &lt;name&gt;|The rule applies only to the asset itself, not to the devices beneath it.|
+
+To change the deployment target of an existing rule, switch the rule to **Inactive** first. While a rule is active, its deployment target is read-only.
+
+The following image shows the deployment target for an asset:
+
+![Deployment target for an asset](/images/streaming-analytics/smart-rules-plugin/deployment-target-asset.png)
 
 ### Integration with Analytics Builder instance editor {#integration-with-analytics-builder-instance-editor}
 
-The smart rules plugin maintains seamless bidirectional integration with the Analytics Builder instance editor.
+When you create a rule in the plugin from a rule template with the **Custom** label, the rule is also shown as an instance in the instance editor of the Analytics Builder model. You can edit or delete the rule there. To activate or deactivate all rules of the rule template in one step, see [Activating and deactivating all instances](/streaming-analytics/analytics-builder/#activating-and-deactivating-all-instances).
 
-Rules created in the Analytics Builder instance editor appear in the smart rules plugin only when the mode is set to **Production**. Non-production modes indicate the rule is under development or testing and not ready for deployment.
-
-Rules created through the smart rules plugin automatically appear in the corresponding model's instance editor. These rules can be edited, modified, or deleted from the instance editor.
-
-To prevent deployment of incomplete rules, the instance editor includes enhanced validation on the instance name. The instance name is required and must be unique within your tenant. The instance is available for deployment only after you provide a unique, non-empty instance name.
+In the instance editor, the instance name must be unique among the instances of the model. In the plugin, it must be unique among the rules of the device, group, or asset.
 
 {{< c8y-admon-info>}}
 This validation applies only to models configured with template parameters with the value selection set to "From Context".
 {{< /c8y-admon-info>}}
 
 - When the instance name is empty, a message **Set distinct instance name to select production mode** is displayed below the mode field.
-- If you enter a duplicate instance name, an error message **Instance name already exists** appears below the instance name field and prevents you from proceeding.
+- If you enter a duplicate instance name, an error message **Instance name already exists** appears below the instance name field. You cannot select **Production** mode or activate the instance until you change the name.
 
 ![Production mode validation](/images/streaming-analytics/smart-rules-plugin/production-mode-validation.png)
 

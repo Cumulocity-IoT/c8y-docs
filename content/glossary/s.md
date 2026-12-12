@@ -53,18 +53,47 @@ SmartREST is a lightweight, CSV-based [device protocol](#device-protocol) to exc
 Devices communicate dedicated MQTT topics with {{< product-c8y-iot >}}. Each row of CSV data begins with a message ID that corresponds to either a specific, pre-registered request template or an extensive suite of built-in templates.
 {{< /c8y-details >}}
 
+### Smart rules (NEW) instance {#smart-rule-new-instance}
+
+A smart rules (NEW) instance is a rule that you create with the smart rules (NEW) plugin from a [smart rules (NEW) template](#smart-rule-new-template) for a specific [device](#device), [group](#group), or [asset](#asset), with its own name and parameter values. An instance is either active or inactive.
+
+See also [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#rule-templates-and-rule-instances) in the documentation.
+
+{{< c8y-details title="Developer details" >}}
+A smart rules (NEW) instance is an Analytics Builder model instance in **Production** mode. In the inventory, it is stored as a managed object of type `c8y_TemplateInstance`.
+{{< /c8y-details >}}
+
+### Smart rules (NEW) template {#smart-rule-new-template}
+
+A smart rules (NEW) template is the basis from which you create a [smart rules (NEW) instance](#smart-rule-new-instance) in the **Add rule** dialog of the smart rules (NEW) plugin. The dialog labels each smart rules (NEW) template with its origin:
+
+- **Official**: A built-in rule template that is based on an [Analytics Builder](#analytics-builder) sample and is managed by the system. Administrators can restrict these with the [smart rules (NEW) sample allowlist](#smart-rules-new-sample-allowlist).
+- **Custom**: A template [model](#model) that is created in your tenant with Analytics Builder.
+
+See also [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#rule-templates-and-rule-instances) in the documentation.
+
 ### Smart rules {#smart-rules}
 
 With smart rules, you can analyze real-time data and perform actions based on predefined conditions without writing any code. For example, you can create a rule to send an email or generate an [alarm](#alarm) when a [measurement](#measurement) exceeds a specific threshold.
 
 The platform provides two versions of this feature:
-- Smart rules collection: Provides a fixed set of rule templates, configured using a simple wizard in the [Cockpit application](#cockpit-application).
-- Smart rules (NEW) plugin: Provides extendable and fully customizable rule templates. These are built using [Analytics Builder](#analytics-builder) and then made available as simple forms in any application (such as [Cockpit](#cockpit-application) and [Device Management](#device-management-application)).
+- Smart rules (NEW) plugin: Provides built-in [smart rules (NEW) templates](#smart-rule-new-template) that are based on [Analytics Builder](#analytics-builder) samples, and template models that you build with Analytics Builder. You create [instances](#smart-rule-new-instance) from them as simple forms in any application with the plugin (such as [Cockpit](#cockpit-application) and [Device Management](#device-management-application)).
+- Legacy smart rules (Smart rules collection): Provides a fixed set of rule templates, configured using a simple wizard in the [Cockpit application](#cockpit-application). Legacy smart rules are deprecated, and their removal is planned for H2 2027.
 
-See also [Smart rules collection](/cockpit/smart-rules-collection/) or [Smart rules (NEW) plugin](/cockpit/cockpit-smart-rules-plugin/) in the documentation.
+See also [Smart rules (NEW) plugin](/cockpit/cockpit-smart-rules-plugin/), [Smart rules (NEW) and legacy smart rules](/streaming-analytics/smart-rules-plugin/#new-and-legacy-smart-rules), or [Smart rules collection](/cockpit/smart-rules-collection/) in the documentation.
 
 {{< c8y-details title="Developer details" >}}
 Rules are configured by applications that have the smart rules (NEW) plugin installed such as Cockpit or Device Management. Smart rules are powered by the Apama engine for Smart rules (NEW) and the “smartrule” microservice for the previous generation of smart rules.
+{{< /c8y-details >}}
+
+### Smart rules (NEW) sample allowlist {#smart-rules-new-sample-allowlist}
+
+The smart rules (NEW) sample allowlist is a tenant option that restricts which [Analytics Builder](#analytics-builder) samples are available as built-in [smart rules (NEW) templates](#smart-rule-new-template) in the smart rules (NEW) plugin. It contains the English names of the samples. If the tenant option does not exist, all samples are available.
+
+See also [Restricting the available samples](/streaming-analytics/smart-rules-plugin/#restricting-the-available-official-rule-templates) in the documentation.
+
+{{< c8y-details title="Developer details" >}}
+The tenant option has the category `streaminganalytics` and the key `smartrules.samples.allowlist`. Its value is a JSON array of sample names, as a string.
 {{< /c8y-details >}}
 
 
