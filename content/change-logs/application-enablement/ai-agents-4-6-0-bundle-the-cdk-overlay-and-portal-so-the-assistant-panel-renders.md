@@ -14,17 +14,6 @@ build_artifact:
 ticket: MTM-69097
 version: 4.6.0
 ---
-The CDK's overlay imports its portal by a relative path, which module
-federation doesn't see. A host app that shares `@angular/cdk/overlay`
-but not `@angular/cdk/portal` gave the plugin the host's overlay. That
-overlay rejected the plugin's own ComponentPortal, so clicking the
-assistant button showed nothing.
+In some custom applications built with the Web SDK, clicking the AI assistant button opened an empty panel, and no error was shown. This happened when the application used the Angular CDK overlay but not the CDK portal. The assistant plugin now ships its own copy of both, so the panel opens in every application, whichever CDK parts the application uses.
 
-ai-plugins no longer takes the overlay and the portal from the host app,
-so both always come from the plugin's own copy. The rest of the CDK is
-still shared.
-
-This is a temporary workaround. The fix is in the devkit
-(Cumulocity-IoT/cumulocity-ui#13812): a host app built with it shares
-every CDK entry point. Once the host apps we support are built with it,
-the two entries can be shared again.
+If you can't update the plugin yet, import `PortalModule` from `@angular/cdk/portal` in your application.
