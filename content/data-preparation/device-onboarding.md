@@ -27,6 +27,10 @@ The external ID that triggered the creation is registered as an external identit
 Devices created automatically have fixed properties. To customize them, define `onDeviceCreate` in the rule. For details, see [Customizing device creation](#customizing-device-creation).
 {{< /c8y-admon-info >}}
 
+{{< c8y-admon-important >}}
+Every device external ID that a rule produces must contain the client ID of the message. If a rule takes the external ID only from the payload or the topic, any device that can publish to the rule's topic can create a device under any external ID, and can send data as another device. See [External IDs must contain the client ID](/data-preparation/smart-functions/#external-ids).
+{{< /c8y-admon-important >}}
+
 ### Customizing device creation {#customizing-device-creation}
 
 The `onDeviceCreate` function is an optional second smart function, in the same Javascript file as `onMessage`. When an output of `onMessage` names an external ID that does not exist, the platform invokes `onDeviceCreate` with the input message and the missing external ID. The platform then acts on the return value:
@@ -64,7 +68,7 @@ export function onDeviceCreate(inputMsg, externalId, context) {
     },
     ...(data.sensors || []).map((s) => ({
       cumulocityType: "device",
-      externalSource: [{ type: "c8y_Serial", externalId: s.id }],
+      externalSource: [{ type: "c8y_Serial", externalId: `${inputMsg.clientID}:${s.id}` }],
       payload: { name: s.name, type: "acme_sensor" },
       parentDevice: gateway
     }))
@@ -272,7 +276,7 @@ export function onDeviceCreate(inputMsg, externalId, context) {
     },
     ...(data.sensors || []).map((s) => ({
       cumulocityType: "device",
-      externalSource: [{ type: "c8y_Serial", externalId: s.id }],
+      externalSource: [{ type: "c8y_Serial", externalId: `${inputMsg.clientID}:${s.id}` }],
       payload: { name: s.name || s.id, type: "acme_sensor" },
       parentDevice: gateway
     }))

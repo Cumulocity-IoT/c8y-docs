@@ -46,6 +46,7 @@ The table lists the active and acknowledged alarms of the service with severity,
   * **Illegal field name** (`IllegalFieldName`)
   * **Conflicting data types** (`UnresolvableTypeConflict`)
   * **Multi-dimensional array not supported** (`MultiDimensionalArrayDetected`)
+  * **Required value missing** (`MissingRequiredValue`)
 
 * The service writes the rejected records to the `cdc_rejected.trash` table. The number of occurrences is the number of processing batches that contained the problem, not the number of rejected records.
 * Click **Acknowledge** to show that you are working on an alarm. The alarm stays in the list, marked **Acknowledged**.

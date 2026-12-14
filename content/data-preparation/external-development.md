@@ -126,8 +126,8 @@ Each item in `inputs` has the following fields:
 |-------|------|----------|-------------|
 | `payload` | string | Yes | Message payload. |
 | `payloadFormat` | string | Yes | Format of the `payload` field. One of `text`, `json`, or `base64`. |
-| `topic` | string | Yes | Topic string. |
-| `clientID` | string | Yes | Device client ID. |
+| `topic` | string | Yes | Topic string matching the `topicPattern` of the rule. |
+| `clientID` | string | Yes | Device client ID matching the `clientIDPattern` of the rule. |
 | `time` | string | Yes | ISO 8601 timestamp, for example `2026-01-01T12:00:00.000Z`. |
 
 Example *tests/temperature-reading.yaml*:
@@ -139,7 +139,7 @@ inputs:
         "temperature": 25.5
       }
     payloadFormat: json
-    topic: "devices/sensor01/data"
+    topic: "sensors/temperature/sensor01"
     clientID: "sensor01"
     time: "2026-01-01T12:00:00.000Z"
 
@@ -205,7 +205,7 @@ Each item in `links` has the following fields:
 | `child` | object | Yes | The child. Give a device with the `type` and `externalId` of one of its external IDs. Give an asset as an object with its `externalAssetId`, for example, `{ externalAssetId: north }`. |
 | `parent` | object or number | Yes | The parent. Give a device or an asset as for `child`. Give a group as its [`GroupPath`](/data-preparation/smart-functions/#group-path): its `path`, and its `rootAsset` if it has one. You can also give the zero-based index of the parent in `objects`. |
 
-In the following example, `onDeviceCreate` creates the site `north` as an asset in the existing region asset `east`, the group `Sensors` in the site, and the device `sensor01` in the group:
+In the following example, `onDeviceCreate` creates the site `north` as an asset in the existing region asset `east`, the group `Sensors` in the site, and the device `sensor01` in the group. The device has the client ID of the test input above, `sensor01`, as its external ID:
 
 ```yaml
 expectedDeviceCreation:

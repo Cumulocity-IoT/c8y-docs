@@ -34,14 +34,14 @@ This is configured globally in the {{< management-tenant >}}. Contact your Opera
 
 If activated globally, the support user can log in to all allowed subtenants as any user without restriction.
 
-If deactivated globally, support user access can still be enabled by a subtenant user with ADMIN permission for "Tenant" (ROLE_TENANT_ADMIN) or "Tenant management" (ROLE_TENANT_MANAGEMENT_ADMIN) if required. This is done by clicking **Enable support** in the **User** menu, see [User options and settings](/get-familiar-with-the-ui/user-settings). The support access is not restricted to the user who activated it but applies to all users of the tenant. This is necessary for tracing role/right issues.
+If deactivated globally, support user access can still be enabled by a subtenant user with ADMIN permission for "Tenant" (ROLE_TENANT_ADMIN) or "Tenant management" (ROLE_TENANT_MANAGEMENT_ADMIN) if required. This is done by clicking **Activate support access** in the **User** menu, see [User options and settings](/get-familiar-with-the-ui/user-settings). The support access is not restricted to the user who activated it but applies to all users of the tenant. This is necessary for tracing role/right issues.
 
-After a user has activated support access, the menu item changes to **Disable support**, so that the user can disable a pending support request which has been resolved actively before it expires.
+After a user has activated support access, the menu item changes to **Deactivate support access**, so that the user can deactivate a pending support request which has been resolved actively before it expires.
 
 {{< c8y-admon-info >}}
-If you don't see either the **Enable support** or **Disable support** button in the **User** menu, support user access has been activated globally. Contact [product support](/additional-resources/contacting-support/) or your Operations team for more details.
+If you don't see either the **Activate support access** or **Deactivate support access** button in the **User** menu, support user access has been activated globally. Contact [product support](/additional-resources/contacting-support/) or your Operations team for more details.
 
-Disabling support access disables *all* support requests for the tenant.
+Deactivating support access disables *all* support requests for the tenant.
 {{< /c8y-admon-info >}}
 
 The duration of the active support request can be globally configured in the {{< management-tenant >}} (default is 24 hours). Contact your Operations team on how to configure this setting according to your needs.

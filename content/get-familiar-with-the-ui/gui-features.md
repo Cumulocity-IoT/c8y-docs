@@ -32,7 +32,7 @@ The general structure common to all {{< product-c8y-iot >}} applications include
 <tbody>
 <tr>
 <td style="text-align:left"><b>Navigator</b></td>
-<td style="text-align:left">On the left you find the navigator. At the top of the navigator the name and logo of the application is displayed, indicating which application you are currently using. Below you find a list of entries leading to the various pages of the application. The entries are grouped into menus and menu items. You can collapse or expand menus in the navigator by clicking the menu name. Clicking the small arrow at the very left of the top bar hides/or unhides the navigator. Per default, it is visible.</td>
+<td style="text-align:left">On the left you find the navigator. At the top of the navigator the name and logo of the application is displayed, indicating which application you are currently using. Below you find a list of entries leading to the various pages of the application. The entries are grouped into menus and menu items. You can collapse or expand menus in the navigator by clicking the menu name. Clicking the small arrow at the very left of the top bar hides/or unhides the navigator. Per default, it is visible. You can also change the width of the navigator, see [Resizing the navigator](#resizing-the-navigator).</td>
 </tr>
 <tr>
 <td style="text-align:left"><b>Page</b></td>
@@ -44,7 +44,7 @@ The general structure common to all {{< product-c8y-iot >}} applications include
 </tr>
 <tr>
 <td style="text-align:left"><b>Top bar</b></td>
-<td style="text-align:left"><b>Page title</b><br> At the left of the top bar the title of the active page is displayed, if any. <br><br><b>Breadcrumbs</b><br> Below the title you find the breadcrumbs, that is, the hierarchical path the user has taken to reach the current page. For example: "Devices > All devices > Device 001 > Info". <br> <br><i class="dlt-c8y-icon-search icon-20"></i> <b>Search button</b><br> Clicking the <b>Search</b> button opens a search field to enter text for a full-text search. For details, see <a href="/get-familiar-with-the-ui/gui-features/#search-and-filter-functionality" class="no-ajaxy">Search and filter functionality</a>. Not always available. <br><br><i class="dlt-c8y-icon-app-switcher icon-20"></i> <b>Application Switcher button</b><br> Clicking the <b>Application Switcher</b> button opens the <a href="#application-switcher" class="no-ajaxy">application switcher</a> which allows you to quickly switch between applications. <br><br> <img src="/images/icons/user-icon.png" alt="User" style="max-width:100%"> <b>User button</b><br> Right from the Application Switcher button you find the <b>User</b> button with your username. Clicking it opens a context menu with commands related to your account settings. <br> <br>Other buttons/ information may be available in the top bar depending on the application and the page being displayed. </td>
+<td style="text-align:left"><b>Page title</b><br> At the left of the top bar the title of the active page is displayed, if any. <br><br><b>Breadcrumbs</b><br> Below the title you find the breadcrumbs, that is, the hierarchical path the user has taken to reach the current page. For example: "Devices > All devices > Device 001 > Info". <br> <br><i class="dlt-c8y-icon-search icon-20"></i> <b>Search button</b><br> Clicking the <b>Search</b> button opens a search field to enter text for a full-text search. For details, see <a href="/get-familiar-with-the-ui/gui-features/#search-and-filter-functionality" class="no-ajaxy">Search and filter functionality</a>. Not always available. <br><br><i class="dlt-c8y-icon-ai-sparkles icon-20"></i> <b>Assistant button</b><br> Clicking the <b>Assistant</b> button opens the <a href="/assistant/assistant-introduction/" class="no-ajaxy">Assistant</a>, a context-aware AI chat. Only available in applications that contain the Assistant plugin, and only if the <a href="/assistant/administering-the-assistant/#requirements" class="no-ajaxy">requirements</a> are met. <br><br><i class="dlt-c8y-icon-app-switcher icon-20"></i> <b>Application Switcher button</b><br> Clicking the <b>Application Switcher</b> button opens the <a href="#application-switcher" class="no-ajaxy">application switcher</a> which allows you to quickly switch between applications. <br><br> <img src="/images/icons/user-icon.png" alt="User" style="max-width:100%"> <b>User button</b><br> Right from the Application Switcher button you find the <b>User</b> button with your username. Clicking it opens a context menu with commands related to your account settings. <br> <br>Other buttons/ information may be available in the top bar depending on the application and the page being displayed. </td>
 </tr>
 <tr>
 <td style="text-align:left"><b>Top menu bar</b></td>
@@ -65,6 +65,22 @@ On smaller screens, the layout is slightly different. The navigator is hidden an
 {{< product-c8y-iot >}} applications provide tooltips when you hover over a particular screen element. When you use {{< product-c8y-iot >}} applications on touch devices, tooltips are shown when you touch a screen element for a longer time.
 {{< /c8y-admon-info >}}
 
+
+### Resizing the navigator {#resizing-the-navigator}
+
+If the names in the navigator are cut off, for example in large asset and device hierarchies, you can make the navigator wider.
+
+Drag the right edge of the navigator to the width you want. The navigator width can be between 200 pixels and half of the browser window width.
+
+To resize the navigator with the keyboard, move the focus to the resize handle at the right edge of the navigator, for example with the **Tab** key. Then use the left and right arrow keys to change the width in steps of 10 pixels. Press **Home** to set the minimum width and **End** to set the maximum width.
+
+To hide the navigator, drag its edge to less than 150 pixels. When you use the keyboard, the width stops at the minimum, so use the **Toggle navigation bar** button in the top bar to hide the navigator. To show it again, click this button, or drag from the left edge of the page below the top bar.
+
+The width is saved in your browser. It is not shared with other browsers or devices, and it is not part of your user settings.
+
+{{< c8y-admon-info >}}
+Resizing is not available on small screens.
+{{< /c8y-admon-info >}}
 
 ### Application switcher {#application-switcher}
 

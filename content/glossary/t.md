@@ -97,6 +97,17 @@ thin-edge.io exposes a local {{< product-c8y-iot >}} proxy endpoint to give devi
 {{< /c8y-details >}}
 
 
+### Tool {#tool}
+
+A tool is a function that an [AI agent](#ai-agent) calls, for example, to read data, to call an API, or to trigger an action. The model only requests a tool call. The [AI Agent Manager](#ai-agent-manager) runs the tool with the permissions of the user. [MCP](#mcp) servers provide the tools, and each agent defines for its tools whether a user approves a call before it runs.
+
+See also [Tools and MCP](/ai/tools-mcp/) in the documentation.
+
+{{< c8y-details title="Developer details" >}}
+The built-in MCP server `cumulocity-default` of the AI Agent Manager provides a fixed set of tools for the data of your tenant. The `codemode` tool of [AI Workbench](#ai-workbench) covers the complete API of a tenant.
+{{< /c8y-details >}}
+
+
 ### Topic {#topic}
 
 A topic is a channel for messages sent by one or more _publishers_ and received by one or more _subscribers_.
