@@ -102,6 +102,8 @@ The database query execution timeout applies to every individual database query 
 | Maximum number of Loriot devices that can be registered per deployment                                  | Soft |         - |     40000 |
 | Maximum number of Loriot devices that can be registered per tenant                                      | Soft |         - |     20000 |
 
+See also the [LWM2M service-level agreement](/service-terms/service-level/#lwm2m-sla).
+
 ### Cloud Remote Access {#cloud-remote-access}
 
 | Quota                                                                                                   | Type | Value     |
