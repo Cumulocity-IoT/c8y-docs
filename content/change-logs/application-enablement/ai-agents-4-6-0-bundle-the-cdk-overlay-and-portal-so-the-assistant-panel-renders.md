@@ -1,6 +1,6 @@
 ---
 date: ""
-title: bundle the CDK overlay and portal so the assistant panel renders in any app (#1021)
+title: The AI assistant panel no longer opens empty in some custom applications
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
