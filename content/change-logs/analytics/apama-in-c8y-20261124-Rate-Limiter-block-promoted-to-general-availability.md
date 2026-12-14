@@ -20,6 +20,8 @@ environment_availability:
     date: '2026-12-09'
   - label: jp.cumulocity.com
     date: '2026-12-09'
+  - label: us.cumulocity.com
+    date: '2026-12-14'
 ---
 
 The [Rate Limiter](/streaming-analytics/block-reference/#rate-limiter) block, previously released in [Public Preview](/change-logs/?component=.component-M5-cepIIS#apama-in-c8y-20260129-add-quash-messages-block-in-public-preview), is now Generally Available (GA).
