@@ -124,8 +124,6 @@ Your administrator defines which values can be copied, for example, **Series key
    - If the data point has one value to copy, the value is copied to the clipboard directly.
    - If the data point has several values to copy, the **Copy** dialog opens. Click **Copy** next to the value that you want to copy.
 
-A message, for example, "Device ID copied to clipboard.", confirms that the value was copied.
-
 The **Copy** dialog shows the data point below its header and lists each value with its name. In the following example, the dialog for the data point `c8y_Temperature` → `T` lists the **Series key** `c8y_Temperature#T` and the **Device ID** `67324267`:
 
 ![Copy dialog with the values of a data point](/images/dtm/data-points/asset-data-points-copy-dialog.png)
