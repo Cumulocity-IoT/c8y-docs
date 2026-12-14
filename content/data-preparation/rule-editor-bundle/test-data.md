@@ -125,17 +125,9 @@ The test does not create anything in the platform. Each test starts as though no
 
 ##### Objects with several parents {#created-objects-several-parents}
 
-An object with several parents is shown under each of them, with a **has 2 parents** tag. A note above the tree says how many such objects there are. The line at the top counts each object once, so the tree can show more rows than objects.
+An object with several parents is shown under each of them, with a **has &lt;n&gt; parents** tag. A note above the tree says how many such objects there are. The line at the top counts each object once, so the tree can show more rows than objects.
 
 For example, a device `sensor-1` in two groups, `line1` and `line2`, is three objects but four rows:
-
-```text
-onDeviceCreate would create 3 objects
-├── line1 (group)
-│   └── sensor-1 (device)    has 2 parents
-└── line2 (group)
-    └── sensor-1 (device)    has 2 parents
-```
 
 ![The tree of objects that onDeviceCreate would create, with one device under two groups](/images/data-preparation/device-creation-tree.png)
 
