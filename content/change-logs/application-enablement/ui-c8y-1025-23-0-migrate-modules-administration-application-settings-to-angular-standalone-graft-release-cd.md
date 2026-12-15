@@ -1,6 +1,6 @@
 ---
 date: ""
-title: migrate modules/administration-applicationSettings to Angular standalone [GRAFT][release/cd] (#13813)
+title: Application settings page in Administration migrated to Angular
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
