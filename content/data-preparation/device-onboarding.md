@@ -94,7 +94,7 @@ If several rules produce outputs for the same missing external ID, a rule with `
 
 The platform creates the devices and assets from all calls for one message together, with their external IDs. Then it finds or creates the groups, so a group can start in an asset that the same call creates. Then it links the objects to their parents. Messages from other devices on the same transport wait until the creation is complete, so the more objects a call returns, the longer they wait.
 
-If an object that `onDeviceCreate` returns has an external ID that already exists, the platform uses the existing object and does not create it again. It registers any other external IDs of the object for the existing object. If two calls for one message return the same object with an external ID, the platform creates it once. The object must have the same kind and the same external IDs in both calls, otherwise the platform rejects the later result.
+If an object that `onDeviceCreate` returns has an external ID that already exists, the platform uses the existing object and does not create it again. It registers any other external IDs of the object for the existing object, but does not change or add to its parents, even if the object names new ones. New objects can still name the existing object as their parent. If two calls for one message return the same object with an external ID, the platform creates it once. The object must have the same kind and the same external IDs in both calls, otherwise the platform rejects the later result.
 
 A parent must be one of the following:
 
