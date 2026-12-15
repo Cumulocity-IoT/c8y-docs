@@ -58,7 +58,7 @@ A rule has the following fields and properties:
 | **Last updated**     | Shows the timestamp when the rule was last updated.                                                                                                                                                                                                          |
 | **Model name**       | Displays the name of the model associated with the rule. This field is read-only.                                                                                                                                        |
 | **Origin**           | The origin of the rule template, **Official** or **Custom**. This field is read-only. |
-| **Parameters**       | The parameters of the rule template.<br>The input source parameter takes its value from the current device, group, or asset context. You cannot change the context. For a group or an asset, you select the deployment target, see [Selecting the deployment target](#selecting-the-deployment-target).<br>You can edit all other parameters. |
+| **Parameters**       | The parameters of the rule template.<br>The input source parameter takes its value from the current device, group, or asset context. You cannot change the context. For an asset, you select the deployment target, see [Selecting the deployment target](#selecting-the-deployment-target).<br>You can edit all other parameters. |
 | **Active/Inactive**  | Switch the rule to **Active** to save and activate it.<br>While the rule is active, all fields and properties are read-only. To edit the rule, switch it to **Inactive**. |
 
 ![Rule from a template in the smart rules (NEW) plugin](/images/streaming-analytics/smart-rules-plugin/rule-editor.png)

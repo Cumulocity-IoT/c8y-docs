@@ -51,7 +51,7 @@ Users with the **CEP management** permission with the ADMIN level can also creat
 
 ### Creating your first smart rule {#creating-your-first-smart-rule}
 
-This section shows you how to create a rule from a prebuilt Analytics Builder sample. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
+This section shows you how to create a rule from the prebuilt Analytics Builder sample "On measurement explicit threshold create alarm". The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
 
 At least one device must be registered in {{< product-c8y-iot >}}. Preferably, this device already sends measurements to {{< product-c8y-iot >}}.
 
@@ -61,24 +61,27 @@ At least one device must be registered in {{< product-c8y-iot >}}. Preferably, t
 2. Click the **Smart rules** tab with the **New** label.
    ![Smart rules tab](/images/streaming-analytics/smart-rules-plugin/empty-smart-rule.png)
 3. Click **Add rule**.
+
    The **Add rule** dialog lists the rule templates that apply to the current context. Each rule template shows an **Official** or **Custom** label. To find a rule template, enter a part of its name, description, or tag in the search field.
+
    ![Add rule dialog with Official and Custom labels](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
 4. Select the rule template "On measurement explicit threshold create alarm" and click **OK**.
+
    The plugin creates the rule immediately as an inactive rule with a default name, and opens it. **Cancel** discards your unsaved changes, but does not remove the rule. If you do not want to keep the rule, click **Delete**.
 5. Configure the rule:
    - At the top of the rule, click the default name and enter a name for the rule. A name is mandatory. It must be unique among the rules of the device, group, or asset.
    - Optionally, add a note.
    - The **Device or group of devices** parameter takes its value from the current context. You cannot change it.
    - In **Input fragment and series**, enter the fragment and series of the measurement that the rule monitors, for example, `c8y_Temperature.T`.
-   - In **Threshold lower range** and **Threshold upper range**, enter the range of values for which the rule creates an alarm.
    - Optionally, change **Alarm type** and **Alarm text**.
+   - In **Threshold lower range** and **Threshold upper range**, enter the range of values for which the rule creates an alarm.
 6. Click **Save** to save the rule. To save and activate the rule at the same time, switch the rule to **Active**.
 
-The rule is shown in the list of rules with its status (**Active** or **Inactive**). While the rule is active, it creates an alarm when a measurement value enters the threshold range, and clears the alarm when a value leaves the range.
+The rule is shown in the list of rules. An active rule is shown with the **ACTIVE** tag. While the rule is active, it creates an alarm when a measurement value enters the threshold range, and clears the alarm when a value leaves the range.
 
 ![Smart rules list](/images/streaming-analytics/smart-rules-plugin/smart-rules-list.png)
 
-You can create rules from groups and assets in the same way. For a group or an asset, you also select the deployment target, see [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
+You can create rules from groups and assets in the same way. For an asset, you also select the deployment target, see [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
 
 #### Creating your own rule templates {#creating-your-own-rule-templates}
 
