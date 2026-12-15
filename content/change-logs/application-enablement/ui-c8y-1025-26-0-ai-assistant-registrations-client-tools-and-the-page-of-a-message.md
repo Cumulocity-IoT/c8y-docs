@@ -1,6 +1,7 @@
 ---
 date: ""
-title: AI assistant registrations, client tools and the page of a message (#13571) [GRAFT][release/cd] (#13851)
+title: Client tools for the Assistant chat
+
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -14,20 +15,10 @@ build_artifact:
 ticket: MTM-67959
 version: 1025.26.0
 ---
-Components and routes can now give the AI assistant client tools. The agent
-calls them, the browser runs them, and the result goes back to the model.
-Before this, the assistant could act on the page only through the
-trigger-ui-action server tool.
+Components and routes can now give the AI assistant client tools. The agent calls a client tool, the browser runs it, and the result goes back to the model. Before, the assistant could act on the page only through the `trigger-ui-action` server tool.
 
-- New ai/assistant entry point: AssistantService.register() and
-  hookAssistant() for apps and routes. Every app gets app__navigate,
-  app__reload, app__listApps and app__switchApp.
-- agent-chat: new clientTools input. Approval follows the tool's
-  annotations, and its approval setting overrides them.
-- A tool can declare a preview component, and the approval card shows it.
-- Next to Deny, the user can suggest a change. The call is denied with a
-  ToolApprovalDecision.reason telling the agent what to change.
-- chat__askUser asks the user a multiple-choice question, and the answer
-  becomes the tool result.
-- pageReference shows the page each message was typed on, and sends the
-  agent a [PAGE] line when the page changes.
+- The new `@c8y/ngx-components/ai/assistant` entry point provides `AssistantService`. It opens the assistant panel and hands it the tools registered with `AssistantRegistryService.register()` or `hookAssistant()`. Every application now gets the `app__navigate`, `app__reload`, `app__listApps`, and `app__switchApp` tools.
+- The `agent-chat` component has a new `clientTools` input. The tool's annotations decide whether a call needs the user's approval. An `approval` set for the tool in the agent definition overrides them.
+- A client tool can declare a preview component, which the approval card shows. On a call with a preview, the user can select **Suggest a change** next to **Deny**. The call is denied, and the agent receives a `ToolApprovalDecision.reason` that tells it what to change.
+- With the new `askUser` input, the agent can use the `chat__askUser` tool to ask the user a multiple-choice question. The answer becomes the tool result. It is off by default.
+- With `pageReference: 'enabled'` in the chat configuration, each user message stores the page it was typed on and shows it as a link. The agent receives a `[PAGE]` line whenever the page changes. It is off by default.
