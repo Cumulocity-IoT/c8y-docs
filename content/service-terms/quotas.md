@@ -125,7 +125,7 @@ See also the [Cloud Remote Access service-level agreement](/service-terms/servic
 | Conversation retention                                                             | Hard |          365 days |
 | Agents per tenant                                                                  | Soft |              1000 |
 | MCP servers per tenant                                                             | Soft |                20 |
-| Tools per MCP server                                                               | Soft |                40 |
+| Tools per MCP server                                                               | Soft |               100 |
 | Concurrent agent runs per tenant                                                   | Soft |               100 |
 
 #### AI Workbench
