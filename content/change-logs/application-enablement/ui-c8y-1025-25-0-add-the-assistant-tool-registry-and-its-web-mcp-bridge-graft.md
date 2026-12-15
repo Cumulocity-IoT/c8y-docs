@@ -14,19 +14,10 @@ build_artifact:
 ticket: MTM-67959
 version: 1025.25.0
 ---
-Components and routes need one place to offer tools to the AI assistant,
-and browser agents should get the same tools through WebMCP. Keeping the
-two apart means WebMCP can be turned off or replaced without touching the
-assistant.
+Components and routes can now offer tools to the AI assistant from one central place. Browser agents, such as a browser's built-in agent, can call the same tools through WebMCP.
 
-- assistant-registry: AssistantRegistryService registers tools for the
-  lifetime of an owner, builds id__name tools plus getContext, applies
-  roles and rejects invalid or duplicate names; hookAssistant() for apps
-  and routes
-- webmcp: modelContext() with a stand-in for browsers without WebMCP, and
-  WebMcpService to publish tools for the lifetime of an owner
-- browser-agent-access: provideBrowserAgentAccess() publishes the
-  assistant tools on WebMCP and offers external WebMCP tools to the
-  assistant, wrapping errors as { error }
-- ApplicationOptions: disableBrowserAgentAccess turns the bridge off; the
-  assistant keeps the tools of its own registrations
+- `AssistantRegistryService` registers the tools of an owner, such as a component or a route, for as long as the owner exists. Each tool is named `<id>__<name>`. A registration with a `getContext` callback also gets a `<id>__getContext` tool. The service applies the roles a tool requires and rejects invalid or duplicate names. To register tools from an application or a route without a component, use `hookAssistant()`.
+- `provideBrowserAgentAccess()` publishes the assistant tools on WebMCP. It also offers the assistant the WebMCP tools that other code on the page published. If a tool throws when a browser agent calls it, the agent receives `{ error: message }`. Cockpit, Device management and Administration already include it. To give browser agents access in your own application, add it to the application's root providers.
+- To turn the WebMCP bridge off, set `disableBrowserAgentAccess` in the application options. The assistant keeps the tools of its own registrations.
+
+WebMCP is a draft, not a standard, so the WebMCP APIs are experimental and can change in a minor release.
