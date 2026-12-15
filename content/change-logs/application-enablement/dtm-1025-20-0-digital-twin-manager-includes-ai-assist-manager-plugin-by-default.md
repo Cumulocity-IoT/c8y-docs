@@ -1,5 +1,5 @@
 ---
-date: ""
+date: "2026-12-09"
 title: "Digital Twin Manager includes AI Assist Manager plugin by default"
 product_area: "Application enablement & solutions"
 change_type:
@@ -19,5 +19,3 @@ out of the box, eliminating the need for manual setup. Previously,
 tenant administrators had to add the plugin to the Digital Twin Manager
 application manually after installation. With this change, the plugin is
 automatically available when you access Digital Twin Manager.
-
-Co-authored-by: Dimpu prasad K T <113900116+dimpuprasad@users.noreply.github.com>
