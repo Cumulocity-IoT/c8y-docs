@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Fix asset properties list in single-select mode causing the selection to lose the click
+title: Configuring computed properties in single-select mode no longer opens duplicate modal windows
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
@@ -14,9 +14,4 @@ build_artifact:
 ticket: MTM-69163
 version: 1023.14.249
 ---
-https://cumulocity.atlassian.net/jira/browse/MTM-69163 for more info...
-
-This PR is a partial backport which fixes the listed issue... Original
-PR is from march and there are many other fixes between then and now...
-
-Orinigal PR: https://github.com/Cumulocity-IoT/cumulocity-ui/pull/11519
+When using the asset property selector in single-select mode, selecting a computed property with configuration opened the configuration modal twice instead of once, creating a confusing user experience. The configuration modal now opens only once, as expected. This fix ensures that configuring computed properties in single-select mode works smoothly without duplicate modal windows.
