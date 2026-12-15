@@ -1,6 +1,6 @@
 ---
 date: ""
-title: "Fixed incorrect and outdated examples in the OpenAPI doc"
+title: "Fixed incorrect and outdated examples in the OpenAPI documentation"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-VSkj2iV9m"
