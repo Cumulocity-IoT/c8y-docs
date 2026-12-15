@@ -11,7 +11,7 @@ layout: redirect
 - **Smart rules (NEW)** are rules that you create with the smart rules (NEW) plugin from prebuilt Analytics Builder samples or from your own Analytics Builder models. They run in Streaming Analytics.
 - **Legacy smart rules** are the rules that you create with the smart rules builder in applications such as Cockpit and Device Management, from the [Smart rules collection](/cockpit/smart-rules-collection/). They use the Smartrule microservice.
 
-Legacy smart rules are deprecated. Use smart rules (NEW) for all new rules.
+Legacy smart rules are deprecated and will be removed in a future release. Use smart rules (NEW) for all new rules.
 
 Smart rules (NEW) have the following advantages:
 
