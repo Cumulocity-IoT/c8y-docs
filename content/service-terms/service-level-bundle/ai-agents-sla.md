@@ -66,17 +66,7 @@ Customer acknowledges the following limitations and constraints in using the Ser
 
 ### Service availability {#ai-service-availability}
 
-{{< company-c8y >}} is committed to providing reliable service. The service availability targets for the Services are as follows:
-
-| Deployment type                                 | Availability |
-| ----------------------------------------------- | ------------ |
-| Starter (Shared Cloud)                          | 95.00%       |
-| Shared Cloud                                    | 99.00%       |
-| Standard Dedicated Environment                  | 99.00%       |
-| Advanced Dedicated Environment                  | 99.90%       |
-| Advanced Dedicated Environment - Non-production | 95.00%       |
-
-Service availability is calculated as outlined in the [platform's service availability section](/service-terms/service-level/#service-availability). Service availability of the Services is reported for information purposes and is not subject to service credits.
+{{< company-c8y >}} is committed to providing reliable service. The service availability targets for the Services and the calculation of service availability follow the [platform's service availability section](/service-terms/service-level/#service-availability). Service availability of the Services is reported for information purposes and is not subject to service credits.
 
 ### Support and maintenance {#ai-support-and-maintenance}
 
