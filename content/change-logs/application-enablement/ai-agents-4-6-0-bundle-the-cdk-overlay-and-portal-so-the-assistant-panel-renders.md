@@ -1,6 +1,6 @@
 ---
 date: ""
-title: The AI assistant panel no longer opens empty in some custom applications
+title: The Assistant panel no longer opens empty in some custom applications
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
@@ -14,4 +14,4 @@ build_artifact:
 ticket: MTM-69097
 version: 4.6.0
 ---
-In some non-hybrid custom applications, clicking the Assistant button opened an empty panel. The panel now opens in every application.
+In some non-hybrid custom applications, clicking the Assistant button opened an empty panel. This issue has been fixed. The panel now opens correctly in every application.
