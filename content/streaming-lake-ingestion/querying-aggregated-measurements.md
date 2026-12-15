@@ -148,7 +148,9 @@ The values in this section are default values. Your operator sets the wait time 
 
 ### Example queries {#example-queries}
 
-The following queries use the Dremio SQL dialect and the `c8y_Battery` table from [Measurements](/streaming-lake-ingestion/understanding-the-lakehouse/#measurements). They refer to tables by namespace and table name only. For other query engines, see [Querying the lakehouse](/streaming-lake-ingestion/querying-the-lakehouse/). In Dremio SQL, `count`, `sum`, `min`, `max`, `first`, and `last` are reserved words. Put all value names in double quotes.
+The following queries use Spark SQL and the `c8y_Battery` table from [Measurements](/streaming-lake-ingestion/understanding-the-lakehouse/#measurements). They refer to tables by namespace and table name only. Add the name of your catalog as a prefix, or set the catalog as the default with `USE`. Spark shows timestamps in the time zone of the session. To see the bucket times in UTC, set `spark.sql.session.timeZone` to `UTC`.
+
+Other query engines sometimes need small changes, such as quotes around value names like `count` or `first`, or another function to unroll a list. For details, see [Querying the lakehouse](/streaming-lake-ingestion/querying-the-lakehouse/).
 
 #### Hourly mean per device {#example-hourly-mean}
 
@@ -156,13 +158,13 @@ To get the mean voltage of each hour of a day for one device, query the hourly t
 
 ```sql
 SELECT h.bucket_start,
-       h.voltage."sum" / h.voltage."count" AS mean_voltage,
-       h.voltage."unit" AS unit
+       h.voltage.sum / h.voltage.count AS mean_voltage,
+       h.voltage.unit AS unit
 FROM cdc_measurement_hourly.c8y_Battery h
 WHERE h.source = '47635'
-  AND h.bucket_start >= '2026-04-02 00:00:00'
-  AND h.bucket_start < '2026-04-03 00:00:00'
-  AND h.voltage."count" > 0
+  AND h.bucket_start >= TIMESTAMP '2026-04-02 00:00:00 UTC'
+  AND h.bucket_start < TIMESTAMP '2026-04-03 00:00:00 UTC'
+  AND h.voltage.count > 0
 ORDER BY h.bucket_start
 ```
 
@@ -172,12 +174,12 @@ To get the lowest and the highest voltage of each day of a month, and when they 
 
 ```sql
 SELECT d.source, d.bucket_start,
-       d.voltage."min" AS min_voltage, d.voltage."min_time" AS min_time,
-       d.voltage."max" AS max_voltage, d.voltage."max_time" AS max_time
+       d.voltage.min AS min_voltage, d.voltage.min_time AS min_time,
+       d.voltage.max AS max_voltage, d.voltage.max_time AS max_time
 FROM cdc_measurement_daily.c8y_Battery d
-WHERE d.bucket_start >= '2026-04-01 00:00:00'
-  AND d.bucket_start < '2026-05-01 00:00:00'
-  AND d.voltage."count" > 0
+WHERE d.bucket_start >= TIMESTAMP '2026-04-01 00:00:00 UTC'
+  AND d.bucket_start < TIMESTAMP '2026-05-01 00:00:00 UTC'
+  AND d.voltage.count > 0
 ORDER BY d.source, d.bucket_start
 ```
 
@@ -188,13 +190,13 @@ To get the mean and the standard deviation of the voltage of each device over a 
 ```sql
 WITH hours AS (
   SELECT h.source,
-         h.voltage."count" AS n,
-         CAST(h.voltage."sum" AS DOUBLE) AS total,
-         h.voltage."m2" AS m2
+         h.voltage.count AS n,
+         CAST(h.voltage.sum AS DOUBLE) AS total,
+         h.voltage.m2 AS m2
   FROM cdc_measurement_hourly.c8y_Battery h
-  WHERE h.bucket_start >= '2026-04-06 00:00:00'
-    AND h.bucket_start < '2026-04-13 00:00:00'
-    AND h.voltage."count" > 0
+  WHERE h.bucket_start >= TIMESTAMP '2026-04-06 00:00:00 UTC'
+    AND h.bucket_start < TIMESTAMP '2026-04-13 00:00:00 UTC'
+    AND h.voltage.count > 0
 ),
 devices AS (
   SELECT source, SUM(n) AS n, SUM(total) / SUM(n) AS mean
@@ -216,32 +218,32 @@ To get the last aggregated voltage of each device, select the row with the lates
 SELECT source, last_voltage, last_time
 FROM (
   SELECT h.source,
-         h.voltage."last" AS last_voltage,
-         h.voltage."last_time" AS last_time,
-         ROW_NUMBER() OVER (PARTITION BY h.source ORDER BY h.voltage."last_time" DESC) AS rn
+         h.voltage.last AS last_voltage,
+         h.voltage.last_time AS last_time,
+         ROW_NUMBER() OVER (PARTITION BY h.source ORDER BY h.voltage.last_time DESC) AS rn
   FROM cdc_measurement_hourly.c8y_Battery h
-  WHERE h.bucket_start >= '2026-04-01 00:00:00'
+  WHERE h.bucket_start >= TIMESTAMP '2026-04-01 00:00:00 UTC'
     AND h.voltage IS NOT NULL
-)
+) t
 WHERE rn = 1
 ```
 
 #### Held time and time-weighted mean per day {#example-held-time}
 
-To get the held time, the share of held time, and the time-weighted mean of each day, unroll the `bins` list with `FLATTEN`:
+To get the held time, the share of held time, and the time-weighted mean of each day, unroll the `bins` list with `explode`:
 
 ```sql
 SELECT f.source, f.bucket_start,
-       SUM(f.bin."s") AS held_seconds,
-       SUM(f.bin."s") * 100.0 / 86400 AS held_percent,
-       f.tw_sum / SUM(f.bin."s") AS time_weighted_mean
+       SUM(f.bin.s) AS held_seconds,
+       SUM(f.bin.s) * 100.0 / 86400 AS held_percent,
+       f.tw_sum / NULLIF(SUM(f.bin.s), 0) AS time_weighted_mean
 FROM (
   SELECT d.source, d.bucket_start,
-         d.voltage."tw_sum" AS tw_sum,
-         FLATTEN(d.voltage."bins") AS bin
+         d.voltage.tw_sum AS tw_sum,
+         explode(d.voltage.bins) AS bin
   FROM cdc_measurement_daily.c8y_Battery d
-  WHERE d.bucket_start >= '2026-04-01 00:00:00'
-    AND d.bucket_start < '2026-05-01 00:00:00'
+  WHERE d.bucket_start >= TIMESTAMP '2026-04-01 00:00:00 UTC'
+    AND d.bucket_start < TIMESTAMP '2026-05-01 00:00:00 UTC'
 ) f
 GROUP BY f.source, f.bucket_start, f.tw_sum
 ORDER BY f.source, f.bucket_start
