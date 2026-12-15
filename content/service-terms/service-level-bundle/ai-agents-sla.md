@@ -50,7 +50,7 @@ Customer acknowledges the following Customer responsibilities. For details, see 
 * **Inputs and contextual data**: Customer warrants that it holds all necessary rights, licenses, and permissions for the inputs and contextual data that Customer provides to agents, including prompts, variables, and tool results. Customer is responsible for third-party claims arising from unauthorized use of these inputs.
 * **Personal data**: Customer ensures that inputs and contextual data provided to agents do not contain personal data as defined in Art. 4 GDPR.
 * **Permitted use**: Customer does not use the Services for practices prohibited under Article 5 of the EU AI Act or for high-risk use cases as defined under Article 6 of the EU AI Act, unless the parties agree otherwise in a separate written agreement. The Services are intended for minimal-risk or limited-risk use cases only.
-* **External MCP clients**: If Customer connects an MCP client outside of {{< product-c8y-iot >}} to AI Workbench, the LLM and the configuration of that client are Customer's responsibility. The AI agent availability switch does not block such clients. To prevent direct access, Customer unsubscribes the tenant from the AI Workbench microservice.
+* **External MCP clients**: If Customer connects an MCP client outside of {{< product-c8y-iot >}} to AI Workbench, the LLM and the configuration of that client are Customer's responsibility. The AI agent availability switch does not block such clients. To prevent direct access, Customer disables the user that the client uses to connect.
 
 ### Limitations and constraints {#ai-limitations-and-constraints}
 
