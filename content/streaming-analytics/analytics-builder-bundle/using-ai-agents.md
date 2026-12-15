@@ -135,7 +135,7 @@ The block uses the following codes:
 | `INVALID_REPLY` | The reply of an object agent is not an object. |
 | `NO_RESPONSE` | The AI Agent Manager did not send an HTTP reply, for example, because the connection was refused. |
 | `TIMED_OUT` | The call did not finish within the time limit. See [Controlling the number of calls](#ai-agents-controlling-calls). |
-| `TOOL_APPROVAL_REQUIRED` | The agent kept asking for approval of a tool. See [Tools and approval](#ai-agents-tools-and-approval). |
+| `TOOL_APPROVAL_REQUIRED` | A text agent kept asking for approval of a tool, or an object agent called a tool that requires approval. See [Tools and approval](#ai-agents-tools-and-approval). |
 
 The following failures come out of the **Error** output:
 
@@ -192,12 +192,20 @@ To limit the number of calls further, put a [Rate Limiter](/streaming-analytics/
 
 An agent can use tools, for example, to read alarms or measurements from {{< product-c8y-iot >}}. The tools run with the permissions of the service user of the Streaming Analytics microservice (Apama-ctrl), not with your permissions and not with the permissions of the user who created the model. See [Modifying microservice permissions and resource usage](/streaming-analytics/analytics-customization/#microservice-permissions). Everyone who can create a model can therefore read data with these permissions through the tools of an agent, and change data if the agent has tools that change data. Assign only the tools that the model needs.
 
-A tool can require approval of a person before it runs. See [Requiring user approval](/ai/tools-mcp/#user-approval). A model runs without a person, so the AI Agent Prompt block handles an approval request as follows:
+A tool can require approval of a person before it runs. See [Requiring user approval](/ai/tools-mcp/#user-approval). A model runs without a person, so nobody can approve the tool. What happens depends on the type of the agent.
+
+For a text agent, the AI Agent Prompt block handles an approval request as follows:
 
 - The block denies the request automatically.
 - The agent continues without the tool and can explain the denial in its reply, which goes to the **Result** output.
 - If the agent asks for approval again, the block denies again, up to three times for each call. If the agent still asks after the third denial, the call ends with the error `TOOL_APPROVAL_REQUIRED`.
 - The block writes a warning to the log for each denied tool, at most once every 10 minutes for each tool.
+
+For an object agent, a tool cannot be denied so that the agent continues without it:
+
+- When the agent calls a tool that requires approval, the call ends at once with the error `TOOL_APPROVAL_REQUIRED` and HTTP status 409. Nothing goes to the **Result** output.
+- The `message` of the error names the tools. The block writes a warning to the log for each failed call.
+- When you activate the model, the block writes a warning to the log that lists the tools of the agent that require approval. The model still activates, because a call only fails if the agent calls one of these tools.
 
 To let a tool run without a person, open the agent in the AI Agent Manager, go to the **Tools** tab, and set **User approval** of the tool to **Never**. See [Setting user approval for a tool](/ai/tools-mcp/#setting-user-approval).
 
