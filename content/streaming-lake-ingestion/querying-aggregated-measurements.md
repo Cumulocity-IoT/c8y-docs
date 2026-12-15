@@ -15,6 +15,10 @@ The Lake Analytics service aggregates your measurements into hourly and daily ta
 
 The aggregate tables are in the same catalog as the other tables of your lakehouse. You use the same credentials and the same Apache Iceberg clients. For details, see [Connecting to the lakehouse](/streaming-lake-ingestion/connecting-to-the-lakehouse/).
 
+{{< c8y-admon-info >}}
+The aggregate tables are part of a preview. Preview releases change the columns when necessary. The release notes announce each change. After a change, the service rebuilds the tables from the measurement tables.
+{{< /c8y-admon-info >}}
+
 ### Aggregate tables {#aggregate-tables}
 
 For each measurement table, the service creates two aggregate tables:
