@@ -1,6 +1,6 @@
 ---
 date: ""
-title: add the assistant tool registry and its WebMCP bridge [GRAFT][release/cd] (#13848)
+title: Add Assistant tool registry and WebMCP bridge
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
