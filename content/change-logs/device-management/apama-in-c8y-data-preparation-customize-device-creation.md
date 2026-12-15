@@ -24,6 +24,8 @@ The function can set the name, type, owner, fragments, and additional external I
 
 When you run tests in the rule editor, the output shows the devices, assets, and groups that `onDeviceCreate` would create for each test.
 
+To turn off device creation for a rule, add an `onDeviceCreate` function that returns an empty array. The rule then only sends data for devices that already exist, and drops messages for devices that do not.
+
 Rules without `onDeviceCreate` create devices as before.
 
 For details, see [Device onboarding](/data-preparation/device-onboarding/).

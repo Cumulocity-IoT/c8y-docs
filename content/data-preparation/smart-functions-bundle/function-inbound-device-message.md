@@ -88,7 +88,7 @@ The client ID identifies a device only if the transport binds the client ID to t
 
 If a returned object specifies an `externalSource` that does not match an existing device, the platform creates the device before it sends the object. A smart function that builds the external ID only from the payload or the topic therefore allows any device that can publish to the topic of the rule to create devices under any external ID. See [External IDs must contain the client ID](#external-ids).
 
-If the rule defines `onDeviceCreate`, that function decides what the platform creates, or whether it creates nothing and drops the object. If not defined, the platform creates a device with a default configuration. For details, see [Device creation](#function-device-create) and [Device onboarding](/data-preparation/device-onboarding/).
+If the rule defines `onDeviceCreate`, that function decides what the platform creates, or whether it creates nothing and drops the object. If not defined, the platform creates a device with a default configuration. To stop the rule from creating devices, define an `onDeviceCreate` function that returns an empty array (`[]`). The platform then drops each object whose `externalSource` does not match an existing device. See [Turn off automatic creation](/data-preparation/device-onboarding/#turn-off-automatic-creation). For details, see [Device creation](#function-device-create) and [Device onboarding](/data-preparation/device-onboarding/).
 
 ### Behavior notes {#behavior-notes}
 

@@ -100,7 +100,7 @@ The platform executes your smart function against every test input. The outputs 
 The **Outputs** section displays the results for each test after a test run. Each test produces its own output, so you can review results individually. The output includes:
 
 - **Function return values** — the {{< product-c8y-iot >}} objects (measurements, events, alarms, and operations) that the smart function produces for each test message. Each one also identifies the {{< product-c8y-iot >}} external "source" device they would be created on. 
-- **Objects that would be created** — the devices, assets, and groups displayed in their hierarchy that the `onDeviceCreate` function would create for the test, if the rule has this function. For details, see [To inspect the objects that would be created](/data-preparation/rule-editor/#inspecting-created-objects).
+- **Objects that would be created** — the devices, assets, and groups displayed in their hierarchy that the `onDeviceCreate` function would create for the test, if the rule has this function. If the rule has no `onDeviceCreate` function, the platform still creates default devices for external IDs that do not exist when the rule is deployed, but the test output does not show them. For details, see [To inspect the objects that would be created](/data-preparation/rule-editor/#inspecting-created-objects).
 - **Log messages** — any log output from the smart function. Log messages appear below the function return values in the output section.
 - **Errors and exceptions** — if the smart function throws an error or encounters an exception during execution, the error message and stack trace (if available) appear in the output section for that test.
 
