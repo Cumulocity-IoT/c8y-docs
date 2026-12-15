@@ -1,6 +1,6 @@
 ---
 date: ""
-title: DPG legend now refreshes on aggregation change
+title: Data point graph legend refreshes on aggregation change
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
@@ -14,19 +14,4 @@ build_artifact:
 ticket: MTM-67917
 version: 1025.24.1
 ---
-# Backport
-
-This will backport the following commits from `develop` to `release/cd`:
-- [fix(Web SDK): [MTM-67917] DPG legend now refreshes on aggregation
-change ](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/13309)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-[MTM-67917]:
-https://cumulocity.atlassian.net/browse/MTM-67917?atlOrigin=eyJpIjoiNWRkNTljNzYxNjVmNDY3MDlhMDU5Y2ZhYzA5YTRkZjUiLCJwIjoiZ2l0aHViLWNvbS1KU1cifQ
-
-Co-authored-by: Enio Sultan <92023325+eniosultan@users.noreply.github.com>
+The legend of the data point graph did not update when you changed the aggregation of the graph. The legend kept showing values for the previous aggregation, so it did not match the data in the graph. Now the legend refreshes when you select a different aggregation, and it shows the values that match the displayed data.
