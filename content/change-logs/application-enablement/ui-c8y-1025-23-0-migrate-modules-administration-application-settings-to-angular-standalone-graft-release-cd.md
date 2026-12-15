@@ -14,19 +14,4 @@ build_artifact:
 ticket: MTM-69332
 version: 1025.23.0
 ---
-# Backport
-
-This will backport the following commits from `develop` to `release/cd`:
-- [feat(Web SDK): [no-issue] migrate
-modules/administration-applicationSettings to Angular
-standalone](https://github.com/Cumulocity-IoT/cumulocity-ui/pull/12189)
-
-<!--- Backport version: unknown -->
-
-### Questions ?
-Please refer to the [Backport tool
-documentation](https://github.com/sorenlouv/backport)
-
-Co-authored-by: Carlos Ceia <carlos.ceia@cumulocity.com>
-Co-authored-by: Claude Opus 4.8 (1M context) <noreply@anthropic.com>
-Co-authored-by: Tristan Bastian <tristan.bastian@cumulocity.com>
+The **Settings** > **Application** page in the Administration application now uses Angular standalone components and looks and works as before. The AngularJS module `c8y.parts.applicationSettings` is deprecated: custom applications that import it must switch to `applicationSettingsProviders` from `@c8y/ngx-components/administration-application-settings` and must not load both.
