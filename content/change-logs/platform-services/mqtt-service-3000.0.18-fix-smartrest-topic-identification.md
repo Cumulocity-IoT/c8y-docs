@@ -1,5 +1,5 @@
 ---
-date: 
+date: '2026-09-11'
 title: Fixed issues with the identification of Core MQTT topics
 change_type:
   - value: change-VSkj2iV9m
@@ -9,10 +9,21 @@ component:
   - value: component-LcWEQW5gs
     label: MQTT
 build_artifact:
-  - value: tc-hc5Tfixeqqei
+  - value: tc-hc5Teqqei
     label: mqtt-service
 ticket: MTM-67722
 version: 3000.0.18
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-09'
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-09'
+  - label: cumulocity.com
+    date: '2026-12-09'
 ---
 The [MQTT Service](/device-integration/mqtt-service) treats a set of MQTT topic names as "Core MQTT" topics.
 These topics can only be used with Core MQTT protocols and must not be used by "generic MQTT" devices.
