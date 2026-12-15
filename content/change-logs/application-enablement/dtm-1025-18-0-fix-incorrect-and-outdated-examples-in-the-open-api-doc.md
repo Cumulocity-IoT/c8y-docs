@@ -14,7 +14,7 @@ build_artifact:
 ticket: "CTM-3331"
 version: "1025.18.0"
 ---
-Previously, examples in the DTM OpenAPI documentation didn't match the Asset API's actual behavior. This had been fixed now and requests and responses copied from the docs match what the Asset API expects and returns.
+Previously, examples in the Digital Twin Manager OpenAPI documentation didn't match the Asset API's actual behavior. This has now been fixed, and requests and responses copied from the docs match what the Asset API expects and returns.
 
 - **Error responses:** the 403 "tenant not subscribed" and "no write access" messages, and the 409 "Definition conflict" message, now show the exact text the Asset API actually returns. Placeholder values are quoted the way the API quotes them, for example `'{identifier}'`.
 - **New error example:** the 400 response now also documents the error for a Json Schema that exceeds the allowed hierarchy depth.
