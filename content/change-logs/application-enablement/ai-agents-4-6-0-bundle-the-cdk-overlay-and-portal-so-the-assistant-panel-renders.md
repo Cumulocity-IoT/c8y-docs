@@ -14,4 +14,4 @@ build_artifact:
 ticket: MTM-69097
 version: 4.6.0
 ---
-In some non-hybrid custom applications, clicking the AI assistant button opened an empty panel. The panel now opens in every application.
+In some non-hybrid custom applications, clicking the Assistant button opened an empty panel. The panel now opens in every application.
