@@ -115,11 +115,7 @@ Data Preparation delivers each device message to your rules at least once. An ac
 
 Data Preparation acknowledges a device message after the rules that match it have finished with it and Data Preparation has sent any output to {{< product-c8y-iot >}}. This includes a message whose smart function fails. The microservice that runs the rules can restart, for example, during a platform upgrade or after a failure. After the restart, the source sends again every message that Data Preparation had not yet acknowledged. A restart therefore does not lose device messages.
 
-The source does not send acknowledged messages again. Data Preparation sends acknowledgments every 5 seconds by default. A restart therefore repeats only the messages that arrived after the last acknowledgment.
-
-{{< c8y-admon-info >}}
-{{< company-c8y >}} turns on at-least-once delivery for each {{< product-c8y-iot >}} environment in turn. Until it is on for your environment, a restart of the microservice that runs the rules can lose the messages that the rules are processing, and the source does not send any message again.
-{{< /c8y-admon-info >}}
+The source does not send acknowledged messages again. Data Preparation sends acknowledgments every few seconds. A restart therefore repeats only the messages that arrived after the last acknowledgment.
 
 ### Duplicate output after a restart {#duplicate-output}
 
