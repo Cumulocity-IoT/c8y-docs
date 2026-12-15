@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Restoring a dashboard version attributes it to the correct user
+title: Restoring a dashboard version is attributed to the correct user
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
