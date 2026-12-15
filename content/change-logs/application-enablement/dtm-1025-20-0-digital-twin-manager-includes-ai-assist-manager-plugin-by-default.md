@@ -1,5 +1,5 @@
 ---
-date: "2026-12-09"
+date: ""
 title: "Digital Twin Manager includes AI Assist Manager plugin by default"
 product_area: "Application enablement & solutions"
 change_type:
