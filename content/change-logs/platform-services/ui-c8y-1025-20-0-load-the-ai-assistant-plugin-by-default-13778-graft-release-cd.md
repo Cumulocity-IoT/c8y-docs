@@ -20,5 +20,9 @@ environment_availability:
     date: '2026-12-14'
   - label: jp.cumulocity.com
     date: '2026-12-14'
+  - label: us.cumulocity.com
+    date: '2026-12-15'
+  - label: cumulocity.com
+    date: '2026-12-15'
 ---
 The Assistant plugin adds AI-based help to applications. Previously, the Administration application did not load this plugin by default. Now, the Administration application loads the Assistant plugin automatically, so the Assistant is available as soon as you open the application. Existing tenants, users, applications, and devices require no changes to use the Assistant. The Assistant is shown only if your user and your tenant meet the [requirements](/assistant/administering-the-assistant/#requirements).

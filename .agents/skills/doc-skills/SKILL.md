@@ -10,7 +10,7 @@ them with `skills:` front matter and show them in a **Skills** tab; each skill l
 the API operations it uses with `api:` front matter.
 
 Read the "Skills" section of `README.md` first: it is the skill design (front matter,
-linking, `data/apis.json`, templates). Read `.github/copilot-instructions.md` for the
+linking, `data/apis.json`, templates). Read `.agents/rules/style-guide.instructions.md` for the
 style guide, including its "Skills" rules. This skill assumes both and covers the
 workflow.
 

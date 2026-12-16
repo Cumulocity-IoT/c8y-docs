@@ -1,18 +1,29 @@
 ---
-date: ""
-title: "Fixed incorrect and outdated examples in the OpenAPI documentation"
-product_area: "Application enablement & solutions"
+date: '2026-12-15'
+title: Fixed incorrect and outdated examples in the OpenAPI documentation
+product_area: Application enablement & solutions
 change_type:
-    - value: "change-VSkj2iV9m"
-      label: "Fix"
+  - value: change-VSkj2iV9m
+    label: Fix
 component:
-    - value: "component-Tl88RYb4A"
-      label: "Digital Twin Manager"
+  - value: component-Tl88RYb4A
+    label: Digital Twin Manager
 build_artifact:
-    - value: "tc-wYIY0MBDO"
-      label: "dtm"
-ticket: "CTM-3331"
-version: "1025.18.0"
+  - value: tc-wYIY0MBDO
+    label: dtm
+ticket: CTM-3331
+version: 1025.18.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-15'
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-11'
+  - label: cumulocity.com
+    date: '2026-12-11'
 ---
 Previously, examples in the Digital Twin Manager OpenAPI documentation didn't match the Asset API's actual behavior. This has now been fixed, and requests and responses copied from the docs match what the Asset API expects and returns.
 
