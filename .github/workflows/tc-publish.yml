@@ -25,18 +25,18 @@ jobs:
     environment: build-pipeline
     steps:
       - name: Checkout docs repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Creating github access token
         id: token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v2
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
 
       - name: Checkout c8y-iot-build-pipeline repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ vars.REPOSITORY }}
           fetch-depth: 1
@@ -44,7 +44,7 @@ jobs:
           token: ${{ steps.token.outputs.token }}
           path: pipeline
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm

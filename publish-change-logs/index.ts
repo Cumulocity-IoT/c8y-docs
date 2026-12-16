@@ -16,6 +16,8 @@ const requestDelay = 2000;
 const maxRetries = 5;
 const retryBaseDelay = 5000;
 let failures = 0;
+// Set when a change log file could not be read: its title is unknown, so its topic must not be deleted
+let incompleteInput = false;
 const summary = { create: 0, update: 0, delete: 0 };
 let requestsSent = 0;
 const maxRequests = 0;
@@ -270,6 +272,7 @@ async function getMatterForFiles(files: string[]) : Promise<matter.GrayMatterFil
       filesList.push(await matterRead(pathToFile));
     } catch(error) {
       failures++;
+      incompleteInput = true;
       console.warn("Skipping unreadable change log file "+filePath+": "+error);
     }
   }
@@ -335,6 +338,11 @@ async function processFiles() {
       }
   }
   //Delete old articles
+  if(incompleteInput && toBeDeleted.size > 0) {
+    // The topic of an unreadable file would look "orphaned", so deleting is unsafe. Creating and updating is still fine.
+    console.warn("Skipping deletion of "+toBeDeleted.size+" topic(s) because at least one change log file could not be read.");
+    toBeDeleted.clear();
+  }
   for(const title of toBeDeleted.keys()) {
     if(maxRequests > 0 && requestsSent >= maxRequests) break;
     let id = toBeDeleted.get(title) as number;
