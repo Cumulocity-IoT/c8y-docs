@@ -20,5 +20,9 @@ environment_availability:
     date: '2026-12-15'
   - label: jp.cumulocity.com
     date: '2026-12-15'
+  - label: us.cumulocity.com
+    date: '2026-12-16'
+  - label: cumulocity.com
+    date: '2026-12-16'
 ---
 In the asset property selector, each property shows an icon that indicates its data type, such as a number or a boolean. Previously, properties with the value 0 or false did not display these icons, so you could not tell their type at a glance. Now the selector shows the number icon for 0 and the boolean icon for false, so every property displays its correct type icon. This change affects only how the selector displays properties. Your existing assets, tenants, users, applications, and devices keep their data, and you do not need to take any action.

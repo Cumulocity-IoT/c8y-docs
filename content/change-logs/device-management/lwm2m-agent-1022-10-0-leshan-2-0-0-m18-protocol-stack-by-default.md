@@ -1,5 +1,5 @@
 ---
-date: ''
+date: '2026-12-16'
 title: LWM2M service uses the Leshan 2.0.0-M18 protocol stack by default
 product_area: Device management & connectivity
 change_type:
@@ -13,6 +13,13 @@ build_artifact:
     label: lwm2m-agent
 ticket: DM-6885
 version: 1022.10.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-16'
+  - label: jp.cumulocity.com
+    date: '2026-12-16'
 ---
 The LWM2M service uses a protocol stack, Eclipse Leshan together with Eclipse Californium, to communicate with LWM2M devices over LWM2M, CoAP, and DTLS. Since version 1022.10.0, the LWM2M service uses Leshan 2.0.0-M18 with Californium 4.0.0-M6 by default. Previous versions use Leshan 2.0.0-M9 with Californium 3.7.0.
 

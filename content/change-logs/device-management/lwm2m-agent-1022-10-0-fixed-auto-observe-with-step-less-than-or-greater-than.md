@@ -1,6 +1,6 @@
 ---
-date: ''
-title: Fixed LWM2M auto observe with step, less than, or greater than
+date: '2026-12-16'
+title: 'Fixed LWM2M auto observe with step, less than, or greater than'
 product_area: Device management & connectivity
 change_type:
   - value: change-VSkj2iV9m
@@ -13,6 +13,13 @@ build_artifact:
     label: lwm2m-agent
 ticket: DM-6885
 version: 1022.10.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-16'
+  - label: jp.cumulocity.com
+    date: '2026-12-16'
 ---
 Previously, when **Auto Observe** was turned on for a resource with a value for **Step**, **Less than**, or **Greater than**, the LWM2M service failed to write these attributes to the device at registration. This also happened for whole numbers, because the LWM2M service sends these values as decimal numbers, for example `gt=50.0`.
 

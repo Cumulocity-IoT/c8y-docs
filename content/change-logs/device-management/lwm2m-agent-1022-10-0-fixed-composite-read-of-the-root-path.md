@@ -1,5 +1,5 @@
 ---
-date: ''
+date: '2026-12-16'
 title: Fixed LWM2M composite read of the root path
 product_area: Device management & connectivity
 change_type:
@@ -13,6 +13,13 @@ build_artifact:
     label: lwm2m-agent
 ticket: DM-2976
 version: 1022.10.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-16'
+  - label: jp.cumulocity.com
+    date: '2026-12-16'
 ---
 Previously, the shell command `cread /` failed, because the LWM2M service could not process the response of the device to a composite read of the root path.
 

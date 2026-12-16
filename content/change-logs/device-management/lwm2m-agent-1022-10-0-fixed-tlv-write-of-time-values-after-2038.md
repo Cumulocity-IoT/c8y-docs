@@ -1,6 +1,6 @@
 ---
-date: ''
-title: Fixed LWM2M TLV write of time values after January 19, 2038
+date: '2026-12-16'
+title: 'Fixed LWM2M TLV write of time values after January 19, 2038'
 product_area: Device management & connectivity
 change_type:
   - value: change-VSkj2iV9m
@@ -13,6 +13,13 @@ build_artifact:
     label: lwm2m-agent
 ticket: DM-3153
 version: 1022.10.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-16'
+  - label: jp.cumulocity.com
+    date: '2026-12-16'
 ---
 Previously, when the LWM2M service wrote a time value later than January 19, 2038, 03:14:07 UTC to a device in TLV format, it encoded the value in 4 bytes only, and the device received 0. For example, the shell command `write /3/0/13 4294967296` set the current time of the device to January 1, 1970.
 
