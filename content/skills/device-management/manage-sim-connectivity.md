@@ -16,7 +16,7 @@ api:
     title: Update a specific managed object
 ---
 
-The connectivity microservice connects {{< product-c8y-iot >}} to the platform of a SIM provider: Aeris IoT Accelerator, Cisco IoT Control Center, Comarch IoT Connect, or Telefónica Kite Platform. You manage SIM cards with the REST endpoints of the microservice at `/service/connectivity`. The microservice forwards each request to the SIM provider that is configured for the tenant. For the features and the setup of each provider, see [Connectivity](/device-management-application/connectivity/).
+The connectivity microservice connects {{< product-c8y-iot >}} to the platform of a SIM provider: Aeris IoT Accelerator, Cisco IoT Control Center, Comarch IoT Connect, or Telefónica Kite Platform. You manage SIM cards with the REST endpoints of the microservice at `/service/connectivity`. The microservice forwards each request to the SIM provider that is configured for the tenant. For the features and the setup of each provider, see [SIM management](/device-management-application/connectivity/).
 
 The microservice finds the SIM card of a device by the `c8y_Mobile` fragment of the device managed object:
 

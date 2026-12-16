@@ -1,6 +1,6 @@
 ---
 weight: 100
-title: Connectivity
+title: SIM management
 layout: bundle
 skills:
   - manage-sim-connectivity
