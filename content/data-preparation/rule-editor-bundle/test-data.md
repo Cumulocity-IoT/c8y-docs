@@ -127,10 +127,6 @@ The test does not create anything in the platform. Each test starts as though no
 
 An object with several parents is shown under each of them, with a **has &lt;n&gt; parents** tag. A note above the tree says how many such objects there are. The line at the top counts each object once, so the tree can show more rows than objects.
 
-For example, a device `sensor-1` in two groups, `line1` and `line2`, is three objects but four rows:
-
-![The tree of objects that onDeviceCreate would create, with one device under two groups](/images/data-preparation/device-creation-tree.png)
-
 ##### Messages {#created-objects-messages}
 
 Instead of, or next to, the tree, the output can show a message:
