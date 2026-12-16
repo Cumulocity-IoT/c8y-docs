@@ -1,6 +1,6 @@
 ---
 weight: 65
-title: Managing parameters
+title: Device parameters
 layout: bundle
 skills:
   - inspect-parameter-definitions
