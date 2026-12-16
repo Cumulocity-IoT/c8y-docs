@@ -138,9 +138,9 @@ The AI only writes `onDeviceCreate` when you ask to control how new devices are 
 
 | Prompt | Result |
 |--------|--------|
-| "Only send data for devices that are already registered in Cumulocity. Don't create new devices for clients it doesn't know." | `onDeviceCreate` returns `[]`, so the platform creates nothing. |
-| "When a new device first sends data, create it with the name 'Climate sensor' followed by its client ID, and the type 'acme_climate'. Have it reported unavailable after 30 minutes without data." | Each new device gets the name, type, and required availability that you specify. |
-| "Messages arrive on `sites/<site>/<device>`. Put each new device under an asset for its site, named 'Site' followed by the site from the topic. Create the site's asset if it doesn't exist yet." | The platform creates the site as an asset, and the device under it. |
+| "Only send data for devices that are already registered in {{< product-c8y-iot >}}. Don't create new devices for clients it doesn't know." | `onDeviceCreate` returns `[]`, so the platform creates nothing. |
+| "When a new device first sends data, create it with the name "Climate sensor" followed by its client ID, and the type "acme_climate". Have it reported unavailable after 30 minutes without data." | Each new device gets the name, type, and required availability that you specify. |
+| "Messages arrive on `sites/<site>/<device>`. Put each new device under an asset for its site, named "Site" followed by the site from the topic. Create the site's asset if it doesn't exist yet." | The platform creates the site as an asset, and the device under it. |
 | "Each message comes from a gateway and has readings for its sensors. Create new sensors as child devices of the gateway, and create the gateway too if it's new." | The platform creates the gateway, and its sensors as child devices. |
 
 Before you deploy the rule, review the generated `onDeviceCreate` function and its [test outputs](/data-preparation/rule-editor/#inspecting-outputs). Check that the new objects to be created have the correct external IDs, parents, and other required fields.
