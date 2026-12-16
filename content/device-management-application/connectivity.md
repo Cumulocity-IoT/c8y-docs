@@ -15,18 +15,16 @@ sector:
 
 The Connectivity agent, which works from within the {{< product-c8y-iot >}} Device Management application, provides basic information on mobile devices and additional connectivity details.
 
-The {{< product-c8y-iot >}} platform integrates with the following SIM connectivity platforms. Some of these platforms changed their names after acquisitions. In the Administration application, you select each platform by the provider name in the second column:
+The {{< product-c8y-iot >}} platform integrates with the following SIM connectivity platforms:
 
-|SIM connectivity platform|Provider in {{< product-c8y-iot >}}|Former name|
-|:------|:-----|:-------|
-|Aeris IoT Accelerator|Ericsson|Ericsson IoT Accelerator|
-|Cisco IoT Control Center|Jasper|Jasper Control Center|
-|Comarch IoT Connect|Comarch| |
-|Telefónica Kite Platform|Kite| |
+* Aeris IoT Accelerator (Aeris)
+* Cisco IoT Control Center (Cisco)
+* Comarch IoT Connect (Comarch)
+* Telefónica Kite Platform (Kite)
 
 The following features are supported by these providers:
 
-|Feature|Comarch|Ericsson|Jasper|Kite|
+|Feature|Comarch|Aeris|Cisco|Kite|
 |:------|:-----|:-------|:------|:------|
 |Check the status of the SIM card in the device|x|x|x|x|
 |Check the online status of the device as reported by the network|x|x|x|x|
@@ -37,11 +35,11 @@ The following features are supported by these providers:
 |View usage details of data traffic, text messages and voice calls| |x|x| |
 |View the history of data sessions and any changes to the SIM card or traffic|&nbsp;| |x| |
 
-Jasper (Cisco IoT Control Center) supports the most features.
+Cisco IoT Control Center supports the most features.
 
 Each provider requires either ICCID or MSISDN to be set in the [c8y_Mobile](/device-integration/fragment-library/#connectivity) fragment of the managed object. This is used to properly map the managed object in {{< product-c8y-iot >}} to the associated SIM on the respective provider's platform.
 
-|Requires|Comarch|Ericsson|Jasper|Kite|
+|Requires|Comarch|Aeris|Cisco|Kite|
 |:------|:-----|:-------|:------|:------|
 |ICCID|x| |x|x|
 |MSISDN| |x| | |
@@ -60,7 +58,7 @@ The following sections describe:
 
 ### Setting up your Cisco IoT Control Center account {#setting-up-your-jasper-control-center-account}
 
-The following steps describe how to create a dedicated user in Cisco IoT Control Center (formerly Jasper Control Center). {{< product-c8y-iot >}} uses this user for all access to Cisco IoT Control Center, so the permissions of the user determine which functions are available in {{< product-c8y-iot >}}.
+The following steps describe how to create a dedicated user in Cisco IoT Control Center. {{< product-c8y-iot >}} uses this user for all access to Cisco IoT Control Center, so the permissions of the user determine which functions are available in {{< product-c8y-iot >}}.
 
 {{< c8y-admon-info >}}
 In a similar way, set up a dedicated user in Comarch IoT Connect, Aeris IoT Accelerator, or Telefónica Kite Platform to get the credentials required to connect to {{< product-c8y-iot >}}. Ask your administrator or our [product support](/additional-resources/contacting-support/) for further information.
@@ -89,7 +87,7 @@ Process the following step to configure the connectivity in {{< product-c8y-iot 
 1. Switch to the Administration application.
 1. Click **Connectivity** in the **Settings** menu of the navigator. If the menu item is not displayed, make sure that your user has [READ and ADMIN permissions for Connectivity](/standard-tenant/managing-permissions/). If the menu item is still not available, please contact [product support](/additional-resources/contacting-support/) to make the Connectivity agent available in your tenant.
 2. Switch to the **SIM provider settings** tab.
-3. Select a provider from the dropdown list. The list shows the provider names, for example, "Jasper" for Cisco IoT Control Center or "Ericsson" for Aeris IoT Accelerator.
+3. Select a provider from the dropdown list.
 1. Enter the credentials for the respective SIM provider account. If you do not have any credentials, ask your administrator.
 2. Set a **Cache duration** in seconds to determine how long information from the provider is cached. This will prevent timeout issues.
 3. Click **Save** to save your settings.
@@ -99,7 +97,7 @@ The parameter **Cache duration** defines how long SIM data returned by the provi
 This reduces traffic and the number of requests to SIM providers for billing and reliability purposes.
 A longer cache duration means less traffic to your SIM provider while a shorter duration means that more recent data is displayed.
 
-![SIM provider settings for Jasper](/images/users-guide/connectivity/connectivity-item.png)
+![SIM provider settings for Cisco IoT Control Center](/images/users-guide/connectivity/connectivity-item.png)
 
 ### Linking SIMs and mobile devices {#linking-sims-and-mobile-devices}
 
