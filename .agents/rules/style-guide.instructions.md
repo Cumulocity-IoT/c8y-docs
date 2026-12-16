@@ -8,7 +8,7 @@ paths:
 # Cumulocity documentation style guide
 
 ## Primary objective
-Write clear, accurate, and consistent documentation for users and developers. Include what the reader needs to do the task, and nothing more.
+Write clear, accurate, and consistent documentation for users and developers. Include what the reader needs to do the task.
 
 ## Writing principles
 1. **Clarity first**: Use simple, direct language. One idea per sentence. Lead with what the reader needs.

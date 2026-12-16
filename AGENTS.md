@@ -31,7 +31,7 @@ Keep changes focused on the task. A small change is easier to review and less li
 
 - Change what the task needs. Also adjust the text around it where the change requires it: a transition, a reference like "this" or "the following", a term that must match, or a statement the change would contradict.
 - Before each change, ask: does this help the reader? If the text is correct and clear, leave it alone. Style preferences are not a reason to change it.
-- Don't fix things in other sections or files unless asked. If you notice a real problem there (a wrong fact, a broken link), mention it in your reply instead.
+- Only fix things in other sections or files if you notice a real problem there (a wrong fact, a broken link).
 - No change is a valid result. If the text is already fine, say so and change nothing.
 - In reviews, report only issues that break a style guide rule or would confuse or mislead a reader. Don't suggest rewrites of correct text. If you find no such issues, say "No changes needed."
 
