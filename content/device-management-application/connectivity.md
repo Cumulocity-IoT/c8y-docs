@@ -15,7 +15,14 @@ sector:
 
 The Connectivity agent, which works from within the {{< product-c8y-iot >}} Device Management application, provides basic information on mobile devices and additional connectivity details.
 
-The {{< product-c8y-iot >}} platform integrates with the SIM connectivity platforms Comarch, Ericsson, Jasper and Kite.
+The {{< product-c8y-iot >}} platform integrates with the following SIM connectivity platforms. Some of these platforms changed their names after acquisitions. In the Administration application, you select each platform by the provider name in the second column:
+
+|SIM connectivity platform|Provider in {{< product-c8y-iot >}}|Former name|
+|:------|:-----|:-------|
+|Aeris IoT Accelerator|Ericsson|Ericsson IoT Accelerator|
+|Cisco IoT Control Center|Jasper|Jasper Control Center|
+|Comarch IoT Connect|Comarch| |
+|Telefónica Kite Platform|Kite| |
 
 The following features are supported by these providers:
 
@@ -30,7 +37,7 @@ The following features are supported by these providers:
 |View usage details of data traffic, text messages and voice calls| |x|x| |
 |View the history of data sessions and any changes to the SIM card or traffic|&nbsp;| |x| |
 
-As you can see, Jasper currently is the most feature-rich provider.
+Jasper (Cisco IoT Control Center) supports the most features.
 
 Each provider requires either ICCID or MSISDN to be set in the [c8y_Mobile](/device-integration/fragment-library/#connectivity) fragment of the managed object. This is used to properly map the managed object in {{< product-c8y-iot >}} to the associated SIM on the respective provider's platform.
 
@@ -39,30 +46,30 @@ Each provider requires either ICCID or MSISDN to be set in the [c8y_Mobile](/dev
 |ICCID|x| |x|x|
 |MSISDN| |x| | |
 
-The following description is primarily based on Jasper, but the same configuration and usage also applies to the other providers. If there are any differences, they will be stated explicitly.
+The following description uses Cisco IoT Control Center as an example. The same configuration and usage apply to the other providers. Differences are stated explicitly.
 
-<img src="/images/users-guide/connectivity/connectivity-jasperarchitecture.png" alt="Jasper architecture">
+<img src="/images/users-guide/connectivity/connectivity-jasperarchitecture.png" alt="Cisco IoT Control Center architecture">
 
 The following sections describe:
 
-* How to [set up your Jasper Control Center account](#setting-up-your-jasper-control-center-account) (examplarily).
+* How to [set up your Cisco IoT Control Center account](#setting-up-your-jasper-control-center-account), as an example.
 * How to configure the [connectivity for the SIM provider](#configuring-the-connectivity-for-the-sim-provider) in your {{< product-c8y-iot >}} tenant.
 * How to [link SIMs and mobile devices](#linking-sims-and-mobile-devices).
 * Which information is shown in the [Connectivity tab](#connectivity-tab).
 * How to [manage connectivity](#checking-connectivity) from the Device Management application.
 
-### Setting up your Jasper Control Center account {#setting-up-your-jasper-control-center-account}
+### Setting up your Cisco IoT Control Center account {#setting-up-your-jasper-control-center-account}
 
-The following steps describe how to create a dedicated user in the Jasper Control Center. This user is used for all access from {{< product-c8y-iot >}} to Jasper Control Center, so the permissions of the user have influence on functionalities available in {{< product-c8y-iot >}}.
+The following steps describe how to create a dedicated user in Cisco IoT Control Center (formerly Jasper Control Center). {{< product-c8y-iot >}} uses this user for all access to Cisco IoT Control Center, so the permissions of the user determine which functions are available in {{< product-c8y-iot >}}.
 
 {{< c8y-admon-info >}}
-In a similar way, we recommend you to set up a dedicated user for Comarch, Ericsson or Kite to get the credentials required to connect to {{< product-c8y-iot >}}. Ask your administrator or our [product support](/additional-resources/contacting-support/) for further information.
+In a similar way, set up a dedicated user in Comarch IoT Connect, Aeris IoT Accelerator, or Telefónica Kite Platform to get the credentials required to connect to {{< product-c8y-iot >}}. Ask your administrator or our [product support](/additional-resources/contacting-support/) for further information.
 {{< /c8y-admon-info >}}
 
-Besides the user, you also need a so-called API license key (only required for Jasper) and API server URL. To determine your API license key and API server URL, use a Control Center administrator user to log in to your Control Center account and click **API integration** on the Control Center home page.
+Besides the user, you also need an API license key (only required for Cisco IoT Control Center) and an API server URL. To determine your API license key and API server URL, use a Control Center administrator user to log in to your Control Center account and click **API integration** on the Control Center home page.
 Your API license key and the API server URL are displayed on the top left.
 
-To create a user in Jasper Control Center perform the following steps:
+To create a user in Cisco IoT Control Center, perform the following steps:
 
 1. As an admin user, navigate to **Admin** and **Users**.
 1. Click **Create New**.
@@ -70,7 +77,7 @@ To create a user in Jasper Control Center perform the following steps:
 1. If you want to be able to activate and deactivate SIM cards from {{< product-c8y-iot >}}, or to send SMS from {{< product-c8y-iot >}}, use the role ACCOUNTUSER. Otherwise, use the role ACCOUNTREADONLY.
 1. Click **OK** to create the user, then enter your admin password and click **OK** again.
 
-![Jasper user management](/images/users-guide/connectivity/connectivity-jasperadmin.png)
+![Cisco IoT Control Center user management](/images/users-guide/connectivity/connectivity-jasperadmin.png)
 
 The user is now created but does not have a password yet. Follow the instructions emailed to you by Control Center to set a password.
 
@@ -82,7 +89,7 @@ Process the following step to configure the connectivity in {{< product-c8y-iot 
 1. Switch to the Administration application.
 1. Click **Connectivity** in the **Settings** menu of the navigator. If the menu item is not displayed, make sure that your user has [READ and ADMIN permissions for Connectivity](/standard-tenant/managing-permissions/). If the menu item is still not available, please contact [product support](/additional-resources/contacting-support/) to make the Connectivity agent available in your tenant.
 2. Switch to the **SIM provider settings** tab.
-3. Select a provider from the dropdown list.
+3. Select a provider from the dropdown list. The list shows the provider names, for example, "Jasper" for Cisco IoT Control Center or "Ericsson" for Aeris IoT Accelerator.
 1. Enter the credentials for the respective SIM provider account. If you do not have any credentials, ask your administrator.
 2. Set a **Cache duration** in seconds to determine how long information from the provider is cached. This will prevent timeout issues.
 3. Click **Save** to save your settings.
@@ -92,7 +99,7 @@ The parameter **Cache duration** defines how long SIM data returned by the provi
 This reduces traffic and the number of requests to SIM providers for billing and reliability purposes.
 A longer cache duration means less traffic to your SIM provider while a shorter duration means that more recent data is displayed.
 
-![Jasper settings](/images/users-guide/connectivity/connectivity-item.png)
+![SIM provider settings for Jasper](/images/users-guide/connectivity/connectivity-item.png)
 
 ### Linking SIMs and mobile devices {#linking-sims-and-mobile-devices}
 
@@ -106,11 +113,11 @@ To assign permissions, navigate to the Administration application and make sure 
 
 <img src="/images/users-guide/connectivity/connectivity-permissions.png" alt="Connectivity permission settings"  style="max-width: 80%">
 
-Jasper and Comarch identify SIM cards through their ICCID (Integrated Circuit Card Identifier). Ericsson is using MSISDN (Mobile Station International Subscriber Directory Number) instead. In most cases, devices will report the ICCID and MSISDN of their SIM card automatically to {{< product-c8y-iot >}}.
+Cisco IoT Control Center and Comarch IoT Connect identify SIM cards through their ICCID (Integrated Circuit Card Identifier). Aeris IoT Accelerator uses the MSISDN (Mobile Station International Subscriber Directory Number) instead. In most cases, devices report the ICCID and MSISDN of their SIM card automatically to {{< product-c8y-iot >}}.
 
-If the ICCID is not shown automatically check the following:
+If the ICCID is not shown automatically, check the following:
 
-* Determine the ICCID of the SIM card. It is printed on the SIM card and is visible in Control Center.
+* Determine the ICCID of the SIM card. It is printed on the SIM card and is visible in the SIM connectivity platform.
 * Enter the ICCID in the **Info** tab, then click **Save**.
 * Click **Reload** in the top menu bar to make the **Connectivity** tab appear.
 
@@ -120,7 +127,7 @@ Note that it may take a few seconds until the tab appears for the first time on 
 {{< /c8y-admon-info >}}
 
 
-The Kite provider requires the following device configuration: ICCID (Integrated Circuit Card Identifier) and MSISDN (Mobile Station International Subscriber Directory Number).
+Telefónica Kite Platform requires the following device configuration: ICCID (Integrated Circuit Card Identifier) and MSISDN (Mobile Station International Subscriber Directory Number).
 
 ### Connectivity tab {#connectivity-tab}
 
@@ -170,7 +177,7 @@ In the **Connectivity** tab, check the following conditions:
 * The device is connected to the network. If the device is not connected to the network, this may have several reasons:
 
   * The device is in a location without mobile network coverage. If the device reports network quality parameters, you can navigate to the [**Measurements** tab](/device-management-application/viewing-device-details/#measurements) of the device and verify the last reported signal strength and error rate parameters.
-  * There is a network or hardware problem (antenna, modem). For the Jasper Control Center, for example, click the settings icon on the top right and select **SIM details**, then open the Jasper Control Center diagnostics tool. If the device is not attempting to connect to the network, it may be broken.
+  * There is a network or hardware problem (antenna, modem). For Cisco IoT Control Center, for example, click the settings icon on the top right and select **SIM details**, then open the Control Center diagnostics tool. If the device is not attempting to connect to the network, it may be broken.
   * The device is in a data session. If the device is not in a data session, this may, again, have several reasons:
   * The APN settings are incorrectly configured in the device.
   * The SIM card is over traffic limit.
@@ -184,10 +191,10 @@ Data connectivity can be analyzed in various places:
 * If the device supports shell, navigate to the [**Shell** tab](/device-management-application/viewing-device-details/#shell) and verify, potentially edit, APN settings and roaming configuration.
 * Check the **Sessions** section on the **Connectivity** tab to see if the device has been communicating earlier and how much traffic it used.
 * Check the **Audit logs** section on the **Connectivity** tab to see if there were any recent changes to the SIM card.
-* Finally, click the cogwheel on the top right and select **SIM details** to navigate to the SIM configuration in Jasper Control Center.
+* Finally, click the cogwheel on the top right and select **SIM details** to navigate to the SIM configuration in Cisco IoT Control Center.
 
 {{< c8y-admon-info >}}
-The **SIM details** menu item requires you to have a login for Jasper Control Center. This login is independently provided by your administrator.
+The **SIM details** menu item requires you to have a login for Cisco IoT Control Center. This login is independently provided by your administrator.
 {{< /c8y-admon-info >}}
 
 
