@@ -85,12 +85,6 @@ Use the following order for a new device integration:
 2. Add [custom templates (SmartREST 2.0)](/smartrest/smartrest-two/) for the remaining messages.
 3. Use [JSON via MQTT](/smartrest/json-via-mqtt/) only in addition to SmartREST. JSON via MQTT is not a standalone interface.
 
-### Where SmartREST is available {#where-smartrest-is-available}
-
-* SmartREST 2.0 is available only over MQTT, through the {{< product-c8y-iot >}} MQTT implementation. For details, see [MQTT](/device-integration/mqtt/).
-* The MQTT Service provides Preview support for SmartREST 1.0, SmartREST 2.0, and JSON via MQTT. For details, see [Core MQTT device support](/device-integration/mqtt-service/#core-mqtt-support).
-* SmartREST 1.0 is also available over HTTP on the endpoint <kbd>/s</kbd>. For details, see [SmartREST 1.0 (legacy)](/smartrest/smartrest-one/).
-
 ### In this section {#in-this-section}
 
 * [Getting started](/smartrest/getting-started/) walks you through connecting a device and using static and custom templates.
