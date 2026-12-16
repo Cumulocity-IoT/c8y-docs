@@ -8,16 +8,27 @@ sector:
 
 SmartREST is a CSV-based device protocol for {{< product-c8y-iot >}}. Devices send and receive short rows of comma-separated values over MQTT instead of JSON documents. Templates on the server translate these rows into {{< product-c8y-iot >}} REST API requests and translate the results back into rows.
 
-SmartREST is designed for constrained environments such as low-end microcontrollers and low-bandwidth networks:
-
-* It transfers only payload data during normal operation, so the network traffic is close to that of custom-optimized protocols.
-* It is based on CSV, which is easy to handle in C-based environments.
-* It does not require the device to keep IDs of objects. The platform resolves them, for example, from the MQTT ClientId. For details, see [Handling of IDs](/smartrest/handling-of-ids/).
-* It supports server-generated timestamps for devices without clocks.
+SmartREST is designed for constrained devices, such as low-end microcontrollers, and for low-bandwidth or metered networks, such as mobile networks.
 
 {{< c8y-admon-info >}}
 This section describes SmartREST 2.0, the current version. SmartREST 1.0 is legacy and only documented for existing integrations. Do not use it for new integrations. For details, see [SmartREST 1.0 (legacy)](/smartrest/smartrest-one/).
 {{< /c8y-admon-info >}}
+
+### Why use SmartREST? {#why-use-smartrest}
+
+The {{< product-c8y-iot >}} REST API is a generic and flexible IoT interface. On very constrained devices and networks, it has a cost: every request carries a JSON document with HTTP headers, and the device must build and parse JSON and keep track of the IDs of the objects it creates. SmartREST removes this cost while it keeps the full data model of {{< product-c8y-iot >}}.
+
+SmartREST brings the following benefits:
+
+* **Less data traffic.** A message contains only the payload values, for example, `211,24` for a temperature measurement. Field names, JSON structure, and HTTP headers are not transferred. Compared to other HTTP APIs, SmartREST can save up to 80% of mobile traffic. This reduces data costs for devices on metered connections.
+* **Simple device code.** CSV is easy to create and parse in C and other embedded environments. The device does not need a JSON library.
+* **No ID handling on the device.** The platform links the device to its MQTT ClientId and resolves all other objects for you. For example, a device clears an alarm by its type and updates an operation by its fragment. The device does not need to store any IDs. For details, see [Handling of IDs](/smartrest/handling-of-ids/).
+* **Ready-made device management.** Static templates cover the most common device management tasks, such as creating devices and child devices, sending measurements, alarms, and events, and handling operations, software, firmware, and configuration. Every device can use them without any setup, and the Device Management application shows the data.
+* **Server-side timestamps.** Timestamps are optional. If a device has no reliable clock, the platform uses the server time.
+* **Operations without polling.** Over MQTT, the device keeps one connection open and subscribes to its topics. {{< product-c8y-iot >}} sends operations to the device on these topics, so the device does not need to poll the REST API.
+* **Flexible where needed.** If the static templates do not cover a message, you define your own templates once per device implementation. All devices of this implementation share them, and the device protocol stays compact.
+
+Use the {{< product-c8y-iot >}} REST API instead if your client is not a constrained device, for example, a backend integration or an application that already handles JSON.
 
 ### How does SmartREST work? {#how-does-smartrest-work}
 
