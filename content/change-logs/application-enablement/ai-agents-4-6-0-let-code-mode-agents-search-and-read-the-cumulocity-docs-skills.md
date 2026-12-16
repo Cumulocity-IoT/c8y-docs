@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Code Mode agents can search and read Cumulocity docs skills
+title: AI Workbench agents can search and read the agent skills from the documentation
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
