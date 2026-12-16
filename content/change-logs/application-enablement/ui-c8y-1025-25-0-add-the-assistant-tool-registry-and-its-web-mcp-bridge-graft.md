@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Add Assistant tool registry and WebMCP bridge
+title: Added Assistant tool registry and WebMCP bridge
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
