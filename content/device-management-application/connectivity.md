@@ -55,7 +55,7 @@ Each provider requires either ICCID or MSISDN to be set in the [c8y_Mobile](/dev
 
 The following description uses Cisco IoT Control Center as an example. The same configuration and usage apply to the other providers. Differences are stated explicitly.
 
-<img src="/images/users-guide/connectivity/connectivity-jasperarchitecture.png" alt="Cisco IoT Control Center architecture">
+<img src="/images/users-guide/connectivity/connectivity-architecture.png" alt="Architecture of the SIM connectivity integration">
 
 The following sections describe:
 
