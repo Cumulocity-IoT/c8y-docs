@@ -1,6 +1,6 @@
 ---
-weight: 30
-title: SmartREST 1.0
+weight: 90
+title: SmartREST 1.0 (legacy)
 layout: bundle
 sector:
   - device_management
@@ -10,13 +10,11 @@ sector:
 {{< c8y-admon-important >}}
 <b>SmartREST 1.0 has been superseded by SmartREST 2.0.</b>
 
-SmartREST 1.0 will be maintained by {{< company-c8y >}} but no longer actively developed. We highly recommend you to use <a href="/smartrest/smartrest-two">SmartREST 2.0</a> for new device integrations.
+{{< company-c8y >}} maintains SmartREST 1.0 but no longer actively develops it. Do not use SmartREST 1.0 for new device integrations. Use [static templates](/smartrest/mqtt-static-templates/) and [custom templates (SmartREST 2.0)](/smartrest/smartrest-two/) instead.
 {{< /c8y-admon-important >}}
 
-This section describes how you can use your existing SmartREST 1.0 templates with MQTT.
+This page is the reference for existing device integrations that use SmartREST 1.0. It covers the following topics:
 
-Note that SmartREST 1.0 was designed for HTTP request/response and does not support the ID-less communication with MQTT. It only uses the MQTT connection to send exactly the same request as you would send using HTTP. Therefore, it comes with some limitations as MQTT is not request/response.
-
-The support for SmartREST 1.0 was added to ease transition if you have an existing implementation using it.
-
-For general information on SmartREST 1.0, refer to [Using the REST interface](/microservice-sdk/rest/).
+* [Migrating to SmartREST 2.0](#migrating-to-smartrest-two): the differences between the two versions.
+* [SmartREST 1.0 over HTTP](#smartrest-over-http): the protocol, the templates, the registration process, the built-in messages, and real-time notifications on the HTTP endpoint <kbd>/s</kbd>.
+* [SmartREST 1.0 over MQTT](#smartrest-over-mqtt): how to use existing SmartREST 1.0 templates with MQTT.

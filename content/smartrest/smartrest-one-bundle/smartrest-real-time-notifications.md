@@ -1,13 +1,13 @@
 ---
 weight: 60
-title: SmartREST Real-time Notifications
+title: SmartREST real-time notifications
 layout: redirect
 ---
 
 All available real-time notification endpoints and channels of the {{< product-c8y-iot >}} platform are also available in a SmartREST syntax.
 See the [Real-time notification API](https://{{< domain-c8y >}}/api/core/#tag/Real-time-notification-API) to understand the general functionality of the [Bayeux protocol](https://docs.cometd.org/current/reference/#_concepts_bayeux_protocol) and to get an overview of our available endpoints and channels for real-time notifications.
 
-### Using Real-time Notifications with SmartREST {#using-real-time-notifications-with-smartrest}
+### Using real-time notifications with SmartREST {#using-real-time-notifications-with-smartrest}
 
 To tell the {{< product-c8y-iot >}} platform that the real-time notifications should use SmartREST all requests send to the URL must contain the `X-Id` header.
 

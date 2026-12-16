@@ -3,7 +3,7 @@ title: Handling of IDs
 layout: bundle
 sector:
   - device_management
-weight: 40
+weight: 54
 ---
 
 ### Concept of ID-less communication {#concept-of-id-less-communication}

@@ -6,179 +6,86 @@ sector:
   - device_management
 ---
 
-This section walks you through the SmartREST protocol, the data format used, as well as the anatomy and registration of SmartREST templates.
-Built-in messages as well as errors are also discussed.
-For a step-by-step description, see [Using the REST interface](/microservice-sdk/rest/).
+SmartREST is a CSV-based device protocol for {{< product-c8y-iot >}}. Devices send and receive short rows of comma-separated values over MQTT instead of JSON documents. Templates on the server translate these rows into {{< product-c8y-iot >}} REST API requests and translate the results back into rows.
 
-The {{< product-c8y-iot >}} REST APIs provide you with a generic IoT protocol that is simple to use from most environments. It can be ad-hoc adapted to any IoT use case and it uses standard Internet communication and security mechanisms. While this is a great leap forward over tailored IoT protocols with proprietary technologies, it poses some challenges to very constrained environments such as low-end microcontrollers or low-bandwidth communication channels.
+SmartREST is designed for constrained environments such as low-end microcontrollers and low-bandwidth networks:
 
-For these environments, {{< product-c8y-iot >}} offers the so-called SmartREST protocol. SmartREST combines the benefits of standard technology and tailored protocols:
-
-* It continues to work on any network by using standard HTTP technology.
-* It supports HTTP authentication and encryption.
-* It still gracefully handles protocol versioning.
-* Its network traffic usage is close to custom-optimized protocols by transferring pure payload data during normal operation.
-* It is based on CSV (comma-separated values), hence, it is easy to handle from C-based environments.
+* It transfers only payload data during normal operation, so the network traffic is close to that of custom-optimized protocols.
+* It is based on CSV, which is easy to handle in C-based environments.
+* It does not require the device to keep IDs of objects. The platform resolves them, for example, from the MQTT ClientId. For details, see [Handling of IDs](/smartrest/handling-of-ids/).
 * It supports server-generated timestamps for devices without clocks.
 
-In the next section, we will discuss the concepts behind SmartREST and the basic protocol that is used. SmartREST is based on separating metadata from payload data by using templates, which are described below. Finally, we show how to send and receive data using SmartREST.
+{{< c8y-admon-info >}}
+This section describes SmartREST 2.0, the current version. SmartREST 1.0 is legacy and only documented for existing integrations. Do not use it for new integrations. For details, see [SmartREST 1.0 (legacy)](/smartrest/smartrest-one/).
+{{< /c8y-admon-info >}}
 
 ### How does SmartREST work? {#how-does-smartrest-work}
 
-The image below illustrates how SmartREST works. Devices and other clients connect to a dedicated SmartREST endpoint on {{< product-c8y-iot >}} and send their data in rows of comma-separated values. These rows are expanded by {{< product-c8y-iot >}}'s SmartREST proxy into standard {{< product-c8y-iot >}} REST API requests. In the same way, responses from {{< product-c8y-iot >}} are compressed by the proxy from their original JSON format into comma-separated values before sending them back to the device.
+A device connects to {{< product-c8y-iot >}} through MQTT and publishes messages on SmartREST topics. Each message is a row of comma-separated values. The first value identifies the template. The remaining values fill the template.
 
-![SmartREST architecture](/images/rest/smartrest.png)
+For example, the following row uses the static template 211 to create a temperature measurement with the value 24:
 
-**How can {{< product-c8y-iot >}} interpret comma-separated values into meaningful REST requests?**
-
-For that purpose, devices register templates with {{< product-c8y-iot >}}. The templates contain the expanded REST requests together with placeholders into which the {{< product-c8y-iot >}} SmartREST proxy consecutively inserts the comma-separate values. For responses, the templates describe which values to pick from the structured REST response to construct comma-separated values.
-
-Templates are associated with software or firmware versions of a device. Usually, a particular implementation of a device or application can only issue a particular set of well-defined types of requests. All devices with the same implementation share the same set of request types. Hence, the templates can be defined at implementation time. To make the templates available to {{< product-c8y-iot >}}, the first device with a particular implementation will send its templates and makes them available for usage by all similar devices.
-
-This process is illustrated in the image below. Assume that a device with an implementation version "Device_1.0" starts communicating through SmartREST. After retrieving its credentials, the device will ask the SmartREST proxy if its template is already known. If the template is not found on the server, the device will send its template in a single static text request to {{< product-c8y-iot >}}. Once this procedure has been carried out, all similar devices using that template can start communicating using SmartREST without re-sending the template to the server.
-
-![SmartREST templates](/images/rest/templates.png)
-
-The example also roughly illustrates the translation process. In "Template 1", `"%%"` is a placeholder to be filled by the SmartREST proxy. `"time"` is filled with a server-side timestamp (see below). The remaining placeholders are filled with request data. The line `1,200,20.5` in the example request is interpreted as follows:
-
-* The first column references the template to be used, in this case Template 1.
-* `200` refers to the first free placeholder in the template, in this case the ID in the `"source"` element (The ID of the device that sends the measurement).
-* `20.5` refers to the second free placeholder in the template, here the value of the temperature measurement.
-
-
-### The basic SmartREST protocol {#the-basic-smartrest-protocol}
-
-The basic structure of all SmartREST requests is as follows:
-
-* All requests are POST requests to the endpoint <kbd>/s</kbd>, regardless of what the requests finally translate to.
-* The standard HTTP Basic Authorization header is used to authenticate the client.
-* An additional "X-Id:" header is used to identify the implementation of the client, either as device type (such as "Device_1.0") or as an identifier returned by the template registration process.
-* A request body contains rows of text in comma-separated value format. Each row corresponds to one request to the standard {{< product-c8y-iot >}} REST API.
-* The response is always "200 OK".
-* The response body again contains rows of comma-separated values. A row corresponds to a response from the {{< product-c8y-iot >}} REST API on a particular request.
-
-Using the above example, a SmartREST request would be as follows:
-
-```http
-POST /s HTTP/1.1
-Authorization: <AUTHORIZATION>
-X-Id: Device_1.0
-
-1,200,20.5
+```text
+211,24
 ```
 
-And the corresponding response would be:
+{{< product-c8y-iot >}} expands the row into a request to the measurement API, with the device as the source and the server time as the timestamp. In the other direction, {{< product-c8y-iot >}} compresses operations and other responses from their JSON format into rows before it sends them to the device.
 
-```http
-HTTP/1.1 200 OK
-Transfer-Encoding: chunked
+### Static templates and custom templates {#static-templates-and-custom-templates}
 
-20,0
-```
+SmartREST knows two kinds of templates:
 
-To match the requests and responses, a response line contains – next to the error code – the line of the request that the response answers. In this example, `20` indicates "OK" and `0` refers to the first line of the request.
+* **Static templates** are predefined by {{< product-c8y-iot >}}. They cover the most common device management messages, such as creating a device, sending measurements, alarms, and events, and handling operations. Every device can use them without registration. Devices publish them on the topic <kbd>s/us</kbd> and receive them on <kbd>s/ds</kbd>. For details, see [Static templates](/smartrest/mqtt-static-templates/).
+* **Custom templates** are templates that you define for messages that the static templates do not cover. You group them in a **template collection**. A unique ID, the **X-ID**, identifies each collection. Devices publish on <kbd>s/uc/&lt;X-ID></kbd> and receive on <kbd>s/dc/&lt;X-ID></kbd>. For details, see [Custom templates (SmartREST 2.0)](/smartrest/smartrest-two/).
 
+A template collection contains two kinds of templates:
 
-### How are templates registered? {#how-are-templates-registered}
+* A **request template** describes how to turn a row from the device into a REST API request. For example, the following request template with the ID 999 creates a measurement of the type `c8y_MyMeasurement` with one custom value:
 
-As described above, a client using SmartREST will first ask if its SmartREST templates are already known to the server. This is done with an empty SmartREST request:
+    ```text
+    10,999,POST,MEASUREMENT,,c8y_MyMeasurement,,c8y_MyMeasurement.M.value,NUMBER,
+    ```
 
-```http
-POST /s HTTP/1.1
-Authorization: <AUTHORIZATION>
-X-Id: Device_1.0
-```
+    The device then sends only the template ID, the time, and the value. An empty time means server time:
 
-If the device implementation is known, the response will return an ID that can be used as "shorthand" in the "X-Id" header of later requests.
+    ```text
+    999,,25
+    ```
 
-```http
-HTTP/1.1 200 OK
+* A **response template** describes which values to extract from a JSON object, such as an operation, and send to the device. It uses JSONPath expressions. For example, the following response template with the ID 888 applies to operations that contain the fragment `c8y_Message` and extracts the text of the message:
 
-20,<id>
-```
+    ```text
+    11,888,,c8y_Message,c8y_Message.text
+    ```
 
-If the device implementation is unknown, the response will be:
+    When an operation with the text "Hello, world!" is created for the device, the device receives a row with the response template ID, the device identifier, and the extracted value:
 
-```http
-HTTP/1.1 200 OK
+    ```text
+    888,mySerialNumber,"Hello, world!"
+    ```
 
-40,"No template for this X-ID"
-```
+You define a template collection once per device implementation. All devices with the same implementation share the collection. Devices can create a collection themselves through MQTT, or you can create it in the Device Management application or with the REST API. For details, see [Managing template collections](/smartrest/managing-template-collections/).
 
-In this case, create all templates used in your device implementation.
+### Choosing an approach {#choosing-an-approach}
 
-```http
-POST /s HTTP/1.1
-Authorization: <AUTHORIZATION>
-X-Id: Device_1.0
+Use the following order for a new device integration:
 
-10,1,POST,/measurement/measurements,application/vnd.com.nsn.cumulocity.measurement+json,,%%,NOW UNSIGNED NUMBER,{ "time": "%%", "type": ... }
-```
+1. Use [static templates](/smartrest/mqtt-static-templates/) wherever they cover your messages.
+2. Add [custom templates (SmartREST 2.0)](/smartrest/smartrest-two/) for the remaining messages.
+3. Use [JSON via MQTT](/smartrest/json-via-mqtt/) only in addition to SmartREST. JSON via MQTT is not a standalone interface.
 
-In this example, `10` refers to a request template (whereas "11" would refer to a response template). The template is number `1`, so SmartREST requests using this template have a "1" in their first column. The template refers to a `POST` request to the endpoint <kbd>/measurement/measurements</kbd> with a content type of `application/vnd.com.nsn.cumulocity.measurement+json`. The placeholder used in the template is `%%`. The placeholders are a time stamp (`NOW`), an unsigned number and a general number. Finally, the last column contains the body of the template to be filled in a POST request.
+### Where SmartREST is available {#where-smartrest-is-available}
 
-### How are responses handled? {#how-are-responses-handled}
+* SmartREST 2.0 is available only over MQTT, through the {{< product-c8y-iot >}} MQTT implementation. For details, see [MQTT](/device-integration/mqtt/).
+* The MQTT Service provides Preview support for SmartREST 1.0, SmartREST 2.0, and JSON via MQTT. For details, see [Core MQTT device support](/device-integration/mqtt-service/#core-mqtt-support).
+* SmartREST 1.0 is also available over HTTP on the endpoint <kbd>/s</kbd>. For details, see [SmartREST 1.0 (legacy)](/smartrest/smartrest-one/).
 
-The above example illustrated the handling of requests and request templates. For responses, [JSONPath](http://goessner.net/articles/JsonPath/) expressions translate {{< product-c8y-iot >}} REST responses into CSV. Assume, for example, that a device has a display and can show a message on it. An operation to update the message would look like:
+### In this section {#in-this-section}
 
-```json
-{
-	"c8y_Message": {
-		"text": "Hello, world!"
-	},
-	"creationTime": "2019-02-25T08:32:45.435+01:00",
-	"deviceId": "8789602",
-	"status": "PENDING"
-}
-```
-
-On the client side, the device mainly needs to know the text to be shown. In JSONPath, the `"text"` property is extracted using the following syntax:
-
-```javascript
-$.c8y_Message.text
-```
-
-In this syntax, `$` refers to the root of the data structure and the dot (`.`) selects an element from the data structure. For more details, refer to the [JSONPath](http://goessner.net/articles/JsonPath/) reference.
-
-A device usually queries for all operations that are associated with it and that have a status of PENDING. The standard {{< product-c8y-iot >}} response to such queries looks like:
-
-```json
-{
-	"operations": [{
-		"c8y_Message": {
-				"text": "Hello, world!"
-		},
-		"creationTime": "2014-02-25T08:32:45.435+01:00",
-		"deviceId": "8789602",
-		"status": "PENDING"
-	}, {
-		"c8y_Relay": {
-			"status": "OPEN"
-		}
-	}]
-}
-```
-
-The response contains a list of operations which can have different types. To work with such a structure, use the following response template:
-
-```shell
-11,2,$.operations,$.c8y_Message,$.c8y_Message.text
-```
-
-This means, value by value:
-
-* 11: This is a response template.
-* 2: It is the template number 2.
-* $.operations: The response is a list and the list's property is "operations".
-* $.c8y_Message: This template applies to responses with the property `c8y_Message`.
-* $.c8y_Message.text: The text will be extracted from the message and will be returned.
-
-The SmartREST client will thus get the following response:
-
-```http
-HTTP/1.1 200 OK
-
-2,0,"Hello, world!"
-```
-
-That is, the response was created using template 2, the template to translate display message operations. The response refer to the first request sent. The actual message to set is "Hello, world!".
+* [Getting started](/smartrest/getting-started/) walks you through connecting a device and using static and custom templates.
+* [Static templates](/smartrest/mqtt-static-templates/) lists all predefined templates.
+* [Custom templates (SmartREST 2.0)](/smartrest/smartrest-two/) describes request templates, response templates, and template collections.
+* [Managing template collections](/smartrest/managing-template-collections/) describes how to manage collections in the Device Management application.
+* [Message format](/smartrest/message-format/), [Processing modes](/smartrest/processing-modes/), [Handling of IDs](/smartrest/handling-of-ids/), [Errors](/smartrest/errors/), and the [MQTT quick reference](/smartrest/quick-reference/) are reference pages.
+* [JSON via MQTT](/smartrest/json-via-mqtt/) describes how to send JSON payloads in addition to SmartREST.
+* [SmartREST 1.0 (legacy)](/smartrest/smartrest-one/) documents SmartREST 1.0 for existing integrations.

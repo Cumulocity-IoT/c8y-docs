@@ -36,13 +36,17 @@ Inventory access via SmartREST is limited to inventory objects which are global 
 
 ### Data format {#data-format}
 
-The CSV (comma-separated values) format is used for communication with the SmartREST endpoint. The following rules must be followed to ensure a frictionless communication.
+The SmartREST endpoint <kbd>/s</kbd> uses the CSV (comma-separated values) format. Follow these rules for a frictionless communication:
 
 * Every linebreak must be encoded by the character sequence `\n`.
 * Values are always separated by a comma (`,`).
 * If a value contains double-quotes (`"`), commas (`,`), leading or trailing whitespaces, line-breaks (`\n`), carriage returns (`\r`) or tab stops, it must be surrounded by quotes (`"`). Contained double-quotes (`"`) must be escaped by prepending another double-quote (`""`).
 
-The same escaping rules apply to messages that will be sent from the server to the client.
+The same escaping rules apply to messages that the server sends to the client.
+
+{{< c8y-admon-info >}}
+These rules apply to SmartREST 1.0 over HTTP. Over MQTT, contained double-quotes are escaped with a backslash. For details, see [Message format](/smartrest/message-format/).
+{{< /c8y-admon-info >}}
 
 **Examples**
 
