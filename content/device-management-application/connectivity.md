@@ -15,7 +15,7 @@ sector:
 
 Devices that connect over a cellular network depend on their SIM card. If a device stops sending data, the cause can be the device, the SIM card, or the mobile network.
 
-The connectivity integration brings the SIM information into the Device Management application. On the **SIM management** tab of a device, you can:
+The connectivity integration brings the SIM information into the Device Management application. On the **Connectivity** tab of a device, you can:
 
 * See whether the SIM card is active and whether the device is online in the mobile network.
 * Activate or deactivate the SIM card.
@@ -62,7 +62,7 @@ The following sections describe:
 * How to [set up your Cisco IoT Control Center account](#setting-up-your-jasper-control-center-account), as an example.
 * How to configure the [connectivity for the SIM provider](#configuring-the-connectivity-for-the-sim-provider) in your {{< product-c8y-iot >}} tenant.
 * How to [link SIMs and mobile devices](#linking-sims-and-mobile-devices).
-* Which information is shown in the [SIM management tab](#connectivity-tab).
+* Which information is shown in the [Connectivity tab](#connectivity-tab).
 * How to [manage connectivity](#checking-connectivity) from the Device Management application.
 
 ### Setting up your Cisco IoT Control Center account {#setting-up-your-jasper-control-center-account}
@@ -110,7 +110,7 @@ A longer cache duration means less traffic to your SIM provider while a shorter 
 
 ### Linking SIMs and mobile devices {#linking-sims-and-mobile-devices}
 
-Switch to the Device Management application and navigate to a device that is connected through a SIM card managed by the SIM provider of your choice. The device should have a **SIM management** tab. If this tab is not shown, one of the following applies:
+Switch to the Device Management application and navigate to a device that is connected through a SIM card managed by the SIM provider of your choice. The device should have a **Connectivity** tab. If this tab is not shown, one of the following applies:
 
 * Your user does not have permissions for Connectivity.
 * The device is not linked to a SIM card.
@@ -126,7 +126,7 @@ If the ICCID is not shown automatically, check the following:
 
 * Determine the ICCID of the SIM card. It is printed on the SIM card and is visible in the SIM connectivity platform.
 * Enter the ICCID in the **Info** tab, then click **Save**.
-* Click **Reload** in the top menu bar to make the **SIM management** tab appear.
+* Click **Reload** in the top menu bar to make the **Connectivity** tab appear.
 
 
 {{< c8y-admon-info >}}
@@ -136,9 +136,9 @@ Note that it may take a few seconds until the tab appears for the first time on 
 
 Telefónica Kite Platform requires the following device configuration: ICCID (Integrated Circuit Card Identifier) and MSISDN (Mobile Station International Subscriber Directory Number).
 
-### SIM management tab {#connectivity-tab}
+### Connectivity tab {#connectivity-tab}
 
-In the **SIM management** tab you will find the following sections:
+In the **Connectivity** tab you will find the following sections:
 
 * Status
 * SMS
@@ -172,13 +172,13 @@ The **Sessions** section shows the log of data sessions carried out by the devic
 
 The **Audit logs** section lists all changes to the SIM card and its tariff. It shows the type of change, old and new values when the change was carried out by whom, and if it was successful.
 
-The **SIM management** tab does not update in real-time. To show current data, click the **Reload** in the top menu bar.
+The **Connectivity** tab does not update in real-time. To show current data, click the **Reload** in the top menu bar.
 
 ### Checking connectivity {#checking-connectivity}
 
 If you suspect that a device is not correctly reporting to {{< product-c8y-iot >}}, or it is not receiving commands, you can verify the connectivity status of the device.
 
-In the **SIM management** tab, check the following conditions:
+In the **Connectivity** tab, check the following conditions:
 
 * The SIM is activated. If the SIM card is not activated, you can activate it selecting "ACTIVE" from the "SIM status" dropdown menu. It may take a while until the SIM card is activated in the network. There may be a reset of the device needed to make it dial up to the network again.
 * The device is connected to the network. If the device is not connected to the network, this may have several reasons:
@@ -196,8 +196,8 @@ Data connectivity can be analyzed in various places:
 
 * If the device reports its network configuration, navigate to the **Network** tab and verify, potentially edit, APN settings.
 * If the device supports shell, navigate to the [**Shell** tab](/device-management-application/viewing-device-details/#shell) and verify, potentially edit, APN settings and roaming configuration.
-* Check the **Sessions** section on the **SIM management** tab to see if the device has been communicating earlier and how much traffic it used.
-* Check the **Audit logs** section on the **SIM management** tab to see if there were any recent changes to the SIM card.
+* Check the **Sessions** section on the **Connectivity** tab to see if the device has been communicating earlier and how much traffic it used.
+* Check the **Audit logs** section on the **Connectivity** tab to see if there were any recent changes to the SIM card.
 * Finally, click the cogwheel on the top right and select **SIM details** to navigate to the SIM configuration in Cisco IoT Control Center.
 
 {{< c8y-admon-info >}}
