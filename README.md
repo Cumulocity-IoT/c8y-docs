@@ -322,7 +322,6 @@ Agent skills for common tasks are in `.agents/skills/`. Agents use them when a t
 
 - `style-review` - Review documentation against the style guide.
 - `change-log-entry` - Write or revise a change log entry.
-- `move-page` - Move or rename pages without breaking links.
 - `doc-skills` - Write or review a documentation skill, including its API references.
 - `fix-broken-links` - Investigate and fix a failed Link Checker run.
 

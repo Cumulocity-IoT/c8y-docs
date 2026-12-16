@@ -22,7 +22,7 @@ Follow the style guide in `.agents/rules/style-guide.instructions.md` for every 
 For skills in `content/skills/`, also follow `.agents/rules/doc-skills.instructions.md`.
 
 - Keep heading IDs stable. Changing an ID breaks links to it.
-- When you move or rename a page, use the `move-page` skill.
+- When you move or rename a page, add the old URL to `aliases` (see "Redirects" in `README.md`).
 - Use the shortcodes for product and company names, as the style guide describes.
 
 ## Scope of changes
@@ -51,7 +51,7 @@ Skip the build for small text-only edits during interactive work, but run it bef
 ## Skills and rules
 
 - `.agents/rules/` - path-scoped rules, with front matter for Copilot (`applyTo`) and Claude Code (`paths`): the style guide for `content/` and the rules for documentation skills in `content/skills/`. Rules hold the standards that apply to every change.
-- `.agents/skills/` - agent skills for tasks: `style-review`, `change-log-entry`, `move-page`, `doc-skills` (write and review documentation skills), and `fix-broken-links` (investigate Link Checker runs). Skills hold the steps for a task. Read a skill's `SKILL.md` when the task matches its description.
+- `.agents/skills/` - agent skills for tasks: `style-review`, `change-log-entry`, `doc-skills` (write and review documentation skills), and `fix-broken-links` (investigate Link Checker runs). Skills hold the steps for a task. Read a skill's `SKILL.md` when the task matches its description.
 
 `.claude/skills`, `.claude/rules/agents`, `.gemini/skills`, and `.github/instructions` are symbolic links to these folders. Edit the files in `.agents/`, not through the links. On Windows, enable symbolic links in Git (`git config --global core.symlinks true`, with Developer Mode on) before you clone.
 
