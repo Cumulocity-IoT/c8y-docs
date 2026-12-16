@@ -19,11 +19,55 @@ sector:
 
 ### Introduction to device parameters {#introduction-to-device-parameters}
 
-Basically every IoT device carries some kind of dynamic state. Typical examples are the On/Off state of electromechanical relays, health indicators, for example the battery level, or the status of the network connection.
+Every connected device has values that operators care about: a relay that is on or off, a battery level, a reporting interval, or a Modbus register that sets a pump speed. Each device type exposes these values in its own way. Without a common model, reading or changing one of them requires knowing the device's command language or its configuration file format.
 
-In addition, most IoT devices are equipped with some sort of configuration options that control the behavior of the device. Examples here include the control of reporting intervals or domain-specific technical configuration options like Modbus registers.
+**Device parameters** give these values a common shape in {{< product-c8y-iot >}}. You define a parameter once, with a name, a data type, and whether it can be changed. The device reports the current value, and the **Parameters** tab in the device details shows it together with its change history. If the parameter is editable and the device supports updates, you change the value in the UI and {{< product-c8y-iot >}} sends a `c8y_ParameterUpdate` operation to the device.
 
-The **device parameters** feature of {{< product-c8y-iot >}} allows you to monitor, inspect, and modify such settings, independent of a particular device implementation.
+With device parameters you can:
+
+- See individual settings and state values at a glance, in the same way for every device type.
+- Change a single value without writing a command or editing a complete configuration file.
+- Trace when a value changed, which operation changed it, and whether the device applied it.
+- Give applications and AI agents one documented interface for reading and writing device values.
+
+Typical device parameters include:
+
+- **Operating state**: relay on or off, operating mode, and firmware feature flags.
+- **Health indicators**: battery level, signal strength, and network connection status.
+- **Settings**: reporting and sampling intervals, alarm thresholds, and Modbus register values.
+
+Device parameters are the right tool for individual, named values with a known type. To run arbitrary commands on a device, use the **Shell** tab. To read or replace a complete configuration file, use the **Configuration** tab. For details, see [Choosing between parameters, shell commands, and configuration files](#choosing-between-parameters-shell-commands-and-configuration-files).
+
+### How device parameters work {#how-device-parameters-work}
+
+A device parameter is defined in the platform, reported by the device, and optionally changed through an operation. It goes through the following steps:
+
+1. **Model the parameter.** Define it as an asset property in the **Property Library** of the Digital Twin Manager application. For details, see [Modeling device parameters](#modeling-device-parameters).
+2. **Report the value.** The device sends a `c8y_ParameterUpdate` event when a value changes. {{< product-c8y-iot >}} stores the current value on the device's managed object and keeps the events as the change history. For details, see [Device management & connectivity > Device integration > Fragment library > Device parameter](/device-integration/fragment-library/#device-parameter).
+3. **View the value.** The **Parameters** tab lists every parameter reported by the device with its title, key, value, and type. Expand an entry to see the operations that changed it and the history of its values.
+4. **Change the value.** For an editable parameter on a device that supports updates, click **Edit**. {{< product-c8y-iot >}} creates a `c8y_ParameterUpdate` operation. The device applies the new value and reports it back with a new event.
+
+Because the definition is stored in the platform and not in the device, the same parameter looks and behaves the same way on every device type that reports it.
+
+### Choosing between parameters, shell commands, and configuration files {#choosing-between-parameters-shell-commands-and-configuration-files}
+
+Device parameters, shell commands, and configuration files all change how a device behaves. They differ in what you work with: one typed value, a free-text command, or a complete file.
+
+| | Device parameters | Shell commands | Configuration files |
+|---|---|---|---|
+| What you work with | One named value with a data type | Free text in the device's own command language | A complete configuration, as a text snapshot or a file from the repository |
+| Example | Set the reporting interval to 60 seconds | Run an AT command on a modem to check the signal quality | Replace the complete agent configuration file on a gateway |
+| What the operator needs to know | The meaning of the value | The device's command syntax | The configuration file format |
+| How the platform shows it | Each value in its own row, with key, type, current value, and change history | The command and its text output, with no link to the device state | The whole file in an editor, not the individual values inside it |
+| Current value visible without a request | Yes | No | No, you request a snapshot |
+
+**Use device parameters** when you read or change a single value that operators, dashboards, or automations refer to by name, and you want its current value and history in the platform.
+
+**Use shell commands** when you need a one-off or diagnostic action that has no model in the platform, such as checking a log, testing connectivity, or running a vendor-specific command. Shell commands are flexible but untyped. The platform does not validate them and does not track their effect on the device state.
+
+**Use configuration files** when the settings only exist as a file that the device or its software reads, such as an agent configuration file or a vendor-specific binary format. The platform stores and transfers the file, but does not need to know the individual values inside it.
+
+The three approaches work together. For example, install the agent configuration file on a gateway, monitor and adjust its reporting interval as a parameter, and use the shell to troubleshoot the gateway when something goes wrong. If you run the same shell command repeatedly to read or set one value, model that value as a parameter instead.
 
 ### Viewing and modifying device parameters {#viewing-and-modifying-device-parameters}
 
