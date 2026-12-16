@@ -42,6 +42,8 @@ For example, the following row uses the static template 211 to create a temperat
 
 {{< product-c8y-iot >}} expands the row into a request to the measurement API, with the device as the source and the server time as the timestamp. In the other direction, {{< product-c8y-iot >}} compresses operations and other responses from their JSON format into rows before it sends them to the device.
 
+![SmartREST overview: templates translate CSV rows on MQTT topics into REST API requests and translate operations back into rows](/images/smartrest/smartrest-overview.svg)
+
 ### Static templates and custom templates {#static-templates-and-custom-templates}
 
 SmartREST knows two kinds of templates:
