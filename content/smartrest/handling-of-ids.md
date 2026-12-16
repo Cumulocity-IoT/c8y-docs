@@ -22,12 +22,12 @@ To remove the necessity of persisting the ID on the device, {{< product-c8y-iot 
 
 A typical device start looks like this:
 
-![REST Receiving Device ID](/images/mqtt/exampleRestDeviceId.png)
+![With REST, the client asks for the device ID and keeps it in memory](/images/smartrest/rest-device-id.svg)
 
 With MQTT, we automatically use the identity API with the MQTT clientId.
 This removes the necessity to tell the ID to the device, and because the client sends also the other data on this connection, we can associate every measurement, alarm, event, and so on with the correct device.
 
-![MQTT Automatically Resolve ID](/images/mqtt/exampleMqttDeviceId.png)
+![With MQTT, the server resolves the device ID from the external ID of the connection](/images/smartrest/mqtt-device-id.svg)
 
 #### Example 2: ID of alarms {#example-2-id-of-alarms}
 
@@ -35,9 +35,9 @@ When a client creates an alarm using the REST API, it must ensure that it gets t
 
 The client will need this ID to later update the alarm, for example, to status CLEARED, if the alarm is not active anymore.
 
-![REST Handling Alarms](/images/mqtt/exampleRestAlarmId.png)
+![With REST, the client keeps the alarm ID to clear the alarm](/images/smartrest/rest-alarm-id.svg)
 
 In {{< product-c8y-iot >}}, a device can only have a single alarm per type in status ACTIVE. If it creates another alarm with the same type, it will get de-duplicated.
 Therefore, the MQTT implementation uses the type of an alarm as identifier. The client must only send which type of alarm has been resolved, and the server will find the correct alarm object.
 
-![MQTT Handling Alarms](/images/mqtt/exampleMqttAlarmId.png)
+![With MQTT, the client clears an alarm by its type](/images/smartrest/mqtt-alarm-id.svg)

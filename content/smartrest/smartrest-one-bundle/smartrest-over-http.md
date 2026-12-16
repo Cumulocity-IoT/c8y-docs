@@ -8,7 +8,7 @@ layout: redirect
 
 Devices and other clients connect to the SmartREST endpoint <kbd>/s</kbd> on {{< product-c8y-iot >}} and send their data in rows of comma-separated values. The SmartREST proxy of {{< product-c8y-iot >}} expands these rows into standard {{< product-c8y-iot >}} REST API requests. In the same way, the proxy compresses the JSON responses from {{< product-c8y-iot >}} into comma-separated values before it sends them back to the device.
 
-![SmartREST architecture](/images/rest/smartrest.png)
+![SmartREST 1.0 architecture: the SmartREST proxy expands CSV rows into REST API requests](/images/smartrest/smartrest-one-architecture.svg)
 
 To translate comma-separated values into REST requests, devices register templates with {{< product-c8y-iot >}}. The templates contain the expanded REST requests with placeholders. The SmartREST proxy fills the placeholders with the comma-separated values, in order. For responses, the templates describe which values to pick from the structured REST response to construct comma-separated values.
 
@@ -16,7 +16,7 @@ Templates are associated with software or firmware versions of a device. A parti
 
 The following image illustrates this process. A device with the implementation version "Device_1.0" starts communicating through SmartREST. After it retrieves its credentials, the device asks the SmartREST proxy if its template is already known. If the template is not found on the server, the device sends its template in a single static text request to {{< product-c8y-iot >}}. After this procedure, all similar devices that use the template can communicate through SmartREST without sending the template again.
 
-![SmartREST templates](/images/rest/templates.png)
+![SmartREST 1.0 template registration: check the X-ID, register the templates, then send data](/images/smartrest/smartrest-one-templates.svg)
 
 The example also illustrates the translation process. In "Template 1", `"%%"` is a placeholder that the SmartREST proxy fills. The proxy fills `"time"` with a server-side timestamp. The remaining placeholders are filled with request data. The proxy interprets the line `1,200,20.5` in the example request as follows:
 
