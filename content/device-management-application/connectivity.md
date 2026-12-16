@@ -13,7 +13,16 @@ sector:
 * [Platform administration > {{< standard-tenant >}} administration > Changing settings > Connectivity](/standard-tenant/changing-settings/#connectivity) for information on how to change the connectivity settings via the UI.
 {{< /c8y-admon-related >}}
 
-The Connectivity agent, which works from within the {{< product-c8y-iot >}} Device Management application, provides basic information on mobile devices and additional connectivity details.
+Devices that connect over a cellular network depend on their SIM card. If a device stops sending data, the cause can be the device, the SIM card, or the mobile network.
+
+The connectivity integration brings the SIM information into the Device Management application. On the **Connectivity** tab of a device, you can:
+
+* See whether the SIM card is active and whether the device is online in the mobile network.
+* Activate or deactivate the SIM card.
+* Send text messages to the device, for example, to set APN parameters.
+* Monitor data, text message, and voice usage to keep track of costs.
+
+This helps you find the cause of connectivity problems faster and manage your SIM cards where you already manage your devices.
 
 The {{< product-c8y-iot >}} platform integrates with the following SIM connectivity platforms:
 
