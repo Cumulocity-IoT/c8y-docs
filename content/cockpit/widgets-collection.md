@@ -100,7 +100,7 @@ The resulting table is visualized as follows:
 On the dashboard, you can sort the table by using the sort button in the header of a column.
 
 {{< c8y-admon-info >}}
-Columns that show computed properties, such as **Last measurement** or **Alarm count today**, are sorted in the browser. The sorting applies only to the rows that are loaded on the current page. All other columns are sorted across all pages. The values of computed properties are loaded once and updated when the table is refreshed. A refresh also applies the sort again.
+Columns that show computed properties, such as **Last measurement** or **Alarm count today**, are sorted only within the current page, while all other columns are sorted across all pages. The values of computed properties are loaded when the table loads. When the table is refreshed, the values and their order are updated.
 {{< /c8y-admon-info >}}
 
 #### To add properties {#to-add-properties}
