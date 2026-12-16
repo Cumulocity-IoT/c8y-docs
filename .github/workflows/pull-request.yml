@@ -64,6 +64,28 @@ jobs:
         hugo \
           --baseURL "${{ env.BASEURL }}/"
 
+    - name: Lint llms.txt
+      if: ${{ github.event.pull_request.state != 'closed' }}
+      run: |
+        # Reads public/ from the build above. Release branches without llms.txt templates
+        # have nothing to lint.
+        if ls public/llms.txt >/dev/null 2>&1; then
+          node scripts/lint-llmstxt.mjs
+        else
+          echo "No public/llms.txt, skipping"
+        fi
+
+    - name: Check skill API references
+      if: ${{ github.event.pull_request.state != 'closed' }}
+      run: |
+        # Downloads the OpenAPI specifications listed in data/apis.json and checks the
+        # operations, methods and paths that skills reference. Release branches have no skills.
+        if [ -d content/skills ] && [ -f data/apis.json ]; then
+          python3 scripts/check_skill_api_refs.py
+        else
+          echo "No content/skills, skipping"
+        fi
+
     - name: Validate agent skills
       if: ${{ github.event.pull_request.state != 'closed' }}
       run: |

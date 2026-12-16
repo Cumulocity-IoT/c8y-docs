@@ -74,8 +74,9 @@ async function run() {
     }
     const __filename = fileURLToPath(import.meta.url);
     const __dirname = path.dirname(__filename);
-    const styleGuidePath = path.join(__dirname, "..", ".github", "copilot-instructions.md");
-    const STYLE_GUIDE_TEXT = fs.readFileSync(styleGuidePath, "utf8");
+    const styleGuidePath = path.join(__dirname, "..", ".agents", "rules", "style-guide.instructions.md");
+    // Drop the rule front matter (applyTo/paths), which is for AI agents, not part of the guide.
+    const STYLE_GUIDE_TEXT = fs.readFileSync(styleGuidePath, "utf8").replace(/^---\n[\s\S]*?\n---\n+/, "");
 
     const { data: files } = await octokit.rest.pulls.listFiles({ owner, repo, pull_number});
     console.log("PR context:", { owner, repo, pull_number });
