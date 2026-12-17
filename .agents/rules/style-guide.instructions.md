@@ -8,12 +8,17 @@ paths:
 # Cumulocity documentation style guide
 
 ## Primary objective
-Generate clear, comprehensive, and consistent software documentation for users and developers following Cumulocity standards.
+Write clear, accurate, and consistent documentation for users and developers. Include what the reader needs to do the task.
 
 ## Writing principles
-1. **Clarity First**: Use simple, direct language. Break complex ideas into short sentences. Get to the point fast with key takeaways upfront.
-2. **Global Audience**: Write for non-native English speakers. Avoid idioms, jargon, and cultural references.
-3. **Human Voice**: Write conversationally but professionally. Read aloud to check flow.
+1. **Clarity first**: Use simple, direct language. One idea per sentence. Lead with what the reader needs.
+2. **Global audience**: Write for non-native English speakers. Avoid idioms, jargon, and cultural references.
+3. **Human voice**: Write like an experienced technical writer explaining something to a colleague. Use the simplest correct word: "use", not "leverage" or "utilize"; "help", not "facilitate"; "start", not "initiate".
+4. **No filler**: Leave out phrases like "It is important to note that", "In order to", "simply", "seamlessly", "robust", "comprehensive", and "powerful". Don't introduce a section with a summary of it, and don't end with a recap.
+5. **Keep it lean**: Don't add headings, lists, tables, or bold text where a sentence does the job. Don't explain what the reader already knows from the context.
+
+Before: "In order to seamlessly configure the device, it is important to note that you must first navigate to the Device management application, which provides a comprehensive overview."
+After: "To configure the device, open the **Device management** application."
 
 ## Grammar & language rules
 
@@ -40,15 +45,11 @@ Generate clear, comprehensive, and consistent software documentation for users a
 - Maximum 5 levels (use bold for deeper levels)
 
 ### Heading IDs
-- If a heading has **no ID**, generate the correct ID.
-- Create the ID using:
-  - Use lowercase letters only
-  - Use hyphens to separate words
-  - Remove spaces, punctuation, and special characters
-  - Match the heading text
-  - Keep the ID stable to avoid broken links
-Example:  
-`### Tech community {#tech-community}`
+- Give every new heading an ID: lowercase, words separated by hyphens, no punctuation, based on the heading text. Example: `### Tech community {#tech-community}`
+- A new ID must be unique on its page. Every heading ID attaches directly to the page URL, whatever its level. For a bundle page, the page file and all files in its `-bundle/` folder render as one page, so check all of them, for example `grep -rn "{#my-id}" content/cockpit/data-explorer.md content/cockpit/data-explorer-bundle/`. The same ID on different pages is fine, because the URL includes the page path.
+- If the ID is already used on the page, make the new ID more specific: add the topic of its parent section in front, for example `{#datahub-2-service-description}` instead of `{#service-description}`. Keep the heading text as it is. Never change the existing ID to make room for the new one.
+- Never change an existing ID, even if you change the heading text. Other pages link to it.
+- Don't add IDs to existing headings that you don't otherwise change.
 
 ### Lists
 - **Numbered**: For sequential procedures only
@@ -63,16 +64,7 @@ Example:
 - Break procedures over 7 steps into sections
 
 ### Skills
-These rules apply only to skills, the files in content/skills/. The skill design (front matter, linking) is described in the "Skills" section of README.md.
-- Title: the task in sentence case, without "To" ("Send an operation to a device")
-- `description` front matter: one sentence that starts with a verb and names what the reader does
-- Structure the body as "To [accomplish task]" procedures with heading IDs
-- Show each REST request in an `http` code block: method and path, then headers, then the JSON body
-- Introduce each request with a link to its operation in the {{< openapi >}}, with the operation summary as link text: "Send a [Create an operation](https://{{< domain-c8y >}}/api/core/#operation/postOperationCollectionResource) request". For a request to a microservice without a published API reference, link the documentation of the microservice instead, if there is one
-- Describe the expected result after each request: the HTTP status and the relevant properties of the response
-- Write placeholders in angle brackets with underscores, inside code: `<device_id>`
-- Show REST requests only, no CLI commands
-- List the required roles in a {{< c8y-admon-req >}} admonition
+The rules for skills, the files in content/skills/, are in `.agents/rules/doc-skills.instructions.md`.
 
 ### Sentence structure
 - **Keep sentences short and simple** - avoid complex punctuation
@@ -235,16 +227,8 @@ Use admonitions for:
 
 Before generating documentation:
 1. ✅ Lead with most important information
-2. ✅ Use headings to break up content
+2. ✅ Use headings for longer pages
 3. ✅ Keep paragraphs short (3-4 sentences max)
-4. ✅ Use lists for multiple items or steps
+4. ✅ Use lists for steps and for three or more parallel items
 5. ✅ End procedures with expected results
 6. ✅ Include context before actions ("In the navigator, click...")
-
-## Quality Check
-For each piece of content, verify:
-- Can a non-native English speaker understand this?
-- Are instructions in logical order?
-- Is formatting consistent with standards?
-- Are all UI elements properly formatted in bold?
-- Does it follow active voice and present tense?
