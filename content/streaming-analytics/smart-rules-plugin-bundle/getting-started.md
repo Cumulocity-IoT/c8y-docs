@@ -8,7 +8,7 @@ layout: redirect
 
 The smart rules (NEW) plugin lets you create and manage rules directly from the context of a device, group, or asset in applications such as Device Management and Cockpit.
 
-Each rule is a **rule instance** of a **rule template**. A rule template defines what the rule does and which parameters you configure. The plugin offers two kinds of rule templates:
+Each rule is an **instance** of a **rule template**. A rule template defines what the rule does and which parameters you configure. The plugin offers two kinds of rule templates:
 
 - Rule templates with the **Official** label are Analytics Builder samples that {{< product-c8y-iot >}} provides. They are ready to use. You do not need to create or open an Analytics Builder model.
 - Rule templates with the **Custom** label are Analytics Builder models that are created in your tenant and that have template parameters with the value selection set to "From Context".
@@ -53,49 +53,55 @@ Users with the **CEP management** permission with the ADMIN level can also creat
 
 ### Creating your first smart rule {#creating-your-first-smart-rule}
 
-This section shows you how to create a rule from a rule template with the **Official** label. The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
+This section shows you how to create a rule from the prebuilt Analytics Builder sample "On measurement explicit threshold create alarm". The rule creates an alarm when a measurement value of a device is within a threshold range, and clears the alarm when the value leaves the range.
 
 At least one device must be registered in {{< product-c8y-iot >}}. Preferably, this device already sends measurements to {{< product-c8y-iot >}}.
 
-#### To create a smart rule from a rule template with the Official label {#to-create-a-smart-rule-from-an-official-rule-template}
+#### To create a smart rule from a prebuilt sample {#to-create-a-smart-rule-from-a-prebuilt-sample}
 
 1. In the Device Management application, navigate to **Devices** > **All devices** and select a device.
 2. Click the **Smart rules** tab with the **New** label.
    ![Smart rules tab](/images/streaming-analytics/smart-rules-plugin/empty-smart-rule.png)
 3. Click **Add rule**.
+
    The **Add rule** dialog lists the rule templates that apply to the current context. Each rule template shows an **Official** or **Custom** label. To find a rule template, enter a part of its name, description, or tag in the search field.
+
    ![Add rule dialog with Official and Custom labels](/images/streaming-analytics/smart-rules-plugin/add-rule-dialog.png)
 4. Select the rule template "On measurement explicit threshold create alarm" and click **OK**.
+
    The plugin creates the rule immediately as an inactive rule with a default name, and opens it. **Cancel** discards your unsaved changes, but does not remove the rule. If you do not want to keep the rule, click **Delete**.
 5. Configure the rule:
    - At the top of the rule, click the default name and enter a name for the rule. A name is mandatory. It must be unique among the rules of the device, group, or asset.
    - Optionally, add a note.
    - The **Device or group of devices** parameter takes its value from the current context. You cannot change it.
    - In **Input fragment and series**, enter the fragment and series of the measurement that the rule monitors, for example, `c8y_Temperature.T`.
-   - In **Threshold lower range** and **Threshold upper range**, enter the range of values for which the rule creates an alarm.
    - Optionally, change **Alarm type** and **Alarm text**.
+   - In **Threshold lower range** and **Threshold upper range**, enter the range of values for which the rule creates an alarm.
 6. Click **Save** to save the rule. To save and activate the rule at the same time, switch the rule to **Active**.
 
-The rule is shown in the list of rules with its status (**Active** or **Inactive**). While the rule is active, it creates an alarm when a measurement value enters the threshold range, and clears the alarm when a value leaves the range.
+The rule is shown in the list of rules. An active rule is shown with the **ACTIVE** tag. While the rule is active, it creates an alarm when a measurement value enters the threshold range, and clears the alarm when a value leaves the range.
 
 ![Smart rules list](/images/streaming-analytics/smart-rules-plugin/smart-rules-list.png)
 
-You can create rules from groups and assets in the same way. For a group or an asset, you also select the deployment target, see [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
+You can create rules from groups and assets in the same way. For an asset, you also select the deployment target, see [Selecting the deployment target](/streaming-analytics/smart-rules-plugin/#selecting-the-deployment-target).
 
-#### To create a smart rule from a rule template with the Custom label {#to-create-a-smart-rule-from-a-custom-rule-template}
+#### Creating your own rule templates {#creating-your-own-rule-templates}
 
-If the rule templates with the **Official** label do not cover your use case, a user with the **CEP management** permissions creates a rule template in Analytics Builder. Such a rule template is an Analytics Builder model with the following properties:
+If the samples do not cover your use case, you can create your own rule template in Analytics Builder. You need the **CEP management** permissions. You can do this in two ways:
+
+- **Customize a sample**: Use **Create model from sample** to create a copy of a sample, and change the copy as required. Changes to the copy do not affect the original sample. See [Creating a model from a sample](/streaming-analytics/analytics-builder/#creating-a-model-from-a-sample).
+- **Build your own model**: Create a new model and add the blocks that you need. See [Adding a new model](/streaming-analytics/analytics-builder/#adding-a-new-model).
+
+To use the model as a rule template, it must have the following properties:
 
 - The model has a template parameter for the input source, with **Value Selection** set to "From Context".
 - In this template parameter, **Restrict to** includes the context types where the rule is available, for example, "Device".
 
 For details, see [Define template parameters](/streaming-analytics/analytics-builder/#to-define-the-template-parameters-for-the-instances-of-the-current-model).
 
-After you save the model, it is shown with the **Custom** label in the **Add rule** dialog. Create a rule from it in the same way.
+After you save the model, it is shown in the list of rule templates in the **Add rule** dialog, with the **Custom** label.
 
-{{< c8y-admon-info >}}
-To change the logic of a rule template with the **Official** label, use **Create model from sample** in Analytics Builder to create a duplicate of the sample. The duplicate is shown with the **Custom** label. Changes to the duplicate do not affect the original sample.
-{{< /c8y-admon-info >}}
+You can also create instances of the model in the Analytics Builder instance editor. These instances are shown as rules in the plugin only when their mode is set to **Production**. Instances in other modes are under development or testing and are not shown in the plugin.
 
 ### Troubleshooting {#troubleshooting}
 
