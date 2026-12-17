@@ -1,6 +1,6 @@
 ---
 date: '2026-12-15'
-title: Digital Twin Manager includes AI Assist Manager plugin by default
+title: Assistant plugin loaded by default in the Digital Twin Manager application
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -25,8 +25,4 @@ environment_availability:
   - label: cumulocity.com
     date: '2026-12-11'
 ---
-The AI Assist Manager plugin is now included with Digital Twin Manager
-out of the box, eliminating the need for manual setup. Previously,
-tenant administrators had to add the plugin to the Digital Twin Manager
-application manually after installation. With this change, the plugin is
-automatically available when you access Digital Twin Manager.
+The Assistant plugin adds AI-based help to applications. Previously, the Digital Twin Manager application did not load this plugin by default. Now, the Digital Twin Manager application loads the Assistant plugin automatically, so the Assistant is available as soon as you open the application. Existing tenants, users, applications, and devices require no changes to use the Assistant. The Assistant is shown only if your user and your tenant meet the [requirements](/assistant/administering-the-assistant/#requirements).
