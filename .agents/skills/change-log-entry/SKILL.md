@@ -36,6 +36,8 @@ Use a single paragraph for most entries. Use more only for breaking changes, mig
 
 Follow the style guide: present tense, active voice, bold for UI elements, and the proper names from the terminology list. Describe the change in neutral terms, without marketing words such as "powerful" or "seamless".
 
+Keep every fact users need, even if the entry gets longer: what changed, who is affected, and what they must do. Cut words, not facts.
+
 ## Step 4: Add a link
 
 If the change relates to a documented feature or requires user action, end with a link to the page:
