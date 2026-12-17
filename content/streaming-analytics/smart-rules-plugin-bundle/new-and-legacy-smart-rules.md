@@ -24,6 +24,7 @@ Smart rules (NEW) have the following advantages:
 |Rule templates|Prebuilt Analytics Builder samples and your own Analytics Builder models.|A fixed set of rule templates.|
 |Where you create rules|The **Smart rules** tab with the **New** label of a device, group, or asset in Device Management, Cockpit, and other applications with the plugin.|In Cockpit, the **Smart rules** tab of a device or group, or the **Global smart rules** page. In Device Management, **Create smart rule** on an operation.|
 |Deployment target|A device, a group, or an asset. A rule on a group applies to all devices beneath the group, including the devices in its subgroups.|A device, a group and its direct children, or the whole inventory (global smart rules).|
+|Programmatic access|The Smart Rules API, documented in the [{{< openapi >}}](https://cumulocity.com/api/smartrules).|The REST API of the Smartrule microservice.|
 |Restricting the available samples|With the `smartrules.samples.allowlist` tenant option.|Not available.|
 
 ### Migrating from legacy smart rules {#migrating-from-legacy-smart-rules}
