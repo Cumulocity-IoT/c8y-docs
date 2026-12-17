@@ -437,6 +437,14 @@ After you have changed a tenant option using a REST request, the correlator will
 </thead>
 <tbody>
   <tr>
+    <td><code>aiAgent.maxReplyChars</code></td>
+    <td>The maximum number of characters of the text reply of an AI agent that the AI Agent Prompt block outputs. The block cuts a longer reply and writes a warning to the log. The default value is 10,000. The maximum value is 1,000,000. A value above the maximum is set to the maximum value. A value that is zero, negative, or not a number is set to the default value. The block does not cut the reply of an agent that returns an object. See also <a href="/streaming-analytics/analytics-builder/#ai-agents-controlling-calls">Controlling the number of calls</a>.</td>
+  </tr>
+  <tr>
+    <td><code>aiAgent.maxVariableChars</code></td>
+    <td>The maximum number of characters of the text of each variable that the AI Agent Prompt block marks as device data and sends to an AI agent. The block cuts a longer text and writes a warning to the log. The default value is 4,000. The maximum value is 100,000. A value above the maximum is set to the maximum value. A value that is zero, negative, or not a number is set to the default value. See also <a href="/streaming-analytics/analytics-builder/#ai-agents-device-data">Device data in the prompt</a>.</td>
+  </tr>
+  <tr>
     <td><code>aiAgent.timeoutSecs</code></td>
     <td>The time in seconds that the AI Agent Prompt block waits for a call to an AI agent, including the rounds after a denied tool. After this time, the call ends with the error <code>TIMED_OUT</code> and the block drops a later reply. The default value is 110. The minimum value is 1 and the maximum value is 110. A value outside this range is set to the nearest limit. See also <a href="/streaming-analytics/analytics-builder/#ai-agents-controlling-calls">Controlling the number of calls</a>.</td>
   </tr>
