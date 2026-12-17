@@ -170,7 +170,7 @@ The tools are off by default. Your operator turns them on when deploying Lake An
 If Lake Analytics is already installed on your tenant, your operator must create the application again to turn on the tools. The application receives the permission for the tools only when it is created.
 {{< /c8y-admon-info >}}
 
-When the tools are on, Lake Analytics adds the MCP server `analytics` to the AI Agent Manager. To use the tools, assign them to an agent on the tab **Tools** of the agent. If you remove the MCP server, Lake Analytics adds it again after some minutes.
+When the tools are on, Lake Analytics adds the MCP server `analytics` to the AI Agent Manager. To use the tools, assign them to an agent on the tab **Tools** of the agent. If you remove the MCP server, Lake Analytics adds it again within about 1 minute.
 
 An agent reads only the data that the user of the agent can read. Agents cannot read the data of another tenant.
 
