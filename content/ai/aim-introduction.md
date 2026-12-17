@@ -28,11 +28,6 @@ helpcontent:
 To get started, open **AI Agent Manager** > **Control panel** in the Administration application and add a model configuration. Tested providers include Anthropic, OpenAI, Google Gemini, and Azure OpenAI. Use **Test configuration** to validate your settings before saving them. Without a model configuration, the Cumulocity platform is never connected to any external Large Language Model (LLM) provider."
 ---
 
-
-{{< c8y-admon-preview >}}
-The feature is currently in Public Preview and might change or is not feature complete. While we try to keep changes as low as possible, breaking changes and feature removals happen. To enable the feature, open the right drawer (by clicking on your username initials) in the Administration application and select **Manage preview features**. Then activate the toggle next to **AI Agent Manager**.
-{{< /c8y-admon-preview >}}
-
 The AI Agent Manager is the part of the [agentic AI capabilities](/ai-intro/ai-overview/) of {{< product-c8y-iot >}} in which you build, govern, and monitor AI agents.
 
 The AI Agent Manager enables you to create and manage AI agents—intelligent assistants that help users interact with your IoT data and systems through natural language conversations. Instead of building custom AI integrations from scratch, you configure pre-built agents that understand your specific use cases and have access to the tools required to be helpful.
@@ -89,7 +84,9 @@ For how agents, tools, and the LLM provider fit together, see [Architecture and 
 
 ### Navigating the AI Agent Manager {#navigating-the-ai-agent-manager}
 
-Once the preview feature is enabled, the **AI Agent Manager** appears as its own entry in the navigator of the Administration application. It contains the following pages:
+The AI Agent Manager is available in tenants for which AI agent capabilities have been activated. For details, see [Availability](/ai-intro/ai-overview/#availability).
+
+The **AI Agent Manager** appears as its own entry in the navigator of the Administration application. It contains the following pages:
 
 - **Control panel**: Turn all AI agents on or off for your tenant, configure the default provider, model, and API key, and set up the OpenTelemetry export. This page is only visible to users with ADMIN permission for the permission type "AI agent". See [Control panel](/ai/control-panel/).
 - **Agents**: Browse, create, configure, and test agents. See [Agents](/ai/agents/).
