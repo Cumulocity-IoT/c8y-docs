@@ -1,6 +1,6 @@
 ---
 date: ""
-title: add the aiAssistant option for an apps default assistant agent (#13712) [GRAFT][release/cd] (#13803)
+title: Applications can set the default agent of the Assistant with the aiAssistant option
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -14,4 +14,12 @@ build_artifact:
 ticket: MTM-67957
 version: 1025.22.0
 ---
-add the aiAssistant option for an apps default assistant agent (#13712) [GRAFT][release/cd] (#13803)
+Previously, only tenant administrators could choose the agent that the Assistant runs in an application, so every tenant had to configure it. Now, the Web SDK provides the `aiAssistant` application option. With this option, an application names its own default agent in the `runTime` options of its `cumulocity.config.ts` file:
+
+```ts
+runTime: {
+  aiAssistant: { defaultAgent: 'data-prep-assistant' }
+}
+```
+
+If another application or plugin ships the agent, set `fromApp` to the context path of that application or plugin. A default that an administrator sets for the application in the AI Agent Manager takes precedence over this option. Existing applications keep their current behavior, and you do not need to take any action.
