@@ -47,6 +47,7 @@ After: "To configure the device, open the **Device management** application."
 ### Heading IDs
 - Give every new heading an ID: lowercase, words separated by hyphens, no punctuation, based on the heading text. Example: `### Tech community {#tech-community}`
 - A new ID must be unique on its page. Every heading ID attaches directly to the page URL, whatever its level. For a bundle page, the page file and all files in its `-bundle/` folder render as one page, so check all of them, for example `grep -rn "{#my-id}" content/cockpit/data-explorer.md content/cockpit/data-explorer-bundle/`. The same ID on different pages is fine, because the URL includes the page path.
+- If the ID is already used on the page, make the new ID more specific: add the topic of its parent section in front, for example `{#datahub-2-service-description}` instead of `{#service-description}`. Keep the heading text as it is. Never change the existing ID to make room for the new one.
 - Never change an existing ID, even if you change the heading text. Other pages link to it.
 - Don't add IDs to existing headings that you don't otherwise change.
 
