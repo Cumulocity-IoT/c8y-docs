@@ -169,8 +169,8 @@ Only a multi-tenant microservice raises this alarm. A dedicated (per-tenant) mic
 The alarm text gives the likely cause. Depending on the cause, do the following:
 
 - **slow processing** or **slow processing in rule "&lt;rule&gt;"**: A smart function takes a long time for each message, or it receives more messages than it can process. Check the rule on the **Logs** page. See [Viewing the logs](#view-logs). Make the smart function faster, or filter out the messages that it does not need to process. See [Runtime behavior and limits](/data-preparation/smart-functions/#resource-limits).
-- **slow Cumulocity lookup**: Data Preparation looks up each device of the output by its external ID in {{< product-c8y-iot >}}, and these lookups are slow. For example, many new devices send messages at the same time, or {{< product-c8y-iot >}} responds slowly. Data Preparation clears the alarm when the lookups catch up.
-- **slow output to Cumulocity**: Your rules produce more output than Data Preparation can send to {{< product-c8y-iot >}}. Reduce the output. For example, put several values of a message into one measurement instead of one measurement each.
+- **slow {{< product-c8y-iot >}} lookup**: Data Preparation looks up each device of the output by its external ID in {{< product-c8y-iot >}}, and these lookups are slow. For example, many new devices send messages at the same time, or {{< product-c8y-iot >}} responds slowly. Data Preparation clears the alarm when the lookups catch up.
+- **slow output to {{< product-c8y-iot >}}**: Your rules produce more output than Data Preparation can send to {{< product-c8y-iot >}}. Reduce the output. For example, put several values of a message into one measurement instead of one measurement each.
 
 While the alarm is active, the rules process your device messages late, and more of your device messages wait for an acknowledgment. If the microservice that runs the rules restarts during this time, the source sends more messages again. See [Duplicate output after a restart](/data-preparation/smart-functions/#duplicate-output).
 
