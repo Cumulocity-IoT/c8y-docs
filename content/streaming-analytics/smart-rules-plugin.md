@@ -1,7 +1,7 @@
 ---
 weight: 35
 title: Smart rules (NEW) plugin
-description: "Create and manage Analytics Builder model instances from device and group contexts in Device Management, Cockpit, and Digital Twin Manager."
+description: "Create and manage smart rules directly from device, group, and asset contexts in Device Management and Cockpit."
 layout: bundle
 outputs:
   - html
@@ -12,5 +12,5 @@ sector:
 helpcontent:
 - label: smart-rules-plugin
   title: Smart rules (NEW)
-  content: "The smart rules plugin extends the capabilities of Analytics Builder within Streaming Analytics. It allows users to create, deploy, and manage Analytics Builder models directly from asset, device, and group contexts in applications like Device Management, Cockpit, and Digital Twin Manager."
+  content: "The smart rules (NEW) plugin lets you create, activate, and manage rules directly from asset, device, and group contexts in applications like Device Management and Cockpit. You create rules from prebuilt Analytics Builder samples or from your own Analytics Builder models. The rules run in Streaming Analytics."
 ---
