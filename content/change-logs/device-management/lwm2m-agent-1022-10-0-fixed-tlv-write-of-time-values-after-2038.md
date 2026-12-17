@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-16'
   - label: jp.cumulocity.com
     date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-17'
+  - label: cumulocity.com
+    date: '2026-12-17'
 ---
 Previously, when the LWM2M service wrote a time value later than January 19, 2038, 03:14:07 UTC to a device in TLV format, it encoded the value in 4 bytes only, and the device received 0. For example, the shell command `write /3/0/13 4294967296` set the current time of the device to January 1, 1970.
 

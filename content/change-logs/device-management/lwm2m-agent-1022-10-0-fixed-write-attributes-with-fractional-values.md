@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-16'
   - label: jp.cumulocity.com
     date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-17'
+  - label: cumulocity.com
+    date: '2026-12-17'
 ---
 Previously, the LWM2M service rejected fractional values for the write attributes step (`st`), less than (`lt`), and greater than (`gt`), although the LWM2M specification allows them. For example, the shell command `writeattr /3303/0/5700 pmin=1800&pmax=86400&st=1.0` failed with "Invalid write attributes: Unable to parse [1.0]".
 

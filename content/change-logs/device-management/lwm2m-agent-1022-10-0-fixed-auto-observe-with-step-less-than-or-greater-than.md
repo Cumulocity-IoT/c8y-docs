@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-16'
   - label: jp.cumulocity.com
     date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-17'
+  - label: cumulocity.com
+    date: '2026-12-17'
 ---
 Previously, when **Auto Observe** was turned on for a resource with a value for **Step**, **Less than**, or **Greater than**, the LWM2M service failed to write these attributes to the device at registration. This also happened for whole numbers, because the LWM2M service sends these values as decimal numbers, for example `gt=50.0`.
 

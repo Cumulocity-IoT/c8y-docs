@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-16'
   - label: jp.cumulocity.com
     date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-17'
+  - label: cumulocity.com
+    date: '2026-12-17'
 ---
 Previously, the shell command `cread /` failed, because the LWM2M service could not process the response of the device to a composite read of the root path.
 

@@ -1,5 +1,5 @@
 ---
-date:
+date: '2026-12-17'
 title: Legacy smart rules are deprecated
 change_type:
   - value: change-inv-3bw8e
@@ -13,6 +13,17 @@ build_artifact:
     label: apama-in-c8y
 ticket: PAB-5296
 version: 27.306.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-17'
+  - label: apj.cumulocity.com
+    date: '2026-12-16'
+  - label: jp.cumulocity.com
+    date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-14'
+  - label: cumulocity.com
+    date: '2026-12-15'
 ---
 
 Legacy smart rules in applications such as Cockpit and Device Management are now deprecated. Their removal is planned for H2 2027. Existing legacy smart rules continue to work until their removal, and there is no change to the user interface.

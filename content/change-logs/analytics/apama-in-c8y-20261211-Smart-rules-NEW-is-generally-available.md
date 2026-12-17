@@ -1,5 +1,5 @@
 ---
-date:
+date: '2026-12-17'
 title: Smart rules (NEW) is now generally available
 change_type:
   - value: change-inv-3bw8e
@@ -13,6 +13,9 @@ build_artifact:
     label: apama-in-c8y
 ticket: PAB-5459
 version: 27.342.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-17'
 ---
 
 Smart rules (NEW), previously available as a preview feature, is now generally available (GA).
