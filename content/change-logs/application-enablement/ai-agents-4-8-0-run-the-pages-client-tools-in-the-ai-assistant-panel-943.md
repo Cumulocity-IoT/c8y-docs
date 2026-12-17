@@ -1,6 +1,6 @@
 ---
 date: ""
-title: The Assistant uses the tools of the page you are on
+title: Assistant uses the tools of the page you are on
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
