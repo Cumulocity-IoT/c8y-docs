@@ -31,6 +31,4 @@ ROLES & PERMISSIONS:
 
 {{< product-c8y-iot >}} saves the changed contacts. Each section shows when its contact was last updated.
 
-Each contact is optional. To remove a contact, click **Clear** in its section, for example, **Clear billing contact**, and then click **Save**.
-
-If you leave the page with unsaved changes, a dialog asks you to confirm that you want to discard them.
+Each contact is optional. To remove a contact, click the clear button in its section, for example, **Clear billing contact**, and then click **Save**.
