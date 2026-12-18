@@ -1,5 +1,5 @@
 ---
-weight: 48
+weight: 44
 title: Logic
 layout: redirect
 ---
