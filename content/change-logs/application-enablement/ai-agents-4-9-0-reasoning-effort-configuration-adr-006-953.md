@@ -1,6 +1,6 @@
 ---
 date: ""
-title: reasoning effort configuration (ADR-006) (#953)
+title: Set the reasoning effort of AI agents
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -14,24 +14,8 @@ build_artifact:
 ticket: MTM-68188
 version: 4.9.0
 ---
-Agents set the reasoning effort with the AI SDK v7 portable `reasoning`
-option. The effort is a provider field, inherited from the Control panel
-like the model.
+You can now set how much reasoning effort a model spends before it answers. In the **Control panel** of the AI Agent Manager, the new **Reasoning effort** field offers the levels that the selected provider supports. With **Provider default**, the model uses its own default.
 
-- Add `reasoning` to the provider ('provider-default', 'none', 'minimal'
-  ... 'max'); 'provider-default' sends nothing to the provider
-- Inherit it from the Control panel unless the agent sets its own; a
-  forced Control panel provider also forces the effort
-- Turn on Google's includeThoughts for an effort, unless the agent sets
-  it; explicit providerOptions still win
-- Reject unknown levels and a top-level `agent.reasoning` with HTTP 400
-- Control panel: effort select with the levels of each provider, and a
-  warning with the number of agents that set their own effort when the
-  provider changes
-- Agent model configuration: effort row, inherited or overridden, with
-  notes when providerOptions already set an effort or for a custom
-  endpoint; validated in the JSON editor too
-- An agent with its own key locks the model, effort and endpoint on,
-  prefilled from the Control panel, as the backend does not merge them
-  into such a provider
-- Hide the effort for Perplexity and echo; Ollama offers Off and On
+Agents use the reasoning effort from the Control panel unless you override it in the model configuration of the agent. Agents with their own API key must set their own reasoning effort. For Ollama, you can turn reasoning on or off. Perplexity and the echo provider do not support a reasoning effort.
+
+Existing agents keep working as before, and you do not need to take any action.
