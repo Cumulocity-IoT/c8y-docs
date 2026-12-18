@@ -13,6 +13,12 @@ const toBeCreated = new Map<string, matter.GrayMatterFile<string>>();
 const toBeUpdated = new Map<string, (string | number)[]>();
 const toBeDeleted = new Map<string, number>();
 const requestDelay = 2000;
+const maxRetries = 5;
+const retryBaseDelay = 5000;
+let failures = 0;
+// Set when a change log file could not be read: its title is unknown, so its topic must not be deleted
+let incompleteInput = false;
+const summary = { create: 0, update: 0, delete: 0 };
 let requestsSent = 0;
 const maxRequests = 0;
 const categoryMap = {
@@ -25,23 +31,65 @@ const categoryMap = {
   //"edge": 27
 }
 
-if (process.argv.length < 4) {
-  console.error("Usage: node index.ts <discourseURL> <discourseApiKey> <discourseUser> <deployments.json>");
+// Credentials come from the environment (preferred, keeps secrets out of the process list) or from arguments
+const cliArgs = process.argv.slice(2);
+// Dry run: read from Discourse and report what would be created, updated or deleted, but write nothing
+const dryRun = cliArgs.includes("--dry-run") || /^(1|true)$/i.test(process.env.DRY_RUN ?? "");
+const [argURL, argApiKey, argUser, argDeployments] = cliArgs.filter(arg => arg !== "--dry-run");
+const discourseURL = process.env.DISCOURSE_URL ?? argURL;
+const discourseApiKey = process.env.DISCOURSE_API_KEY ?? argApiKey;
+const discourseUser = process.env.DISCOURSE_API_USER ?? argUser;
+const deploymentJSON = process.env.DEPLOYMENTS_JSON ?? argDeployments;
+if (!discourseURL || !discourseApiKey || !discourseUser) {
+  console.error("Usage: node index.ts [--dry-run] <discourseURL> <discourseApiKey> <discourseUser> [deployments.json] (or set DISCOURSE_URL, DISCOURSE_API_KEY, DISCOURSE_API_USER, DEPLOYMENTS_JSON, DRY_RUN)");
   process.exit(1);
 }
-let [discourseURL, discourseApiKey, discourseUser, deploymentJSON] = process.argv.slice(2);
 let deploymentObj: Record<string, any> = {};
-
-if(deploymentJSON) {
-  readJsonFile(deploymentJSON).then((data) => {
-    //console.log(data);
-    deploymentObj = data;
-  });
-}
 
 //console.log(discourseURL, discourseApiKey, discourseUser)
 
-processFiles();
+main();
+
+async function main() {
+  if(dryRun) console.log("DRY RUN: no changes will be written to Discourse.");
+  if(deploymentJSON) {
+    deploymentObj = await readJsonFile(deploymentJSON);
+  }
+  await processFiles();
+  if(dryRun) console.log(`DRY RUN summary: ${summary.create} to create, ${summary.update} to update, ${summary.delete} to delete.`);
+  if(failures > 0) {
+    console.error(`Finished with ${failures} failure(s).`);
+    process.exitCode = 1;
+  }
+}
+
+/**
+ * fetch with retries for transient errors (network errors, HTTP 5xx and 429).
+ * Only use for idempotent requests (GET, PUT, DELETE).
+ */
+async function fetchWithRetry(url: string, init: RequestInit, retries = maxRetries): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    if (attempt > 0) {
+      const wait = retryBaseDelay * 2 ** (attempt - 1);
+      console.log(`Retrying in ${wait} ms (attempt ${attempt}/${retries}) for ${init.method ?? "GET"} ${url} ...`);
+      await delay(wait);
+    }
+    try {
+      const res = await fetch(url, init);
+      requestsSent++;
+      if (res.status >= 500 || res.status === 429) {
+        lastError = new Error(`${res.status} ${res.statusText}`);
+        continue;
+      }
+      return res;
+    } catch (error) {
+      requestsSent++;
+      lastError = error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
 
 async function readJsonFile(path:string) {
   const file = await readFile(path, "utf8");
@@ -51,13 +99,20 @@ async function readJsonFile(path:string) {
 async function createNewChangeLog(raw: string, title: string, category: number, tags: string[]) {
   console.log("Creating article with title "+title+" ...");
   console.log("Tags: "+tags);
+  if(dryRun) {
+    summary.create++;
+    console.log("[dry-run] Would create article with title "+title+" in category "+category);
+    return;
+  }
   let body = {
     title: title,
     category: category,
     raw: raw,
     tags: tags
   }
-  const res = await fetch(`${discourseURL}/posts.json`, {
+  let res: Response;
+  try {
+    res = await fetch(`${discourseURL}/posts.json`, {
     method: "POST",
     headers: {
       'Content-Type': 'application/json',
@@ -67,10 +122,16 @@ async function createNewChangeLog(raw: string, title: string, category: number, 
     },
     body: JSON.stringify(body)
   });
+  } catch (error) {
+    failures++;
+    console.log("Error on creating article with title: "+title + ", Error: "+ error);
+    return;
+  }
   requestsSent++;
   if (!res.ok) {
-    console.log("Error on creating article with title: "+title + ", Error: "+ res.statusText);
-    console.log(await res.json());
+    failures++;
+    console.log("Error on creating article with title: "+title + ", Error: "+ res.status + " " + res.statusText);
+    console.log(await res.text());
   } else 
     return await res.json();
 }
@@ -78,7 +139,7 @@ async function createNewChangeLog(raw: string, title: string, category: number, 
 async function getDiscourseChangeLogs():Promise<any> {
   const topics = [];
   let url = `${discourseURL}/c/${changeLogCategorySlug}/${changeLogCategoryId}.json`;
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     method: "GET",
     headers: {
       'Accept': 'application/json',
@@ -86,16 +147,15 @@ async function getDiscourseChangeLogs():Promise<any> {
       'Api-Username': discourseUser
     },
   });
-  requestsSent++;
   if(requestDelay > 0) await delay(requestDelay);
   if (!res.ok) {
-    throw new Error(res.statusText);
+    throw new Error(`Failed to retrieve topics: ${res.status} ${res.statusText}`);
   }
   let response = await res.json();
   topics.push(response.topic_list.topics);
   while(response.topic_list.more_topics_url) {
     console.log("Found more pages of topics: Retrieving "+ response.topic_list.more_topics_url +" ...")
-    let moreTopics = await fetch(discourseURL + response.topic_list.more_topics_url, {
+    let moreTopics = await fetchWithRetry(discourseURL + response.topic_list.more_topics_url, {
       method: "GET",
       headers: {
         'Accept': 'application/json',
@@ -103,10 +163,9 @@ async function getDiscourseChangeLogs():Promise<any> {
         'Api-Username': discourseUser
       },
     });
-    requestsSent++;
     if(requestDelay > 0) await delay(requestDelay);
     if (!moreTopics.ok) {
-      throw new Error(moreTopics.statusText);
+      throw new Error(`Failed to retrieve ${response.topic_list.more_topics_url}: ${moreTopics.status} ${moreTopics.statusText}`);
     }
     response = await moreTopics.json();
     topics.push(response.topic_list.topics);
@@ -117,7 +176,12 @@ async function getDiscourseChangeLogs():Promise<any> {
 }
 
 async function deleteDiscourseChangeLog(id: number):Promise<any> {
-  const res = await fetch(`${discourseURL}/t/${id}}.json`, {
+  if(dryRun) {
+    summary.delete++;
+    console.log("[dry-run] Would delete topic "+id);
+    return;
+  }
+  const res = await fetchWithRetry(`${discourseURL}/t/${id}.json`, {
     method: "DELETE",
     headers: {
       'Accept': 'application/json',
@@ -125,18 +189,22 @@ async function deleteDiscourseChangeLog(id: number):Promise<any> {
       'Api-Username': discourseUser
     },
   });
-  requestsSent++;
   if (!res.ok) {
-    throw new Error(res.statusText);
+    throw new Error(`${res.status} ${res.statusText}`);
   }
   return await res;
 }
 
 async function updateDiscourseChangeLog(id: number, raw: string):Promise<any> {
+  if(dryRun) {
+    summary.update++;
+    console.log("[dry-run] Would update post "+id);
+    return;
+  }
   let body = {
     raw: raw
   }
-  const res = await fetch(`${discourseURL}/posts/${id}}.json`, {
+  const res = await fetchWithRetry(`${discourseURL}/posts/${id}.json`, {
     method: "PUT",
     headers: {
       'Content-Type': 'application/json',
@@ -146,19 +214,22 @@ async function updateDiscourseChangeLog(id: number, raw: string):Promise<any> {
     },
     body: JSON.stringify(body)
   });
-  requestsSent++;
   if (!res.ok) {
-    throw new Error(res.statusText);
+    throw new Error(`${res.status} ${res.statusText}`);
   }
   return await res.json();
 }
 
 async function updateTags(id: number, title: string, tags: string[]):Promise<any> {
+  if(dryRun) {
+    console.log("[dry-run] Would update tags of topic "+id+": "+tags);
+    return;
+  }
   let body = {
     title: title,
     tags: tags
   }
-  const res = await fetch(`${discourseURL}/t/-/${id}.json`, {
+  const res = await fetchWithRetry(`${discourseURL}/t/-/${id}.json`, {
     method: "PUT",
     headers: {
       'Content-Type': 'application/json',
@@ -168,15 +239,14 @@ async function updateTags(id: number, title: string, tags: string[]):Promise<any
     },
     body: JSON.stringify(body)
   });
-  requestsSent++;
   if (!res.ok) {
-    throw new Error(res.statusText);
+    throw new Error(`${res.status} ${res.statusText}`);
   }
   return await res.json();
 }
 
 async function getDiscourseChangeLog(id: number):Promise<any> {
-  const res = await fetch(`${discourseURL}/t/${id}}.json?include_raw=true`, {
+  const res = await fetchWithRetry(`${discourseURL}/t/${id}.json?include_raw=true`, {
     method: "GET",
     headers: {
       'Accept': 'application/json',
@@ -184,9 +254,8 @@ async function getDiscourseChangeLog(id: number):Promise<any> {
       'Api-Username': discourseUser
     },
   });
-  requestsSent++;
   if (!res.ok) {
-    throw new Error(res.statusText);
+    throw new Error(`${res.status} ${res.statusText}`);
   }
   return await res.json();
 }
@@ -199,8 +268,13 @@ async function getMatterForFiles(files: string[]) : Promise<matter.GrayMatterFil
   let filesList: matter.GrayMatterFile<string>[] = [];
   for(const filePath of files) {
     const pathToFile = join(relativePathToChangeLogs, filePath);
-    const matterResult = await matterRead(pathToFile);
-    filesList.push(matterResult);
+    try {
+      filesList.push(await matterRead(pathToFile));
+    } catch(error) {
+      failures++;
+      incompleteInput = true;
+      console.warn("Skipping unreadable change log file "+filePath+": "+error);
+    }
   }
   return filesList;
 }
@@ -222,26 +296,30 @@ async function processFiles() {
   console.log("Retreaving Tech Community Change logs ...");
   const existingTopics = await getDiscourseChangeLogs();
   //Checking existing change log topics
+  //Titles of all valid change log files (computed once)
+  const filesByTitle = new Map<string, matter.GrayMatterFile<string>>();
+  for(const matterResult of sortedFileContent) {
+    const fileTitle = await processFile(matterResult);
+    if(!fileTitle) continue;
+    if(filesByTitle.has(fileTitle))
+      console.warn("Duplicate change log title, only the last file is published: "+fileTitle);
+    filesByTitle.set(fileTitle, matterResult);
+  }
+  for(const [fileTitle, matterResult] of filesByTitle) {
+    //Valid change log file - create unless a topic with this title exists
+    toBeCreated.set(fileTitle, matterResult);
+  }
   for (const changeLogTopic of existingTopics) {
-      const articleTitle = changeLogTopic.title;
-      if(!articleTitle.startsWith("About"))
-        toBeDeleted.set(articleTitle, changeLogTopic.id);
-      for(const matterResult of sortedFileContent) {
-        const fileTitle = await processFile(matterResult);
-        if (fileTitle && !toBeUpdated.has(fileTitle)) {
-          //Change-log file is valid - create new article
-          toBeCreated.set(fileTitle, matterResult);
-        }
-        if(articleTitle === fileTitle) {
-          //console.log("Article Title: "+articleTitle+ ", Change Log Title: "+fileTitle);
-          //Article is still active, don't delete
-          toBeDeleted.delete(articleTitle);
-          //Article already exists - no new creation
-          toBeCreated.delete(fileTitle);
-          //Article already exists - check if update is needed
-          toBeUpdated.set(articleTitle, [changeLogTopic.id, matterResult]);
-        }
-      }
+    const articleTitle = changeLogTopic.title;
+    const matterResult = filesByTitle.get(articleTitle);
+    if(matterResult) {
+      //Article already exists - no new creation, but check if an update is needed
+      toBeCreated.delete(articleTitle);
+      toBeUpdated.set(articleTitle, [changeLogTopic.id, matterResult]);
+    } else if(!articleTitle.startsWith("About")) {
+      //No matching change log file anymore
+      toBeDeleted.set(articleTitle, changeLogTopic.id);
+    }
   }
   var toBeCreatedSorted = new Map([...toBeCreated.entries()].sort((a, b) => Date.parse(a[0].split(" - ")[0]) - Date.parse(b[0].split(" - ")[0])));
   //Create new articles
@@ -251,22 +329,29 @@ async function processFiles() {
       if (matterResult) {
         let rawAndTags = await getRawAndTagsFromFile(matterResult);
         try {
-          createNewChangeLog(rawAndTags.raw, title, rawAndTags.category, rawAndTags.tags);
+          await createNewChangeLog(rawAndTags.raw, title, rawAndTags.category, rawAndTags.tags);
         } catch(error) {
+          failures++;
           console.log("Error on creating article with title: "+title + ", Error: "+ error);
         }
         if(requestDelay > 0) await delay(requestDelay);
       }
   }
   //Delete old articles
+  if(incompleteInput && toBeDeleted.size > 0) {
+    // The topic of an unreadable file would look "orphaned", so deleting is unsafe. Creating and updating is still fine.
+    console.warn("Skipping deletion of "+toBeDeleted.size+" topic(s) because at least one change log file could not be read.");
+    toBeDeleted.clear();
+  }
   for(const title of toBeDeleted.keys()) {
     if(maxRequests > 0 && requestsSent >= maxRequests) break;
     let id = toBeDeleted.get(title) as number;
     console.log("Deleting article with title "+title+" and id: "+id);
     try {
-      deleteDiscourseChangeLog(id);
+      await deleteDiscourseChangeLog(id);
       if(requestDelay > 0) await delay(requestDelay);
     } catch(error) {
+        failures++;
         console.log("Error on deleting article:"+ error);
     }
   }
@@ -298,7 +383,7 @@ async function processFiles() {
           let imageLines = findLinesInString("![", fileContent.raw);
           if(uploadLines.length === imageLines.length) {
             for(let i = 0; i < uploadLines.length; i++) {
-             fileContentRaw = fileContent.raw.replace(imageLines[i], uploadLines[i]);
+             fileContentRaw = fileContentRaw.replace(imageLines[i], uploadLines[i]);
             }
           }
 
@@ -310,15 +395,22 @@ async function processFiles() {
         }
         //Update article
         console.log("Updating article with title "+title+" and id: "+id);
-        updateDiscourseChangeLog(postId, fileContentRaw);
-        if(requestDelay > 0) await delay(requestDelay);
-        updateTags(id, title, fileContent.tags );
-        if(requestDelay > 0) await delay(requestDelay);
+        try {
+          await updateDiscourseChangeLog(postId, fileContentRaw);
+          if(requestDelay > 0) await delay(requestDelay);
+          await updateTags(id, title, fileContent.tags );
+          if(requestDelay > 0) await delay(requestDelay);
+        } catch(error) {
+          failures++;
+          console.log("Error on updating article with title "+title+" and id: "+id+", Error: "+error);
+        }
       }
     }
 
   }
   } catch(error) {
+    // Abort: continuing with an incomplete topic list could create duplicates or delete valid topics
+    failures++;
     console.log("Error during processing: "+error);
   }
 }
@@ -328,7 +420,7 @@ async function processFiles() {
 async function processFile(matterResult: matter.GrayMatterFile<string>) {
   const { data, content, orig } = matterResult;
   let date = data.date;
-  if(!date) {
+  if(!date || !data.title) {
     //console.warn("No date in change-log file: ", filePath, "Skipping..");
     return "";
   }
@@ -340,14 +432,12 @@ async function processFile(matterResult: matter.GrayMatterFile<string>) {
     //console.warn("No content set in: ", filePath, "Skipping..");
     return "";
   }
-  if(!data.change_type[0].label || (data.change_type[0].label && data.change_type[0].label === "Fix")) {
+  const changeTypeLabel = data.change_type?.[0]?.label;
+  if(!changeTypeLabel || changeTypeLabel === "Fix") {
     //console.warn("Change Type 'Fix' in: ", filePath, "Skipping..");
     return "";
   }
-  if(date instanceof Date) {
-    date = format(date, "MMMM d, yyyy");
-  } else (date instanceof String)
-    date = format(Date.parse(date), "MMMM d, yyyy");
+  date = formatDate(date);
 
   //Ignoring edge
   if(data.product_area && data.product_area === 'Edge')
@@ -359,6 +449,10 @@ async function processFile(matterResult: matter.GrayMatterFile<string>) {
   return title;
 
 }
+function formatDate(date: Date | string): string {
+  return format(date instanceof Date ? date : Date.parse(date), "MMMM d, yyyy");
+}
+
 function renameTag(tag: string) {
   return tag.replace(/\s+/g, '-').toLowerCase();
 }
@@ -370,10 +464,7 @@ async function getRawAndTagsFromFile(matterResult: matter.GrayMatterFile<string>
   let productArea = data.product_area;
   let category = changeLogCategoryId;
   let date = data.date;
-  if(date instanceof Date) {
-    date = format(date, "MMMM d, yyyy");
-  } else (date instanceof String)
-    date = format(Date.parse(date), "MMMM d, yyyy");
+  date = formatDate(date);
 
   let version = data.version;
   if(version && version === "''") version = "";
@@ -451,7 +542,10 @@ function formatContent(content: string) {
   return formattedContent.replaceAll("{{< product-c8y-iot >}}", "Cumulocity").replaceAll("{{< enterprise-tenant >}}", "Enterprise Tenant"); 
 }
 function getSubCategoryFromProductArea(productArea: string): number {
-  return categoryMap[productArea.toLocaleLowerCase() as keyof typeof categoryMap];
+  const category = categoryMap[productArea.toLocaleLowerCase() as keyof typeof categoryMap];
+  if(category === undefined)
+    console.warn("Unknown product area '"+productArea+"', using the main change log category");
+  return category ?? changeLogCategoryId;
 }
 
 function mapProductAreaToTag(productArea: string) {
@@ -485,7 +579,7 @@ async function getDeploymentsForBuildArtifact(component: string, build_artifact:
           const clusters = zoneDetails.clusters;
           for (const cluster of clusters) {
             const environmentDetails = getEnvironmentDetails(artifact, zone, cluster);
-            if (environmentDetails?.version && gte(environmentDetails.version, version)) {
+            if (environmentDetails?.version && valid(environmentDetails.version) && valid(version) && gte(environmentDetails.version, version)) {
               // Only retrieve updated date when version is equal
               deploymentMap.set(cluster, environmentDetails.updated_at);
             }
