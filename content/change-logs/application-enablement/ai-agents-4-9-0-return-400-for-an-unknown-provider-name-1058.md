@@ -1,6 +1,6 @@
 ---
 date: ""
-title: return 400 for an unknown provider name (#1058)
+title: Unknown provider names are rejected with a clear error
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
@@ -14,13 +14,6 @@ build_artifact:
 ticket: MTM-68865
 version: 4.9.0
 ---
-An unknown provider name reached the default branch of
-getProviderFromString, which threw a plain Error that NestJS turns into
-a 500. Agent requests already reject such names in the DTO, but
-POST /provider took the AgentProvider interface without checking the
-name, so a bad global provider broke every agent that falls back to it.
+If the global provider was set with a provider name that AI Agents does not support, the name was saved without an error. Every agent that used the global provider then failed with HTTP status 500 and no explanation.
 
-The runtime now answers 400 with the list of supported providers, which
-also covers names already stored. POST /provider rejects a name outside
-VALID_PROVIDER_NAMES before saving it, using the same list as the agent
-DTO.
+Setting the global provider with an unsupported name now fails with HTTP status 400. Agents that run with an unsupported provider name, for example one saved before this fix, also return HTTP status 400, and the error message lists the supported providers.
