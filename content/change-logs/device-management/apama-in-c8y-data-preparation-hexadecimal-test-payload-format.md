@@ -11,7 +11,7 @@ component:
 build_artifact:
   - value: tc-KXXmo2SUR
     label: apama-in-c8y
-ticket: ''
+ticket: PAB-5471
 version: 27.350.0
 ---
 In the [`@c8y/dataprep-types`](https://www.npmjs.com/package/@c8y/dataprep-types) npm package, used to develop Data Preparation rules outside the platform, the `payloadFormat` value for test payloads written as hex digits is now `hexadecimal` instead of `binary`.
