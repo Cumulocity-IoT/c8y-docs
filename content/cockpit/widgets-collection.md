@@ -97,7 +97,7 @@ In the following screenshot, five columns are configured. Three property columns
 The resulting table is visualized as follows:
 ![Asset table widget example](/images/users-guide/cockpit/cockpit-widget-asset-table-example.png)
 
-On the dashboard, you can sort the table by using the sort button in the header of a column.
+On the dashboard, you can sort the table by using the sort button in the header of a property column.
 
 {{< c8y-admon-info >}}
 Columns that show computed properties, such as **Last measurement** or **Alarm count today**, are sorted only within the current page, while all other columns are sorted across all pages. The values of computed properties are loaded when the table loads. When the table is refreshed, the values and their order are updated.
