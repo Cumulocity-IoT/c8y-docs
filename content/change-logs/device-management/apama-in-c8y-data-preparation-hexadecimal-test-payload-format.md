@@ -14,10 +14,6 @@ build_artifact:
 ticket: ''
 version: 27.350.0
 ---
-{{< c8y-admon-preview >}}
-This feature is in Public Preview, that is, it is not enabled by default and may be subject to change in the future.
-{{< /c8y-admon-preview >}}
-
 In the [`@c8y/dataprep-types`](https://www.npmjs.com/package/@c8y/dataprep-types) npm package, used to develop Data Preparation rules outside the platform, the `payloadFormat` value for test payloads written as hex digits is now `hexadecimal` instead of `binary`.
 
 Test files that use `payloadFormat: binary` fail validation with the new package version. Replace `binary` with `hexadecimal` in your test files when you update the package.
