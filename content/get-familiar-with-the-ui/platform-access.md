@@ -101,6 +101,7 @@ The maximum number of failed logins (due to invalid credentials), after which a 
 
 {{< c8y-admon-info >}}
 - The password reset link is only valid for one day.
+- {{< product-c8y-iot >}} sends at most 20 emails for the same password reset link. If you request more resets while the link is valid, the platform does not send further emails until the link expires.
 - The automated password reset will only work if your email address is stored with your {{< product-c8y-iot >}} user. If you get a warning that the password cannot be reset, you are either using a different email address than the one stored with your {{< product-c8y-iot >}} user, or your {{< product-c8y-iot >}} user has no email address stored. In either case, contact a {{< product-c8y-iot >}} administrator in your organization. Administrators can reset your password.
 {{< /c8y-admon-info >}}
 

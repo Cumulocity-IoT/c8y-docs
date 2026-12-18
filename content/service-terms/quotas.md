@@ -115,6 +115,34 @@ See also the [LWM2M service-level agreement](/service-terms/service-level/#lwm2m
 
 See also the [Cloud Remote Access service-level agreement](/service-terms/service-level/#cloud-remote-access-sla).
 
+### AI Agent Manager and AI Workbench {#ai-agents}
+
+#### AI Agent Manager
+
+| Quota                                                                              | Type |             Value |
+| ---------------------------------------------------------------------------------- | ---- | ----------------: |
+| Concurrent agent runs per instance                                                 | Hard |               100 |
+| Request body size of the [REST API](/ai/rest-api/)                                 | Hard |             1 MiB |
+| Result size of a successful built-in tool call                                     | Hard | 200000 characters |
+| Wait time of a built-in tool for a device restart, a shell command, or a log file  | Hard |        60 seconds |
+| Conversation retention                                                             | Hard |      max 365 days (default: 30 days) |
+| Agents per tenant                                                                  | Soft |              1000 |
+| MCP servers per tenant                                                             | Soft |                20 |
+| Tools per MCP server                                                               | Soft |               100 |
+
+#### AI Workbench
+
+| Quota                                                                              | Type |           Value |
+| ---------------------------------------------------------------------------------- | ---- | --------------: |
+| [Runtime of a code mode run](/ai/ai-workbench/#security-and-limits)                | Hard |     120 seconds |
+| [CPU time of a code mode run](/ai/ai-workbench/#security-and-limits)               | Hard | 50 milliseconds |
+| [Memory of a code mode run](/ai/ai-workbench/#security-and-limits)                 | Hard |           24 MB |
+| [API and discovery calls per code mode run](/ai/ai-workbench/#security-and-limits) | Hard |             200 |
+| Duration of a single REST API call from code mode                                  | Hard |      30 seconds |
+| Duration of a single MCP request from code mode                                    | Hard |      30 seconds |
+
+See also the [AI Agent Manager and AI Workbench service-level agreement](/service-terms/service-level/#ai-agents-sla).
+
 ### DataHub 2.0 {#datahub-2}
 
 | Quota                                                                                            | Type |   Value |

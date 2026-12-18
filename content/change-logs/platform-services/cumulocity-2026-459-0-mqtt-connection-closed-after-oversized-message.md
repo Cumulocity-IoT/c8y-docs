@@ -1,5 +1,5 @@
 ---
-date: ''
+date: '2026-12-16'
 title: MQTT connection is closed after a message that exceeds the maximum size
 product_area: Platform services
 change_type:
@@ -13,6 +13,9 @@ build_artifact:
     label: cumulocity
 ticket: DM-7958
 version: 2026.459.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-16'
 ---
 Previously, when an MQTT client sent a message that was larger than the maximum accepted size, {{< product-c8y-iot >}} kept the connection open but did not process any further messages from this connection. The client did not receive an error, so the device appeared to be connected while its data was lost.
 

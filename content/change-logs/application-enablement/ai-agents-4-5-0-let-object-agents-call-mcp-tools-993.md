@@ -1,5 +1,5 @@
 ---
-date: ""
+date: '2026-12-17'
 title: Object agents can call MCP tools with API
 product_area: Application enablement & solutions
 change_type:
@@ -13,6 +13,9 @@ build_artifact:
     label: ai-agents
 ticket: MTM-68132
 version: 4.5.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-17'
 ---
 Object agents can now use MCP tools with the API. Previously, only text agents used the tools defined in the `mcp` setting. Now, object agents use the same tools as text agents. 
 

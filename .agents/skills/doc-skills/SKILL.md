@@ -10,8 +10,8 @@ them with `skills:` front matter and show them in a **Skills** tab; each skill l
 the API operations it uses with `api:` front matter.
 
 Read the "Skills" section of `README.md` first: it is the skill design (front matter,
-linking, `data/apis.json`, templates). Read `.github/copilot-instructions.md` for the
-style guide, including its "Skills" rules. This skill assumes both and covers the
+linking, `data/apis.json`, templates). Read `.agents/rules/style-guide.instructions.md` for the
+style guide and `.agents/rules/doc-skills.instructions.md` for the rules for skills. This skill assumes both and covers the
 workflow.
 
 ## Step 0: Resolve the scope
@@ -82,7 +82,8 @@ The script needs network access to `cumulocity.com`. It does not check `#tag/` o
   (required fields, statuses, error codes, side effects) with the operation description
   in the specification. When the skill states a platform behavior that the
   specification does not cover, ask the user for a source rather than guessing.
-- The style guide rules, as in `.github/prompts/c8y-standard-review.prompt.md`.
+- The rules in `.agents/rules/doc-skills.instructions.md` and the style guide, as in the
+  `style-review` skill.
 
 ## Step 4: Build and look at the result
 

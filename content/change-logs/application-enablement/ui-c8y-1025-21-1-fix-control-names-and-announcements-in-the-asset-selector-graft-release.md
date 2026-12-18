@@ -16,5 +16,13 @@ version: 1025.21.1
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-11'
+  - label: apj.cumulocity.com
+    date: '2026-12-14'
+  - label: jp.cumulocity.com
+    date: '2026-12-14'
+  - label: us.cumulocity.com
+    date: '2026-12-15'
+  - label: cumulocity.com
+    date: '2026-12-15'
 ---
 Screen readers now read each asset row in the asset selector by its asset name, and the column filter field has a screen reader label that matches its placeholder text. In the column view, each column has a name, and screen readers announce the column that opens when you move into a group.
