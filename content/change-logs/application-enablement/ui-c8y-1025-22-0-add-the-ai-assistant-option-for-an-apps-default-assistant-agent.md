@@ -1,6 +1,8 @@
 ---
-date: ""
-title: Applications can set the default agent of the Assistant with the aiAssistant option
+date: '2026-12-17'
+title: >-
+  Applications can set the default agent of the Assistant with the aiAssistant
+  option
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
@@ -13,6 +15,17 @@ build_artifact:
     label: ui-c8y
 ticket: MTM-67957
 version: 1025.22.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-17'
+  - label: apj.cumulocity.com
+    date: '2026-12-18'
+  - label: jp.cumulocity.com
+    date: '2026-12-18'
+  - label: us.cumulocity.com
+    date: '2026-12-17'
+  - label: cumulocity.com
+    date: '2026-12-17'
 ---
 Previously, only tenant administrators could choose the agent that the Assistant runs in an application, so every tenant had to configure it. Now, the Web SDK provides the `aiAssistant` application option. With this option, an application names its own default agent in the `runTime` options of its `cumulocity.config.ts` file:
 

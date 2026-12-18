@@ -16,6 +16,10 @@ version: 1022.10.1
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-18'
+  - label: jp.cumulocity.com
+    date: '2026-12-18'
 ---
 Previously, the LWM2M bulk registration stored a CSV column with a dot in its name, such as `c8y_Hardware.serialNumber`, as one property with that exact name on the device, for example `"c8y_Hardware.serialNumber": "352337202217832"`.
 

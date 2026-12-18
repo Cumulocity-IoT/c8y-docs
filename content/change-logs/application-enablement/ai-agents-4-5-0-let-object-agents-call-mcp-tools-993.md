@@ -16,6 +16,10 @@ version: 4.5.0
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-17'
+  - label: apj.cumulocity.com
+    date: '2026-12-18'
+  - label: jp.cumulocity.com
+    date: '2026-12-18'
 ---
 Object agents can now use MCP tools with the API. Previously, only text agents used the tools defined in the `mcp` setting. Now, object agents use the same tools as text agents. 
 
