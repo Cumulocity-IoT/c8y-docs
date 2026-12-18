@@ -194,3 +194,13 @@ This is not going to influence the other release branches as long as they do not
 
 ---
 Copyright © 2018-present Cumulocity GmbH. All rights reserved.
+
+## AI agents
+
+Instructions for AI agents (GitHub Copilot, Claude Code, Gemini CLI, and others) are in `AGENTS.md`. The style guide is in `.agents/rules/`.
+
+Agent skills for common tasks are in `.agents/skills/`. Agents use them when a task matches, or you can call them by name, for example `/style-review` in Copilot or Claude Code:
+
+- `style-review` - Review documentation against the style guide.
+- `change-log-entry` - Write or revise a change log entry.
+- `fix-broken-links` - Investigate and fix a failed Link Checker run.
