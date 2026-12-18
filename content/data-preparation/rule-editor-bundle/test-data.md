@@ -110,10 +110,46 @@ Each invocation of the smart function in a test run also has the [resource limit
 The **Outputs** section displays the results for each test after a test run. Each test produces its own output, so you can review results individually. The output includes:
 
 - **Function return values** — the {{< product-c8y-iot >}} objects (measurements, events, alarms, and operations) that the smart function produces for each test message. Each one also identifies the {{< product-c8y-iot >}} external "source" device they would be created on. 
+- **Objects that would be created** — the devices, assets, and groups displayed in their hierarchy that the `onDeviceCreate` function would create for the test, if the rule has this function. If the rule has no `onDeviceCreate` function, the platform still creates default devices for external IDs that do not exist when the rule is deployed, but the test output does not show them. For details, see [To inspect the objects that would be created](/data-preparation/rule-editor/#inspecting-created-objects).
 - **Log messages** — any log output from the smart function. Log messages appear below the function return values in the output section.
 - **Errors and exceptions** — if the smart function throws an error or encounters an exception during execution, the error message and stack trace (if available) appear in the output section for that test.
 
 Review the output carefully to confirm that the smart function produces the correct {{< product-c8y-iot >}} objects and does not create any unexpected errors.
+
+#### To inspect the objects that would be created {#inspecting-created-objects}
+
+If the rule has an `onDeviceCreate` function, a line such as **onDeviceCreate would create 3 objects** appears above the function return values. Tags show how many of the objects are devices, assets, and groups.
+
+1. Click the line to show the objects as a tree.
+2. Click an object to see its details.
+
+The tree shows the parent and child relationships between the objects. Each kind of object has its own icon. An object without a name is shown by its external ID, for example `c8y_Serial / my-client-id-here`.
+
+The details of an object show:
+
+- The managed object as JSON.
+- Its **External IDs**, or its **Path** if it is a group.
+- Its parents, in lists such as **2 parent devices**, **1 parent asset**, and **1 parent group**. A parent that already exists, and that `onDeviceCreate` does not return, is marked **(not in the tree)**.
+
+The test does not create anything in the platform. Each test starts as though no object `onDeviceCreate` returns exists yet, though it assumes that parents that it does not return, but names by an ID or a group path, already exist. Within each test, the later messages treat an object that an earlier message creates as existing.
+
+##### Objects with several parents {#created-objects-several-parents}
+
+An object with several parents is shown under each of them, with a **has &lt;n&gt; parents** tag. A note above the tree says how many such objects there are. The line at the top counts each object once, so the tree can show more rows than objects.
+
+##### Messages {#created-objects-messages}
+
+Instead of, or next to, the tree, the output can show a message:
+
+| Situation | What you see |
+|---|---|
+| `onDeviceCreate` returns `[]` for every external ID, so automatic creation is disabled. | A warning that the message is discarded. |
+| `onDeviceCreate` throws an error for an external ID. | An error for that external ID, with the error message. |
+| The platform rejects the result, for example because a parent is listed after its child. | An error for that external ID, with the reason. |
+
+If the test itself has errors, no tree is shown. For the rules that make a result invalid, see [Device creation](/data-preparation/smart-functions/#device-create-outputs).
+
+For details on `onDeviceCreate`, see [Customizing device creation](/data-preparation/device-onboarding/#customizing-device-creation).
 
 #### To detect failures {#detecting-failures}
 
@@ -134,10 +170,9 @@ To ensure the expected output can be compared, avoid using the current time (`ne
 
 1. Run the tests to produce output.
 2. Review the output and confirm it is correct.
-3. Click the menu icon <i class="dlt-c8y-icon-ellipsis-v text-primary icon-20"></i> in the output section.
-4. Under **EXPECTED OUTPUT** click **Save**.
+3. Below the output, click **Save expected output**.
 
-The current output is now stored as the expected output for that test.
+The current output is now stored as the expected output for that test. This includes any objects that `onDeviceCreate` would create. Once an expected output exists, the button is called **Update expected output**. It is enabled only while the output differs from the saved one. Click it and confirm to replace the saved expected output.
 
 #### To detect regressions {#detecting-regressions}
 
@@ -146,6 +181,16 @@ After you save expected outputs, every subsequent test run compares the actual o
 - An error icon appears next to the test name dropdown.
 - Within the dropdown, an error icon appears next to the specific tests that are failing.
 - A comparison between the **Actual output** and **Expected output** is displayed. This helps to identify which part of the output has changed.
+
+If the rule has an `onDeviceCreate` function, a test also fails when the objects that it would create differ from the saved ones. The **Expected output** tab then shows the differences under **Objects that would be created**.
+
+#### To delete the expected output {#delete-expected-output}
+
+1. Select the **Expected output** tab.
+2. Click **Delete expected output**.
+3. Confirm the deletion.
+
+The test no longer compares against an expectation. This also removes the saved objects that `onDeviceCreate` would create.
 
 Run the tests after each change to your smart function and check for regressions against your saved expected outputs.
 
