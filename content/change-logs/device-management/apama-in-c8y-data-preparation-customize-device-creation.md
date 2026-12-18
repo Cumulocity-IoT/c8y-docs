@@ -12,7 +12,7 @@ build_artifact:
   - value: "tc-KXXmo2SUR"
     label: "apama-in-c8y"
 ticket: "APMF-2785"
-version: ""
+version: 27.343.0
 ---
 When a Data Preparation rule sends data for an external ID that does not exist, the platform creates a basic device with a fixed name and type. You can now control what the platform creates with an optional second smart function, `onDeviceCreate`, in the same file as `onMessage`.
 
@@ -22,6 +22,6 @@ When you run tests in the rule editor, the output shows the devices, assets, and
 
 To turn off device creation for a rule, add an `onDeviceCreate` function that returns an empty array. The rule then only sends data for devices that already exist, and drops messages for devices that do not.
 
-Rules without `onDeviceCreate` create devices as before.
+Rules without `onDeviceCreate` create devices as before. If a rule already exports a function named `onDeviceCreate`, the platform now calls it when it needs to create a device.
 
 For details, see [Device onboarding](/data-preparation/device-onboarding/).
