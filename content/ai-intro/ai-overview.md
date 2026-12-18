@@ -10,10 +10,6 @@ sector:
 weight: 10
 ---
 
-{{< c8y-admon-preview >}}
-The AI Agent Manager, the Assistant, and the features that build on them are currently in Public Preview and functionality might still change. To enable the preview for the AI Agent Manager and the Assistant, open the right drawer (by clicking on your username initials) in the Administration application and select **Manage preview features**. Then activate the toggle next to **AI Agent Manager**.
-{{< /c8y-admon-preview >}}
-
 {{< product-c8y-iot >}} provides agentic AI capabilities for industrial operations. [AI agents](/glossary/#ai-agent) work with the context of your connected assets, such as devices, groups, measurements, alarms, and events.
 
 You can use agents that come with {{< product-c8y-iot >}} applications, customize them, build your own agents, and connect agents from outside of {{< product-c8y-iot >}}. All of these use the same foundations:
@@ -70,31 +66,38 @@ Note that external agents use their own LLM and connect to the AI Workbench dire
 
 ### Capabilities summary {#capabilities-summary}
 
-| Part | Capability | What it does | Status | Documentation |
-|------|------------|--------------|--------|---------------|
-| Expert agents | Assistant | A context-aware AI chat in the application header that answers questions and changes data | Public Preview | [Assistant](/assistant/assistant-introduction/) |
-| Expert agents | Assistant in Data Preparation | Creates the smart functions that transform incoming device messages. AI is used only at design time | Public Preview | [AI assistant](/data-preparation/rule-editor/#ai-assistant) |
-| Expert agents | AI generation in widgets | Creates the code of HTML widgets and the SVG of SCADA widgets | Requires the AI Agent Manager (Public Preview) | [Expert agents](/ai-intro/expert-agents/#ai-in-widgets) |
-| Agent enablement | AI Agent Manager | Creates, tests, and manages agents, and customizes the agents that applications provide | Public Preview | [AI Agent Manager](/ai/aim-introduction/) |
-| Agent enablement | Tools and MCP servers | Give agents access to {{< product-c8y-iot >}} data and to other systems | Public Preview | [Tools and MCP](/ai/tools-mcp/) |
-| Agent enablement | AI Agent Prompt block | Calls an agent from an Analytics Builder model | Public Preview | [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt) |
-| Agent enablement | REST API | Calls agents from your own applications and manages agents programmatically | Public Preview | OpenAPI specification in your tenant at `/service/ai/api-json` |
-| Data and context | AI Workbench | Lets agents use code mode to write and run code against the APIs of your tenant. External agents can connect to it as well | Public Preview | [AI Workbench and code mode](/ai/ai-workbench/) |
-| Governance and safety | Model configuration | Sets the LLM provider and model for all agents or for single agents | Public Preview | [Model configuration](/ai/control-panel/#model-configuration) |
-| Governance and safety | Tool approval | Asks a user to approve a tool call before it runs | Public Preview | [Governance and safety](/ai-intro/ai-governance/#tool-approval) |
-| Governance and safety | AI circuit breaker | Turns off all AI agents of the tenant at once, for example, when an agent behaves unexpectedly | Public Preview | [AI agent availability](/ai/control-panel/#ai-agent-availability) |
-| Governance and safety | Observability | Records every agent run and its tool calls, and exports traces to your own collector | Public Preview | [Observability](/ai/observability/) |
+| Part | Capability | What it does | Documentation |
+|------|------------|--------------|---------------|
+| Expert agents | Assistant | A context-aware AI chat in the application header that answers questions and changes data | [Assistant](/assistant/assistant-introduction/) |
+| Expert agents | Assistant in Data Preparation | Creates the smart functions that transform incoming device messages. AI is used only at design time | [AI assistant](/data-preparation/rule-editor/#ai-assistant) |
+| Expert agents | AI generation in widgets | Creates the code of HTML widgets and the SVG of SCADA widgets | [Expert agents](/ai-intro/expert-agents/#ai-in-widgets) |
+| Agent enablement | AI Agent Manager | Creates, tests, and manages agents, and customizes the agents that applications provide | [AI Agent Manager](/ai/aim-introduction/) |
+| Agent enablement | Tools and MCP servers | Give agents access to {{< product-c8y-iot >}} data and to other systems | [Tools and MCP](/ai/tools-mcp/) |
+| Agent enablement | AI Agent Prompt block | Calls an agent from an Analytics Builder model | [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt) |
+| Agent enablement | REST API | Calls agents from your own applications and manages agents programmatically | OpenAPI specification in your tenant at `/service/ai/api-json` |
+| Data and context | AI Workbench | Lets agents use code mode to write and run code against the APIs of your tenant. External agents can connect to it as well | [AI Workbench and code mode](/ai/ai-workbench/) |
+| Governance and safety | Model configuration | Sets the LLM provider and model for all agents or for single agents | [Model configuration](/ai/control-panel/#model-configuration) |
+| Governance and safety | Tool approval | Asks a user to approve a tool call before it runs | [Governance and safety](/ai-intro/ai-governance/#tool-approval) |
+| Governance and safety | AI circuit breaker | Turns off all AI agents of the tenant at once, for example, when an agent behaves unexpectedly | [AI agent availability](/ai/control-panel/#ai-agent-availability) |
+| Governance and safety | Observability | Records every agent run and its tool calls, and exports traces to your own collector | [Observability](/ai/observability/) |
+
+### Availability {#availability}
+
+The AI Agent Manager and the features that build on it are available in tenants for which AI agent capabilities have been activated. AI agent capabilities are activated for all tenants on the shared instance at eu-latest.cumulocity.com. To activate AI agent capabilities for a tenant on another instance, contact [product support](/additional-resources/contacting-support/).
+
+Tenants that enabled the AI Agent Manager during the Public Preview keep their access.
 
 ### Prerequisites {#prerequisites}
 
 Before you use the agentic AI capabilities, make sure that your tenant and your user meet the following requirements:
 
+- AI agent capabilities are activated for your tenant. For details, see [Availability](#availability).
 - The [microservice](/microservice-sdk/microservice-sdk-introduction/) `ai` (AI Agent Manager) is available in your tenant. The Assistant and code mode also require the microservice `ai-workbench` (AI Workbench). Check this in the Administration application under **Ecosystem** > **Microservices**.
 - Your user has READ or ADMIN permission for the permission type "AI agent". The control panel requires ADMIN permission.
 - An administrator has configured a model in the control panel. For details, see [Getting started by configuring a model](/ai/aim-introduction/#getting-started-by-configuring-a-global-provider).
 - AI agents are turned on in the control panel. For details, see [AI agent availability](/ai/control-panel/#ai-agent-availability).
 
-Some features have additional requirements. For example, Data Preparation has its own preview feature. The pages of each feature list them.
+Some features have additional requirements. The pages of each feature list them.
 
 {{< c8y-admon-important >}}
 Without a model configuration, the {{< product-c8y-iot >}} platform never connects to any external LLM provider. For details on which data the platform sends to the LLM provider and how the providers handle it, see [AI aspects](/concepts/concepts-ai/).

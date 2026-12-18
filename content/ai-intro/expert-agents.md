@@ -26,7 +26,7 @@ Use the Assistant to ask questions about the assets you look at, to find informa
 
 The Assistant is available in the Cockpit application by default. Other applications add it through the Assistant plugin.
 
-**Status**: Public Preview. For details, see [Assistant](/assistant/assistant-introduction/).
+For details, see [Assistant](/assistant/assistant-introduction/).
 
 ### Assistant in Data Preparation {#data-preparation-ai-assistant}
 
@@ -36,7 +36,7 @@ The Assistant is used only once, at design time, while you create or refine a ru
 
 Use the Assistant to map device payloads in your own format to {{< product-c8y-iot >}} data without writing the code yourself.
 
-**Status**: Public Preview, as part of Data Preparation. Data Preparation has its own preview feature. For details, see [AI assistant](/data-preparation/rule-editor/#ai-assistant) in the Data Preparation documentation.
+For details, see [AI assistant](/data-preparation/rule-editor/#ai-assistant) in the Data Preparation documentation.
 
 ### AI generation in widgets {#ai-in-widgets}
 
@@ -47,7 +47,7 @@ Two widgets create their content with an agent of the AI Agent Manager:
 
 Use these features to create a first version of a widget without writing HTML, JavaScript, or SVG code.
 
-**Status**: The widgets are generally available. The AI generation requires the AI Agent Manager, which is in Public Preview.
+The AI generation requires the AI Agent Manager.
 
 {{< c8y-admon-related >}}
 - [Agentic AI capabilities overview](/ai-intro/ai-overview/) for how the expert agents fit into the agentic AI capabilities.

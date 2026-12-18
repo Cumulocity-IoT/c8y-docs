@@ -10,10 +10,6 @@ sector:
 weight: 10
 ---
 
-{{< c8y-admon-preview >}}
-The Assistant is currently in Public Preview and might change or is not feature complete. While we try to keep changes as low as possible, breaking changes and feature removals happen. To enable the AI Agent Manager and the Assistant, open the right drawer (by clicking on your username initials) in the Administration application and select **Manage preview features**. Then activate the toggle next to **AI Agent Manager**.
-{{< /c8y-admon-preview >}}
-
 The Assistant is a context-aware AI chat in the header of {{< product-c8y-iot >}} applications. It knows which screen you are on, for example, the device, the group, or the dashboard that you look at, and uses it as context for your questions. You ask in plain language, and the Assistant answers with data from your tenant and with information from the {{< product-c8y-iot >}} documentation.
 
 ### What the Assistant does {#what-the-assistant-does}
@@ -29,7 +25,7 @@ Some actions require your approval before the Assistant runs them. For details, 
 
 The Assistant is available in the Cockpit application by default. Other applications add it through the Assistant plugin. For details, see [To add the Assistant to other applications](/assistant/administering-the-assistant/#adding-the-assistant-to-other-applications).
 
-The **Assistant** button appears in the header only if your user and your tenant meet the requirements: your user has permission to use AI agents, the AI Agent Manager and AI Workbench are available in your tenant, the AI Agent Manager preview feature is active, and AI agents are turned on. For details, see [Requirements](/assistant/administering-the-assistant/#requirements).
+The **Assistant** button appears in the header only if your user and your tenant meet the requirements: your user has permission to use AI agents, the AI Agent Manager and AI Workbench are available in your tenant, and AI agents are turned on. For details, see [Requirements](/assistant/administering-the-assistant/#requirements).
 
 ### How the Assistant works {#how-the-assistant-works}
 
