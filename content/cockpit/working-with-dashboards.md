@@ -129,7 +129,9 @@ When a new version is created in the version history, it includes a brief descri
 
 ### To turn off the version history of a dashboard {#to-turn-off-the-version-history}
 
-Every dashboard keeps a version history by default. To stop storing versions of a dashboard, turn the version history off:
+Every dashboard keeps a version history by default. Each stored version is a full copy of the dashboard, and up to 10 versions are kept in the dashboard itself. For a large dashboard, for example one with many widgets or with images embedded in its widgets, the version history can make the dashboard many times larger, and the dashboard then takes longer to load. A device type dashboard is loaded for every device of that type, so its size affects all of these devices.
+
+To stop storing versions of a dashboard, turn the version history off:
 
 1. Navigate to the dashboard settings and open the **Version history** tab.
 2. Switch off **Keep version history**.
