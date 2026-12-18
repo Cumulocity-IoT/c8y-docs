@@ -1,6 +1,6 @@
 ---
 date: ""
-title: base one-column grid on dashboard width (#13780) [GRAFT][release/cd] (#13874)
+title: Dashboards switch to one column based on their own width
 product_area: Application enablement & solutions
 change_type:
   - value: change-VSkj2iV9m
