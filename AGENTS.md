@@ -4,7 +4,7 @@ Instructions for AI agents (Claude Code, GitHub Copilot, Gemini CLI, Codex, and 
 
 ## Repository
 
-The Cumulocity documentation website, built with [Hugo](https://gohugo.io/). See `README.md` for the site structure, front matter, redirects, and the skill design.
+The Cumulocity documentation website, built with [Hugo](https://gohugo.io/). See `README.md` for the site structure, front matter, and redirects.
 
 - `content/` - the documentation in Markdown. Most changes happen here.
 - `content/change-logs/` - change log entries.
