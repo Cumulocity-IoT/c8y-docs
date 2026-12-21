@@ -16,11 +16,11 @@ api:
     title: Update a specific managed object
 ---
 
-The connectivity microservice connects {{< product-c8y-iot >}} to the platform of a SIM provider: Comarch, Ericsson, Jasper, or Kite. You manage SIM cards with the REST endpoints of the microservice at `/service/connectivity`. The microservice forwards each request to the SIM provider that is configured for the tenant. For the features and the setup of each provider, see [Connectivity](/device-management-application/connectivity/).
+The connectivity microservice connects {{< product-c8y-iot >}} to the platform of a SIM provider: Comarch, Ericsson, Cisco IoT Control Center (Jasper), or Kite. You manage SIM cards with the REST endpoints of the microservice at `/service/connectivity`. The microservice forwards each request to the SIM provider that is configured for the tenant. For the features and the setup of each provider, see [Connectivity](/device-management-application/connectivity/).
 
 The microservice finds the SIM card of a device by the `c8y_Mobile` fragment of the device managed object:
 
-* Comarch and Jasper identify the SIM card by its ICCID.
+* Comarch and Cisco IoT Control Center identify the SIM card by its ICCID.
 * Ericsson identifies the SIM card by its MSISDN.
 * Kite needs both the ICCID and the MSISDN.
 
@@ -61,7 +61,7 @@ If the microservice returns HTTP 404 with the message "No valid provider configu
     GET /service/connectivity/metadata/definitions
     ```
 
-    The microservice returns HTTP 200 and a JSON array of providers. Each provider has an `id`, a `displayName`, and a `schema`. The `id` is `jwireless` for Jasper, `comarch`, `ericsson`, or `kite`. The `schema` is the JSON schema of the properties that the provider needs, such as URLs and credentials.
+    The microservice returns HTTP 200 and a JSON array of providers. Each provider has an `id`, a `displayName`, and a `schema`. The `id` is `jwireless` (Cisco IoT Control Center), `comarch`, `ericsson`, or `kite`. The `schema` is the JSON schema of the properties that the provider needs, such as URLs and credentials.
 
 2. Send a PUT request. Set `provider` to the `id` of the provider, `<provider_id>`, and add each property that its `schema` requires as `<property_name>` and `<property_value>`:
 
