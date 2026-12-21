@@ -3,12 +3,13 @@
 <https://cumulocity.com/guides> - releases 10.18 and older
 <https://cumulocity.com/docs> - CD and yearly releases
 
-**Built with [Hugo](https://gohugo.io/)** (version 0.92.1)
+**Built with [Hugo](https://gohugo.io/)** (extended edition, in the version that `HUGO_VERSION` in `.github/workflows/pull-request.yml` sets)
 
 ## Development environment
 
 - Clone the repository.
 - Install Hugo by using snap `snap install hugo --channel=extended`.
+- If your Hugo build is not the extended edition (for example, recent Homebrew builds), install Dart Sass as well: `brew install dart-sass`.
 - Open a terminal window in the project directory and type `hugo server`. Specify the subdirectory that contains your content, for example http://localhost:1313/guides/users-guide/. Specifying only http://localhost:1313/guides results in a 404 error.
 
 Details are described in the "How to contribute to the Cumulocity documentation" process document. Contact the Cumulocity documentation team for access.
