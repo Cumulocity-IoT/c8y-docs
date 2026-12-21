@@ -18,4 +18,6 @@ An agent can now have up to five code modes instead of the single `codemode` too
 
 The Assistant now uses two code modes. It reads the data of your tenant without asking and asks for your approval only before it changes data. Before, it asked before each run of code.
 
-Existing agents keep working, and you do not need to take any action. An agent with the `codemode` tool shows it as its first code mode in the **Code mode** tab, and the **Tools** tab no longer lists the tool. If you override the Assistant with a custom agent, your agent keeps its `codemode` tool until you change its code modes. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
+Existing agents keep working, and you do not need to take any action. An agent with the `codemode` tool shows it as its first code mode in the **Code mode** tab, and the **Tools** tab no longer lists the tool. If you override the Assistant with a custom agent, your agent keeps its `codemode` tool until you change its code modes.
+
+For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents) and, for the Assistant, [Tool approval](/assistant/administering-the-assistant/#tool-approval).
