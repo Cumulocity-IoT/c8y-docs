@@ -162,40 +162,6 @@ The agent writes the description and the risk level itself, and nothing checks t
 
 An agent that got the `codemode` tool in the **Tools** tab, before code modes existed, keeps working without changes. The **Code mode** tab shows the tool as the first code mode of the agent, with the name `codemode`, all APIs, and the user approval that the tool had. The **Tools** tab no longer lists the `codemode` tool.
 
-#### Code modes in the REST API {#code-modes-rest-api}
-
-If you configure agents through the REST API, set the code modes in the `codeModes` list of the agent. Each entry has a `name` and optionally a `title`, a `description`, an `approval` (`NEVER`, `ASK`, or `ALWAYS`, by default `ALWAYS`), the `callDetails` that the agent adds to each run (`description` and `risk`), and a `config` with the selection of APIs. An entry without `config` sees all APIs.
-
-For example, the following code modes select the same APIs and user approval as the types **Read all** and **Write all**:
-
-```json
-{
-  "codeModes": [
-    {
-      "name": "codemode_read",
-      "title": "Read Cumulocity data",
-      "approval": "NEVER",
-      "config": {
-        "namespaces": {
-          "formatVersion": 1,
-          "core": { "paths": ["GET:/**"] },
-          "services": { "*": { "kind": "api", "paths": ["GET:/**"] } },
-          "describeUnselected": true
-        }
-      }
-    },
-    {
-      "name": "codemode_write",
-      "title": "Change Cumulocity data",
-      "approval": "ALWAYS",
-      "callDetails": ["description", "risk"]
-    }
-  ]
-}
-```
-
-In `config`, `core` selects operations of the {{< product-c8y-iot >}} core REST API, and `services` selects the APIs of microservices by their context path, with `*` for all other microservices. A path pattern is a path with an optional HTTP method in front, for example, `GET:/inventory/**`. `*` matches one path segment or a part of it, and `**` matches any number of segments. `excludedPaths` removes operations from the selection. The **JSON** view of a code mode shows the `config` of selections that you make in the table.
-
 ### Connecting MCP clients {#connecting-mcp-clients}
 
 You can also use AI Workbench from MCP-capable clients outside of {{< product-c8y-iot >}}, for example, AI coding assistants or desktop chat applications. Use the following connection details:
