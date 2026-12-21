@@ -31,10 +31,14 @@ This directly impacts what data you can access, analyze, and act upon in realtim
 
 **PERSISTENT (default) and QUIESCENT modes**:
 
-Data is stored in the {{< product-c8y-iot >}} database and sent to the Streaming Analytics engine. This is the normal expectation where all data is persisted in the platform before Streaming Analytics processes it.
+Data is stored in the {{< product-c8y-iot >}} operational store and sent to the Streaming Analytics engine. This is the normal expectation where all data is persisted in the platform before Streaming Analytics processes it.
 
 **TRANSIENT and CEP modes**:
 
-Data is sent to the Streaming Analytics engine, but it is not stored in the database. This allows processing of data before it’s stored in the platform to reduce storage with aggregates or to do data conversion or cleaning tasks before it is stored in the database.
+Data is sent to the Streaming Analytics engine, but it is not stored in the operational store. This allows processing of data before it is stored in the operational store, for example, to reduce storage with aggregates or to do data conversion or cleaning tasks.
 
-PERSISTENT and TRANSIENT modes also generate notifications to non-Streaming-Analytics subscribers to notifications, whereas CEP and QUIESCENT modes will only be sent to Streaming Analytics. The latter two modes are only applicable to measurements and events.
+PERSISTENT and TRANSIENT modes also generate real-time notifications for other subscribers. CEP and QUIESCENT modes suppress these notifications, but Streaming Analytics still receives the data. CEP and QUIESCENT modes are only applicable to measurements and events.
+
+{{< c8y-admon-info >}}
+If your tenant subscribes to [DataHub 2.0](/streaming-lake-ingestion/datahub-2-overview/), Streaming Lake Ingestion receives the same data as Streaming Analytics. It stores the data in the lakehouse in all processing modes, including TRANSIENT and CEP.
+{{< /c8y-admon-info >}}

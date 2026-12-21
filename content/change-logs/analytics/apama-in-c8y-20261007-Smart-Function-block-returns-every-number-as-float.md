@@ -1,6 +1,8 @@
 ---
-date: 
-title: Smart Function block returns every number as a float and reports values it cannot convert
+date: '2026-12-03'
+title: >-
+  Smart Function block returns every number as a float and reports values it
+  cannot convert
 change_type:
   - value: change-VSkj2iV9m
     label: Fix
@@ -13,6 +15,17 @@ build_artifact:
     label: apama-in-c8y
 ticket: PAM-35437
 version: 27.310.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-03'
+  - label: apj.cumulocity.com
+    date: '2026-11-24'
+  - label: jp.cumulocity.com
+    date: '2026-11-24'
+  - label: us.cumulocity.com
+    date: '2026-11-24'
+  - label: cumulocity.com
+    date: '2026-11-24'
 ---
 
 The [Smart Function](/streaming-analytics/block-reference/#smart-function) block, which is in Public Preview, now converts the values your Javascript code returns more consistently, and reports an error instead of silently returning a wrong value.

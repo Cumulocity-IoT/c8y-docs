@@ -135,6 +135,10 @@ To protect your test suite, the AI only adds or modifies tests — it never dele
 
 When the number of tests grows large, the AI can offer to consolidate related tests by grouping similar scenarios into a single test with multiple inputs, while leaving the original tests untouched for you to clean up manually.
 
+### Device external IDs {#ai-external-ids}
+
+The AI assistant includes the client ID in every device external ID that it writes or changes, also when you ask it to use a field of the payload or topic as the external ID. For an ID from the payload or topic, it puts the client ID and a colon before that ID. This prevents a device from sending data as another device by changing only the payload or the topic of its messages. The AI assistant keeps the external IDs that your existing code builds unless you ask it to change them, because a changed external ID creates a new device. See [External IDs must contain the client ID](/data-preparation/smart-functions/#external-ids).
+
 ### Limitations {#limitations}
 
 The AI assistant is designed to help you work efficiently while protecting your data:

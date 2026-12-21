@@ -1,7 +1,7 @@
 name: CI
 on:
   workflow_dispatch:
-  pull_request_target:
+  pull_request:
     types:
       # defaults
       - opened
@@ -30,6 +30,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.132.2
+      # Pull requests from forks get no secrets and a read-only token, so they skip the Surge
+      # preview and the PR comment. The build, skill validation and link check still run.
+      CAN_DEPLOY: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
     - name: Install Hugo CLI
       if: ${{ github.event.pull_request.state != 'closed' }}
@@ -48,7 +51,6 @@ jobs:
       if: ${{ github.event.pull_request.state != 'closed' }}
       uses: actions/checkout@v4
       with:
-        ref: refs/pull/${{ github.event.number }}/merge
         submodules: recursive
         fetch-depth: 1
 
@@ -61,6 +63,28 @@ jobs:
       run: |
         hugo \
           --baseURL "${{ env.BASEURL }}/"
+
+    - name: Lint llms.txt
+      if: ${{ github.event.pull_request.state != 'closed' }}
+      run: |
+        # Reads public/ from the build above. Release branches without llms.txt templates
+        # have nothing to lint.
+        if ls public/llms.txt >/dev/null 2>&1; then
+          node scripts/lint-llmstxt.mjs
+        else
+          echo "No public/llms.txt, skipping"
+        fi
+
+    - name: Check skill API references
+      if: ${{ github.event.pull_request.state != 'closed' }}
+      run: |
+        # Downloads the OpenAPI specifications listed in data/apis.json and checks the
+        # operations, methods and paths that skills reference. Release branches have no skills.
+        if [ -d content/skills ] && [ -f data/apis.json ]; then
+          python3 scripts/check_skill_api_refs.py
+        else
+          echo "No content/skills, skipping"
+        fi
 
     - name: Validate agent skills
       if: ${{ github.event.pull_request.state != 'closed' }}
@@ -87,23 +111,24 @@ jobs:
         node-version: 20
 
     - run: npm install -g surge
+      if: ${{ env.CAN_DEPLOY == 'true' }}
 
     - name: Deploy to surge
-      if: ${{ github.event.pull_request.state != 'closed' }}
+      if: ${{ github.event.pull_request.state != 'closed' && env.CAN_DEPLOY == 'true' }}
       run: |
         surge ./public ${{ env.BASEURL }} --token ${{ secrets.SURGE_TOKEN }}
 
     - name: Remove from surge
-      if: ${{ github.event.pull_request.state == 'closed' }}
+      if: ${{ github.event.pull_request.state == 'closed' && env.CAN_DEPLOY == 'true' }}
       run: |
         surge teardown ${{ env.BASEURL }} --token ${{ secrets.SURGE_TOKEN }}
 
     - name: Run Summary
-      if: ${{ github.event.pull_request.state != 'closed' }}
+      if: ${{ github.event.pull_request.state != 'closed' && env.CAN_DEPLOY == 'true' }}
       run: echo "Preview available **[here](${{ env.BASEURL }})**" >> $GITHUB_STEP_SUMMARY
 
     - name: Add Comment to PR
-      if: ${{ github.event.action == 'opened' || github.event.action == 'reopened' }}
+      if: ${{ (github.event.action == 'opened' || github.event.action == 'reopened') && env.CAN_DEPLOY == 'true' }}
       uses: actions/github-script@v7
       with:
         script: |
