@@ -93,7 +93,7 @@ Below the message field, select how the chat handles tool calls that require app
 
 Your selection persists as a user preference and applies to your future chats as well.
 
-By default, the chat asks you before each call that runs code to read or change the data of your tenant, in **Manual** and in **Auto** mode. Your administrator can change this. For details, see [Tool approval](/assistant/administering-the-assistant/#tool-approval).
+By default, the Assistant reads the data of your tenant without asking. The chat asks you before each call that runs code to change the data of your tenant, in **Manual** and in **Auto** mode. The request shows a description of what the code does and a risk level. The Assistant writes both itself, so expand the tool call and check the code before you approve it. Your administrator can change these settings. For details, see [Tool approval](/assistant/administering-the-assistant/#tool-approval).
 
 {{< c8y-admon-important >}}
 The Assistant uses your permissions. If you approve a tool call, the Assistant can add, change, or delete all data that you have access to. Review each tool call before you approve it.

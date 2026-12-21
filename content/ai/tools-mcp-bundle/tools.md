@@ -47,7 +47,7 @@ These tools access and also change the data that the executing user has access t
 
 These tools are available automatically and require no additional configuration. They always use the authorization of the current user and therefore cannot access more data than the user accesses. However, be aware that they change or delete data.
 
-To give an agent access to the complete API of your tenant through a single tool, use the `codemode` tool of [AI Workbench](/ai/ai-workbench/).
+To give an agent access to the complete API of your tenant without a separate tool for each operation, add a code mode of AI Workbench to the agent. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 
 ### Testing tools {#testing-tools}
 
@@ -71,6 +71,8 @@ To enable an agent to use tools:
 5. Click **Save**.
 
 The agent now accesses these tools during conversations when needed. Each tool gets a user approval option that depends on what it declares, see [Setting user approval for a tool](#setting-user-approval).
+
+The **Tools** tab does not list the `codemode` tool of AI Workbench. To let an agent run code, add a code mode in the **Code mode** tab, where you also set its user approval. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 
 {{< c8y-admon-info >}}
 Object agents cannot use custom tools. They use tools internally to structure their responses according to the defined schema.
