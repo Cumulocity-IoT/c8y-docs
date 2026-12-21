@@ -14,6 +14,6 @@ build_artifact:
 ticket: MTM-68865
 version: 4.9.0
 ---
-If the global provider was set with a provider name that AI Agents does not support, the name was saved without an error. Every agent that used the global provider then failed with HTTP status 500 and no explanation.
+If the global provider was set with a provider name that AI Agent Manager does not support, the name was saved without an error. Every agent that used the global provider then failed with HTTP status 500 and no explanation.
 
 Setting the global provider with an unsupported name now fails with HTTP status 400. Agents that run with an unsupported provider name, for example one saved before this fix, also return HTTP status 400, and the error message lists the supported providers.
