@@ -154,10 +154,6 @@ If the code mode asks the agent to explain each call, the row also shows the des
 The agent writes the description and the risk level itself, and nothing checks them against the code. They explain a run, but they do not prove that it is safe. Before you approve a run, expand the row and read the code.
 {{< /c8y-admon-important >}}
 
-#### Agents with the codemode tool {#agents-with-the-codemode-tool}
-
-An agent that got the `codemode` tool in the **Tools** tab, before code modes existed, keeps working without changes. The **Code mode** tab shows the tool as the first code mode of the agent, with the name `codemode`, all APIs, and the user approval that the tool had. The **Tools** tab no longer lists the `codemode` tool.
-
 ### Connecting MCP clients {#connecting-mcp-clients}
 
 You can also use AI Workbench from MCP-capable clients outside of {{< product-c8y-iot >}}, for example, AI coding assistants or desktop chat applications. Use the following connection details:
