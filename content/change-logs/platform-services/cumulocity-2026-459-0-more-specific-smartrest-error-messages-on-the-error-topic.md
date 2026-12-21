@@ -1,5 +1,5 @@
 ---
-date: ''
+date: '2026-12-16'
 title: More specific SmartREST error messages on the s/e topic
 product_area: Platform services
 change_type:
@@ -13,6 +13,13 @@ build_artifact:
     label: cumulocity
 ticket: DM-7958
 version: 2026.459.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-18'
+  - label: jp.cumulocity.com
+    date: '2026-12-18'
 ---
 A device that subscribes to the `s/e` topic receives an error message when {{< product-c8y-iot >}} cannot process a SmartREST message of the device. Previously, when the processing failed with an unexpected error, the error message did not contain the ID of the template, for example `50,,<error description>`. Now, the error message contains the template ID, for example `50,140,<error description>`, so that the device can identify the message that failed.
 
