@@ -200,6 +200,10 @@ Refer to [Managing user hierarchies](/enterprise-tenant/managing-user-hierarchie
 
 Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective row and then click **Disable** to disable an active user, or click **Enable** to enable a user that has been disabled.
 
+{{< c8y-admon-info >}}
+Users are also disabled automatically after a number of consecutive failed login attempts. The limit applies to the whole platform and cannot be set per tenant; by default it is 100. Failed attempts are counted on each platform node separately, and the count is reset by a successful login. A user disabled this way is not unlocked automatically: an administrator must enable the user again as described above.
+{{< /c8y-admon-info >}}
+
 ### To delete a user {#to-delete-a-user}
 
 Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective row and then click **Delete**.
