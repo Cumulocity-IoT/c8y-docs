@@ -1,6 +1,6 @@
 ---
 date: ""
-title: audit agent renames, clones and configuration changes (#979)
+title: Audit agent renames, clones, and configuration changes
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
