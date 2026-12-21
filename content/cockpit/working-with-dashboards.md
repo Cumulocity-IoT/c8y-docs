@@ -146,15 +146,15 @@ To turn the version history back on, switch on **Keep version history** and save
 
 ### To save a dashboard that is too large {#to-save-a-dashboard-that-is-too-large}
 
-The platform limits the size of a managed object, see [Fragments](/concepts/domain-model/#fragments). A dashboard and its stored versions are saved together in one managed object, so a dashboard with large widgets, for example, SCADA widgets with embedded images, can exceed the limit. In this case, the dashboard cannot be saved and the **Dashboard is too large to save** dialog opens. Select one of the following options:
+The platform limits the size of a managed object to 16 MB, see [document size](/service-terms/quotas/#domain-model). A dashboard and its stored versions are saved together in one managed object, so a dashboard with large widgets, for example, SCADA widgets with embedded images, can exceed the limit. In this case, the dashboard cannot be saved and the **Dashboard is too large to save** dialog opens. Select one of the following options:
 
 - **Remove oldest version**: Removes the oldest stored version and tries to save again. If the dashboard is still too large, the dialog opens again.
 - **Turn off version history**: Deletes all stored versions, turns off the version history, and saves the dashboard.
 - **Cancel**: Does not save the dashboard. Your changes stay in edit mode, so you can change them and save again.
 
-If no stored version is left, or if the version history is already turned off, a message is shown instead of the dialog. The message lists how to reduce the size of the dashboard, from the least to the most drastic option: turn off the version history, reduce the size of the widget configurations, for example, by using smaller embedded files in SCADA widgets, or remove widgets.
+If no stored version is left, or if the version history is already turned off, a message is shown instead of the dialog. The message lists how to reduce the size of the dashboard, from the least to the most drastic option: turn off the version history, if it is still on, reduce the size of the widget configurations, for example, by using smaller embedded files in SCADA widgets, or remove widgets.
 
-The same message is shown when a dashboard is too large in other cases: when you create a dashboard or a report, when you paste a dashboard, or when you send a widget from the data point explorer to dashboards or reports. The message names the dashboards that cannot be saved. If a widget cannot be added to several dashboards, one message lists all of them.
+The same message is shown when a dashboard is too large in other cases: when you create a dashboard or a report, when you paste a dashboard, or when you send a widget from the data explorer to dashboards or reports. The message names the dashboards that cannot be saved. If a widget cannot be added to several dashboards, one message lists all of them.
 
 ### To copy a dashboard from one object to another {#to-copy-a-dashboard-from-one-object-to-another}
 
