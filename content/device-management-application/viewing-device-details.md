@@ -20,7 +20,11 @@ The device details are divided into tabs. The number of tabs is dynamic and depe
 
 Initially the **Info** tab is shown, which offers general information on a device and is available for each device.
 
-Each device at least shows the following tabs: **Info**, **Alarms**, **Control**, **Events**, **Availability**, **Identity**.
+{{< c8y-admon-info >}}
+If the [dashboard manager](/device-management-application/dashboard-manager/) feature preview is enabled, a device dashboard or a type-based dashboard for the device type replaces the **Info** tab.
+{{< /c8y-admon-info >}}
+
+Each device at least shows the following tabs: **Info** (unless it is replaced by a dashboard), **Alarms**, **Control**, **Events**, **Availability**, and **Identity**.
 
 {{< c8y-admon-info >}}
 Several individual tabs, which you do not find listed here, may be described in a different context in another section of the {{< product-c8y-iot >}} documentation. Use the Search function to switch to the relevant sections. A detailed description on the **Modbus** tab, for example, can be found in [Cloud fieldbus](/device-integration/cloud-fieldbus).
@@ -115,6 +119,8 @@ This is useful, for example, when you have non-functional hardware and must repl
 ### Info {#info}
 
 The **Info** tab summarizes management-relevant device information in a dashboard.
+
+If the [dashboard manager](/device-management-application/dashboard-manager/) feature preview is enabled, the **Info** dashboard is read-only, and a device dashboard or a type-based dashboard replaces it.
 
 ![Device Info](/images/users-guide/DeviceManagement/devmgmt-devices-infotab.png)
 
