@@ -1,5 +1,5 @@
 ---
-date: '2026-11-23'
+date:
 title: Apama-ctrl-starter, Apama-ctrl-smartrules and Apama-ctrl-smartrulesmt microservices removed
 change_type:
   - value: change-inv-3bw8e
