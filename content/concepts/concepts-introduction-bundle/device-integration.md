@@ -5,7 +5,7 @@ title: Device integration
 
 {{< product-c8y-iot >}} offers multiple methods for connecting devices:
 
-- **Pre-integrated IoT gateways**: Choose from [certified devices]({{< link-device-portal >}}) offered by {{< company-c8y >}} certified partners for the easiest integration.
+- **Pre-integrated IoT gateways**: Choose from [certified devices]({{< link-certified-device-portal >}}) offered by {{< company-c8y >}} certified partners for the easiest integration.
 
 - **thin-edge.io**: [thin-edge.io](https://thin-edge.io/) is recommended for custom device integration. Follow the [Getting started with thin-edge.io](https://thin-edge.github.io/thin-edge.io/start/getting-started/) tutorial for a hands-on example.
 
@@ -19,7 +19,7 @@ A common practice is to use a gateway device for data acquisition. These gateway
 
 To facilitate the data integration, {{< product-c8y-iot >}} comes with an [OPC UA](/device-integration/opcua/) integration and the [Cloud Fieldbus](/device-integration/cloud-fieldbus/) technology. These provide configuration-driven ways to easily integrate OPC UA-enabled equipment and prominent fieldbus protocols like CAN, Profibus or Modbus.
 
-In addition to this, many {{< company-c8y >}} certified [partner devices]({{< link-device-portal >}}) bring their own software stack with support for many other protocols.
+In addition to this, many {{< company-c8y >}} certified [partner devices]({{< link-certified-device-portal >}}) bring their own software stack with support for many other protocols.
 
 {{< c8y-admon-info >}}
 The basic lifecycle for integrating devices into {{< product-c8y-iot >}} is described in [Interfacing devices](/device-integration/interfacing-devices/).
