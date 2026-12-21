@@ -112,12 +112,8 @@ The selection of APIs is not an access restriction. It sets which APIs the agent
 #### To add a code mode to an agent {#adding-a-code-mode}
 
 1. Navigate to **AI Agent Manager** > **Agents** and open a custom text agent.
-2. Open the **Code mode** tab.
-3. Click **Add code mode**.
-4. Select the type:
-    - For **Read all** or **Write all**, click **Add code mode**.
-    - For **Custom**, click **Next**, enter the settings of the code mode, and click **Next**. Then select the APIs and click **Add code mode**.
-5. Click **Save**.
+2. Open the **Code mode** tab and click **Add code mode**.
+3. Select the type. For **Custom**, also enter the settings and select the APIs of the code mode.
 
 The **Code mode** tab lists the code modes of the agent with their title, name, user approval, and type. To change a code mode, expand it. To remove a code mode, click **Remove** on its row.
 
