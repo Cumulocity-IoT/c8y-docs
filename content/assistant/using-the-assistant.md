@@ -84,7 +84,7 @@ To answer your question, the Assistant calls tools, for example, to read data of
 
 For each tool, your administrator sets whether its calls require approval. For details, see [Tool approval](/ai-intro/ai-governance/#tool-approval). When a tool call requires approval, the chat shows the tool call, and you click **Approve** to run it or **Deny** to skip it. If you deny a tool call, the tool does not run.
 
-![A tool call of the Assistant that requires approval, with the code to run and the buttons Deny and Approve](/images/assistant/assistant_tool_approval.png)
+![The Assistant asks for approval to acknowledge an alarm and shows the description, the risk level, and the code of the tool call, with the buttons Deny and Approve](/images/assistant/assistant_tool_approval.png)
 
 Below the message field, select how the chat handles tool calls that require approval:
 
@@ -93,7 +93,7 @@ Below the message field, select how the chat handles tool calls that require app
 
 Your selection persists as a user preference and applies to your future chats as well.
 
-By default, the Assistant reads the data of your tenant without asking. The chat asks you before each call that runs code to change the data of your tenant, in **Manual** and in **Auto** mode. The request shows a description of what the code does and a risk level. The Assistant writes both itself, so expand the tool call and check the code before you approve it. Your administrator can change these settings. For details, see [Tool approval](/assistant/administering-the-assistant/#tool-approval).
+By default, the Assistant reads the data of your tenant without asking. The chat asks you before each call that runs code to change the data of your tenant, in **Manual** and in **Auto** mode. The request shows a description of what the code does and a tag with the risk level, for example, **Low risk**. The Assistant writes both itself, and nothing checks them against the code. To see the code, expand the tool call, and check it before you approve it. Your administrator can change these settings. For details, see [Tool approval](/assistant/administering-the-assistant/#tool-approval).
 
 {{< c8y-admon-important >}}
 The Assistant uses your permissions. If you approve a tool call, the Assistant can add, change, or delete all data that you have access to. Review each tool call before you approve it.

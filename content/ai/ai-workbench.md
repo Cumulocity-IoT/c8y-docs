@@ -148,7 +148,11 @@ To let the agent read about the operations that you leave out, select **Describe
 
 A chat shows each run of a code mode as a row with the title of the code mode, or its name if it has no title. To see the code and its output, expand the row.
 
-If the code mode asks the agent to explain each call, the row also shows the description and the risk level of the run. This applies to all chats with agents, for example, the **Test** tab of an agent and the Assistant.
+When a run requires approval, the chat stops and shows the request with the buttons **Deny** and **Approve**. If the code mode asks the agent to explain each call, the request shows the description of the run and a tag with its risk level: low, medium, or high. This applies to all chats with agents, for example, the **Test** tab of an agent and the Assistant.
+
+![The Assistant in the Cockpit application asks for approval to acknowledge an alarm and shows the description, the risk level, and the code of the run](/images/assistant/assistant_tool_approval.png)
+
+In this example, the Assistant uses the two code modes **Read all** and **Write all**. It first reads the alarms of the device in **Read Cumulocity data** without asking. To acknowledge the alarm, it asks for approval in **Change Cumulocity data**, although the user selected **Auto** below the message field. The request shows the description of the run, the tag **Low risk**, and, because the row is expanded, the code of the run.
 
 {{< c8y-admon-important >}}
 The agent writes the description and the risk level itself, and nothing checks them against the code. They explain a run, but they do not prove that it is safe. Before you approve a run, expand the row and read the code.
