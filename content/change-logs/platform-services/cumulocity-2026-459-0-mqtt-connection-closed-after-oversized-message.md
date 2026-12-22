@@ -16,6 +16,10 @@ version: 2026.459.0
 environment_availability:
   - label: eu-latest.cumulocity.com
     date: '2026-12-16'
+  - label: apj.cumulocity.com
+    date: '2026-12-18'
+  - label: jp.cumulocity.com
+    date: '2026-12-18'
 ---
 Previously, when an MQTT client sent a message that was larger than the maximum accepted size, {{< product-c8y-iot >}} kept the connection open but did not process any further messages from this connection. The client did not receive an error, so the device appeared to be connected while its data was lost.
 

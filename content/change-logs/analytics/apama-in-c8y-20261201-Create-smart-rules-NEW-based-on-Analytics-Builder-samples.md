@@ -1,5 +1,5 @@
 ---
-date:
+date: '2026-12-17'
 title: Create smart rules (NEW) based on Analytics Builder samples
 change_type:
   - value: change-QHu1GdukP
@@ -13,6 +13,17 @@ build_artifact:
     label: apama-in-c8y
 ticket: PAB-5296
 version: 27.306.0
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-17'
+  - label: apj.cumulocity.com
+    date: '2026-12-16'
+  - label: jp.cumulocity.com
+    date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-14'
+  - label: cumulocity.com
+    date: '2026-12-15'
 ---
 
 Smart rules (NEW) lets you create and manage rules directly from the context of a device, group, or asset in applications such as Device Management and Cockpit. The rules run in Streaming Analytics.

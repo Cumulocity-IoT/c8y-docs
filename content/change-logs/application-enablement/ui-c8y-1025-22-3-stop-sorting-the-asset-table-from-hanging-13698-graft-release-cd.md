@@ -20,6 +20,10 @@ environment_availability:
     date: '2026-12-16'
   - label: jp.cumulocity.com
     date: '2026-12-16'
+  - label: us.cumulocity.com
+    date: '2026-12-17'
+  - label: cumulocity.com
+    date: '2026-12-17'
 ---
 In the Asset table widget, sorting by some computed columns, such as **Last measurement**, previously never finished if an asset had no measurement. The **Loading items...** spinner stayed on and the table did not respond. Now, the sort finishes and assets without a value are listed last.
 
