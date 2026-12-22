@@ -110,3 +110,4 @@ Other types of queries can be slower. These include queries that process a very 
 * Pre-process the data before it enters {{< product-c8y-iot >}} using Edge functionality or Data Preparation functions.
 * Process the data within {{< product-c8y-iot >}} using Streaming Analytics or a custom microservice to create refined data streams.
 * Post-process the data in the lakehouse by creating your own [gold layer](/glossary/#gold-layer) tables with pre-aggregated and materialized results, using external lakehouse tools.
+* Query the hourly and daily aggregates of your measurements. For details, see [Querying aggregated measurements](/streaming-lake-ingestion/querying-aggregated-measurements/).
