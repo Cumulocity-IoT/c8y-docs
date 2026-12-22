@@ -1,5 +1,5 @@
 ---
-date: 2026-12-22
+date: 2026-12-21
 title: "Copy custom fragments to the linked asset in the bundled smart function"
 product_area: "Application enablement & solutions"
 change_type:
