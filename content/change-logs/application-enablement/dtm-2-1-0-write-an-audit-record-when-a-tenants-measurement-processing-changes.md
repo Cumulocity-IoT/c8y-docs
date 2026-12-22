@@ -1,6 +1,6 @@
 ---
 date: 2026-10-21
-title: "Changes of the measurement processing are recorded in the audit log"
+title: "Writing an audit record when a tenant's measurement processing changes"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-QHu1GdukP"

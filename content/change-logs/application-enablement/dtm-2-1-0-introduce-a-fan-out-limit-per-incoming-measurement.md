@@ -1,6 +1,6 @@
 ---
 date: 2026-10-21
-title: "Fan-out limit per incoming measurement"
+title: "Introducing a fan-out limit per incoming measurement"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-QHu1GdukP"
