@@ -3,12 +3,13 @@
 <https://cumulocity.com/guides> - releases 10.18 and older
 <https://cumulocity.com/docs> - CD and yearly releases
 
-**Built with [Hugo](https://gohugo.io/)** (version 0.92.1)
+**Built with [Hugo](https://gohugo.io/)** (extended edition, in the version that `HUGO_VERSION` in `.github/workflows/pull-request.yml` sets)
 
 ## Development environment
 
 - Clone the repository.
 - Install Hugo by using snap `snap install hugo --channel=extended`.
+- If your Hugo build is not the extended edition (for example, recent Homebrew builds), install Dart Sass as well: `brew install dart-sass`.
 - Open a terminal window in the project directory and type `hugo server`. Specify the subdirectory that contains your content, for example http://localhost:1313/guides/users-guide/. Specifying only http://localhost:1313/guides results in a 404 error.
 
 Details are described in the "How to contribute to the Cumulocity documentation" process document. Contact the Cumulocity documentation team for access.
@@ -191,6 +192,16 @@ In case of a merge conflict while cherry-picking to a specific release branch, t
 In that case you will have to take care of cherry-picking manually and resolve the conflicts.
 This is not going to influence the other release branches as long as they do not have conflicts.
 
+
+## AI agents
+
+Instructions for AI agents (GitHub Copilot, Claude Code, Gemini CLI, and others) are in `AGENTS.md`. The style guide is in `.agents/rules/`.
+
+Agent skills for common tasks are in `.agents/skills/`. Agents use them when a task matches, or you can call them by name, for example `/style-review` in Copilot or Claude Code:
+
+- `style-review` - Review documentation against the style guide.
+- `change-log-entry` - Write or revise a change log entry.
+- `fix-broken-links` - Investigate and fix a failed Link Checker run.
 
 ---
 Copyright © 2018-present Cumulocity GmbH. All rights reserved.
