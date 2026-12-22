@@ -14,7 +14,7 @@ build_artifact:
 ticket: "CTM-3236"
 version: "2.2.0"
 ---
-Previously, alarms raised by the DTM Data Service stayed active after the cause was resolved. The DTM Data Service now clears its alarms automatically once the cause is resolved, for example when a subscription or connection is restored, all smart functions of the tenant load again, or the fan-out limit of the tenant is raised. If the cause persists, the alarm is raised again.
+Previously, alarms raised by the DTM Data Service stayed active after the cause was resolved. The DTM Data Service now clears its alarms automatically once the cause is resolved. For example, when a subscription or connection is restored, all smart functions of the tenant load again, or the fan-out limit of the tenant is raised. If the cause persists, the alarm is raised again.
 
 To allow each alarm to be cleared separately, some conditions now use their own alarm type:
 
