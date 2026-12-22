@@ -130,7 +130,7 @@ See below for detailed information about available settings.
 <tr>
 <td style="text-align:left">replicas</td>
 <td style="text-align:left">Integer</td>
-<td style="text-align:left">Value range: 1 - 5<br>Default: 1<br/><br/>Defines the number of microservice instances. For auto-scaled microservices, the value represents the minimum number of microservices instances. <br/>Use the default value only for development versions. Production microservices must use at least two replicas.</td>
+<td style="text-align:left">Value range: 1 - 5<br>Default: 1<br/><br/>Defines the number of microservice instances. For auto-scaled microservices, the value represents the minimum number of microservices instances. <br/>Use the default value only for development versions. Production microservices should use at least two replicas. With only one replica, the availability service-level agreements do not apply. For details, see [Microservice hosting service-level agreement](/service-terms/service-level/#microservices-sla).</td>
 <td style="text-align:left">No</td>
 </tr>
 <tr>

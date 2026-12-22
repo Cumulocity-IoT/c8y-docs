@@ -10,12 +10,14 @@ Analytic models, EPL apps and smart rules are executed in an Apama-ctrl microser
 | --------------------------- | ----------------------------------------------------------- |
 | Build analytic models       | Apama-ctrl microservice variant (for example, Apama-ctrl-mt) and Streaming Analytics application |
 | Develop EPL apps            | Apama-ctrl microservice variant (for example, Apama-ctrl-250mc-1g) and Streaming Analytics application |
-| Use smart rules             | Any Apama-ctrl microservice variant and Smartrule microservice (included in {{< product-c8y-iot >}}'s {{< standard-tenant >}}) |
+| Use legacy smart rules      | Any Apama-ctrl microservice variant and Smartrule microservice (included in {{< product-c8y-iot >}}'s {{< standard-tenant >}}) |
+| Use smart rules (NEW)       | Any Apama-ctrl microservice variant. See [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#getting-started). |
 
 See also the following sections:
 * [Subscribed applications](/standard-tenant/ecosystem/#subscribed-applications)
 * [Subscribed microservices](/standard-tenant/ecosystem/#subscribed-microservices)
-* [Smart rules](/cockpit/smart-rules/)
+* [Smart rules (NEW) plugin](/streaming-analytics/smart-rules-plugin/#getting-started)
+* [Legacy smart rules](/cockpit/smart-rules/)
 
 If your tenant is subscribed to the Apama-ctrl-250mc-1g microservice (or one of its larger variants), then the following applies:
 - Analytic models, EPL apps and smart rules are supported.

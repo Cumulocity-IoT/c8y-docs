@@ -1,11 +1,21 @@
 name: Tech Community Changelog Publish
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (report what would be created, updated or deleted, write nothing)
+        type: boolean
+        default: false
   schedule:
     - cron: 00 07 * * *
 
 permissions:
   contents: read
+
+# Never run two syncs at once (e.g. manual + scheduled), they would create duplicate topics
+concurrency:
+  group: tc-publish
+  cancel-in-progress: false
 
 jobs:
   publish_tech_community_changelog:
@@ -15,20 +25,18 @@ jobs:
     environment: build-pipeline
     steps:
       - name: Checkout docs repository
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v5
 
       - name: Creating github access token
         id: token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v2
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
 
       - name: Checkout c8y-iot-build-pipeline repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: ${{ vars.REPOSITORY }}
           fetch-depth: 1
@@ -36,12 +44,20 @@ jobs:
           token: ${{ steps.token.outputs.token }}
           path: pipeline
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 24
+          cache: npm
+          cache-dependency-path: publish-change-logs/package-lock.json
       - name: Publish changelog files
+        working-directory: publish-change-logs
+        env:
+          DISCOURSE_URL: ${{ secrets.DISCOURSE_URL }}
+          DISCOURSE_API_KEY: ${{ secrets.DISCOURSE_API_KEY }}
+          DISCOURSE_API_USER: ${{ secrets.DISCOURSE_API_USER }}
+          DEPLOYMENTS_JSON: ../pipeline/clusters/helm_charts_data.json
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
-            cd publish-change-logs
             npm ci
-            npm start ${{ secrets.DISCOURSE_URL }} ${{ secrets.DISCOURSE_API_KEY }} ${{ secrets.DISCOURSE_API_USER }} ../pipeline/clusters/helm_charts_data.json
+            npm start
      

@@ -47,7 +47,7 @@ These tools access and also change the data that the executing user has access t
 
 These tools are available automatically and require no additional configuration. They always use the authorization of the current user and therefore cannot access more data than the user accesses. However, be aware that they change or delete data.
 
-To give an agent access to the complete API of your tenant through a single tool, use the `codemode` tool of [AI Workbench](/ai/ai-workbench/).
+To give an agent access to the complete API of your tenant without a separate tool for each operation, add a code mode of AI Workbench to the agent. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 
 ### Testing tools {#testing-tools}
 
@@ -71,6 +71,8 @@ To enable an agent to use tools:
 5. Click **Save**.
 
 The agent now accesses these tools during conversations when needed. Each tool gets a user approval option that depends on what it declares, see [Setting user approval for a tool](#setting-user-approval).
+
+The **Tools** tab does not list the `codemode` tool of AI Workbench. To let an agent run code, add a code mode in the **Code mode** tab, where you also set its user approval. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 
 {{< c8y-admon-info >}}
 Object agents cannot use custom tools. They use tools internally to structure their responses according to the defined schema.
@@ -151,6 +153,32 @@ In the agent configuration, each entry in the `tools` list of an MCP server is e
 A tool without `approval` requires approval for every call, unless the tool declares that it only reads data and doesn't contact external systems. This also applies to agents configured without any approval settings, and to MCP servers whose entry lists no tools and so grants all of them. If you maintain the MCP server, declare a tool that only reads data and stays inside {{< product-c8y-iot >}} with `{ "readOnlyHint": true, "openWorldHint": false }`, so it runs without approval. The tools API returns the hints of each tool.
 
 Applications that call an agent through the REST API must handle approval requests: the agent stops at the tool call and returns a `tool-approval-request`. To continue, the application sends the conversation again, including the user's decision. To receive and answer approval requests, send the request with `fullResponse=true`. Without it, a text agent that waits for approval returns HTTP 409 with the pending approvals.
+
+With `fullResponse=true`, the content of the last step contains a part with the type `tool-approval-request`, with the `approvalId` and the planned tool call, and each step contains the messages of the response in `response.messages`. To answer, send the conversation again in `messages`, with the messages of the response and a message with the role `tool` that contains a part with the type `tool-approval-response` for each approval request:
+
+```
+POST /service/ai/agent/text/{agent-name}?fullResponse=true
+{
+  "messages": [
+    { "role": "user", "content": "Acknowledge the alarm 1752." },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "tool-call", "toolCallId": "toolu_123", "toolName": "cumulocity-update-alarm-status", "input": { "id": "1752", "status": "ACKNOWLEDGED" } },
+        { "type": "tool-approval-request", "approvalId": "aitxt-abc123", "toolCallId": "toolu_123" }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": [
+        { "type": "tool-approval-response", "approvalId": "aitxt-abc123", "approved": true }
+      ]
+    }
+  ]
+}
+```
+
+Set `approved` to `false` to deny the call, and optionally add a `reason`. The agent then receives the denial and the reason as the result of the tool call and continues without the tool. The agent can call further tools that require approval in the same run, so repeat these steps until the response contains no more approval requests.
 
 ### Best practices {#best-practices}
 

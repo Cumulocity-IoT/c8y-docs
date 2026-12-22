@@ -1,7 +1,6 @@
 ---
-date: 
-title: >-
-  MQTT Service now supports Will Message
+date: '2026-06-04'
+title: MQTT Service now supports Will Message
 change_type:
   - value: change-QHu1GdukP
     label: Feature
@@ -10,10 +9,21 @@ component:
   - value: component-LcWEQW5gs
     label: MQTT
 build_artifact:
-  - value: tc-hc5Tfixeqqei
+  - value: tc-hc5Teqqei
     label: mqtt-service
 ticket: MTM-66683
 version: 3000.0.8
+environment_availability:
+  - label: eu-latest.cumulocity.com
+    date: '2026-12-09'
+  - label: apj.cumulocity.com
+    date: '2026-12-10'
+  - label: jp.cumulocity.com
+    date: '2026-12-10'
+  - label: us.cumulocity.com
+    date: '2026-12-09'
+  - label: cumulocity.com
+    date: '2026-12-09'
 ---
 
 The {{< product-c8y-iot >}} MQTT Service now supports the MQTT _Will Message_ feature for both MQTT version 3.1.1 and 5.0 devices.

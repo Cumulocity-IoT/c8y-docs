@@ -57,6 +57,10 @@
       "option": "loriot-agent"
     },
     {
+      "id": "tc-hc5Teqqei",
+      "option": "mqtt-service"
+    },
+    {
       "id": "tc-0q3fjCuS6",
       "option": "ontoplb"
     },

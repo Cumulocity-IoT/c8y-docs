@@ -124,11 +124,15 @@ After the activation is completed you will no longer be able to access your tena
 
 ### To update your certificate {#to-update-your-certificate}
 
-When your certificate expires, you must update your certificate with a new one with an extended validation period. When updating a certificate, you must make sure that the certificate meets the following requirements:
+Before your certificate expires, you must update your certificate with a new one with an extended validation period. When updating a certificate, you must make sure that the certificate meets the following requirements:
 
 * It is valid, like when being uploaded for the first time.
 * It is currently valid (validFrom in the past and validTo in the future).
 * It has exactly the same common name (domain name) as the currently active certificate.
+
+{{< c8y-admon-important >}}
+Upload the renewed certificate before the current one expires. Once it has expired, browsers show a certificate error for every address of your custom domain, and your tenant can no longer be reached under the {{< product-c8y-iot >}} domain name either. If your certificate has already expired, contact [product support](/additional-resources/contacting-support/).
+{{< /c8y-admon-important >}}
 
 {{< c8y-admon-info >}}
 Keep in mind that after replacing the certificate it may take some minutes until the new certificate has been delivered to the users/browsers.
