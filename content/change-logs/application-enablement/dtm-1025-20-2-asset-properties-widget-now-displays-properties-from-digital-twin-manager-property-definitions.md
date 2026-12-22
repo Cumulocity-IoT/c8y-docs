@@ -14,8 +14,6 @@ build_artifact:
 ticket: "CTM-3423"
 version: "1025.20.2"
 ---
-The Property definitions in Digital Twin Manager is now the single source for custom properties across Cumulocity. Previously, the Asset properties widget only displayed properties from the legacy Properties library in the Administration application, which prevented users from accessing properties created in Digital Twin Manager for devices.
+Property definitions in Digital Twin Manager is now the single source for custom properties across {{< product-c8y-iot >}}. Previously, when you configured the Asset properties widget for a device, it only displayed properties from the legacy Properties library in the Administration application. The widget now displays all property definitions from Digital Twin Manager that apply to devices, including those migrated from the legacy Properties library. You can use them in device dashboards in the Cockpit and Device Management applications.
 
-The Asset properties widget now displays all properties from the Digital Twin Manager Property definitions that apply to assets. This includes the migrated roperties from the former Properties library, ensuring users can select and configure any custom property on their devices. Each property appears only once in the widget, eliminating duplicate entries.
-
-Users can now access a complete set of custom properties when configuring device dashboards in Cockpit or Device Management. Existing properties migrated from the Properties library remain available without requiring any action.
+For details, see [New Properties library plugin to manage asset properties](/change-logs/#dtm-1023-1-0-new-properties-library-plugin-to-manage-properties)
