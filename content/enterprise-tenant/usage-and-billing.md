@@ -64,7 +64,7 @@ The following information is provided for each subtenant (not completely visible
     </tr>
     <tr>
       <td align="left">Device API requests</td>
-      <td align="left">Number of API requests from devices</td>
+      <td align="left">Number of API requests from devices. Messages sent over MQTT are counted as well. In SmartREST messages, each line generally counts as a separate request. For the detailed counting rules, see <a href="https://{{< domain-c8y >}}/api/core/#tag/Usage-statistics">Usage statistics</a> in the {{< openapi >}}.</td>
     </tr>
     <tr>
       <td align="left">Storage (MB)</td>
