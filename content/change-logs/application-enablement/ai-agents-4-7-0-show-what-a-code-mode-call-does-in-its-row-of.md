@@ -1,6 +1,6 @@
 ---
 date: ""
-title: Separate code modes for reading and changing data in AI agents and the Assistant
+title: Separate code modes for reading and changing data in agents
 product_area: Application enablement & solutions
 change_type:
   - value: change-QHu1GdukP
