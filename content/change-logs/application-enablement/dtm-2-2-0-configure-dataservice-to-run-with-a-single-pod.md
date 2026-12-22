@@ -1,5 +1,5 @@
 ---
-date: ""
+date: 2026-12-22
 title: "Configure dataservice to run with a single pod"
 product_area: "Application enablement & solutions"
 change_type:

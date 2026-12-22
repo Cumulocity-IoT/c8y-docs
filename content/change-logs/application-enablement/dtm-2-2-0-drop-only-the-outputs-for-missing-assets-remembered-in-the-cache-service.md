@@ -1,5 +1,5 @@
 ---
-date: ""
+date: 2026-12-22
 title: "Drop only the outputs for missing assets, remembered in the cache service"
 product_area: "Application enablement & solutions"
 change_type:
