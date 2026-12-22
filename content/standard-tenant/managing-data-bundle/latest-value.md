@@ -172,7 +172,7 @@ This feature updates the device managed object each time a measurement that matc
 These figures apply when the inventory (managed objects) has no text index covering all fields. With a text index on all fields, the slowdown can be much higher, up to more than 100%. Before you enable the feature, limit the inventory text index to fields that rarely change, such as IDs, names and types. Remove it completely only if full-text search on managed objects (the `text` parameter of `GET /inventory/managedObjects`) is not used, because that search needs a text index.
 
 {{< c8y-admon-info >}}
-Tenants created with version 10.18 or later already have a text index on a restricted set of fields. On environments hosted by Cumulocity, the text index cannot be checked or changed from the tenant. Contact product support, who will have it checked and, if needed, changed.
+New tenants are created with a text index on a restricted set of fields. Older tenants can still have a text index on all fields. On environments hosted by Cumulocity, the text index cannot be checked or changed from the tenant. Contact product support, who will have it checked and, if needed, changed.
 {{< /c8y-admon-info >}}
 
 ### Limitations
