@@ -174,11 +174,11 @@ By default, manually created users always have the "Own user management" permiss
 
 ### To edit a user {#to-edit-a-user}
 
-1. Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective row and then click **Edit**. All fields except **Username** and **Send password reset link as email** can be changed. For details on the fields, see [To add a user](#to-add-a-user).
+1. Click the menu icon <i class="dlt-c8y-icon-menu-vertical text-muted icon-20"></i> at the right of the respective row and then click **Edit**. All fields except **Username**, **Email** and **Send password reset link as email** can be changed. For details on the fields, see [To add a user](#to-add-a-user).
 2. Click **Save** to apply your settings.
 
 {{< c8y-admon-info >}}
-Administrators cannot set or change the password of another user. To have a user set a new password, require the user to change the password on the next login, or send the user a password reset link from the user details. The password reset link is only sent if an email address is stored with the user.
+Administrators cannot change the email address or the password of another user. To have a user set a new password, require the user to change the password on the next login, or send the user a password reset link from the user details.
 {{< /c8y-admon-info >}}
 
 
