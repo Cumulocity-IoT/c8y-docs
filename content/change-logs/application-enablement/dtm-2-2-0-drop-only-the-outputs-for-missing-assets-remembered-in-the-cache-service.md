@@ -3,8 +3,8 @@ date: 2026-12-21
 title: "Deleted assets no longer block measurement propagation to other assets"
 product_area: "Application enablement & solutions"
 change_type:
-    - value: "change-VSkj2iV9m"
-      label: "Fix"
+    - value: "change-2c7RdTdXo4"
+      label: "Improvement"
 component:
     - value: "component-Tl88RYb4A"
       label: "Digital Twin Manager"
