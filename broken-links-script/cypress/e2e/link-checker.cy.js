@@ -20,6 +20,26 @@ describe('Link and Routing Validation - Individual URL Checks', () => {
   // lets entries be parsed/aggregated (e.g. grep '[DIAGNOSTIC]' log | sed
   // 's/^.*\[DIAGNOSTIC\] //' | jq -s '...') instead of only eyeballed.
   let diagnosticLog = [];
+
+  // For error responses (429, 403, 503...) the reason for the block is in the
+  // headers, not the status: Retry-After says how long to wait, and the
+  // rate-limit / server headers and the body hint at which limit was hit
+  // (per IP, per user agent, per path). Cypress's own failure message drops
+  // them (see summarizeError), so diagnostics mode records them here.
+  const DIAGNOSTIC_HEADERS = ['retry-after', 'server', 'via', 'content-type', 'location', 'cf-ray', 'x-cache', 'x-request-id', 'x-ratelimit-limit', 'x-ratelimit-remaining', 'x-ratelimit-reset', 'ratelimit', 'ratelimit-policy', 'x-analytics', 'x-envoy-ratelimited'];
+  const errorResponseDetails = (res) => {
+    const status = res.statusCode ?? res.status;
+    if (!(status >= 400)) return {};
+    const all = res.headers || {};
+    const headers = {};
+    Object.keys(all).forEach((name) => {
+      const key = name.toLowerCase();
+      if (DIAGNOSTIC_HEADERS.includes(key) || key.includes('ratelimit') || key.includes('rate-limit') || key.includes('retry')) headers[key] = all[name];
+    });
+    let body;
+    if (typeof res.body === 'string') body = res.body.slice(0, 300);
+    return { headers, ...(body ? { body } : {}) };
+  };
   let currentUrl = null;
 
   let completedTests = 0;
@@ -112,12 +132,44 @@ describe('Link and Routing Validation - Individual URL Checks', () => {
         diagnosticLog.push({ type: 'network-start', method: req.method, url: req.url, timestamp: new Date().toISOString() });
         req.on('response', (res) => {
           try {
-            diagnosticLog.push({ type: 'network-done', url: req.url, statusCode: res.statusCode, ms: Date.now() - start, timestamp: new Date().toISOString() });
+            diagnosticLog.push({ type: 'network-done', url: req.url, statusCode: res.statusCode, ms: Date.now() - start, ...errorResponseDetails(res), timestamp: new Date().toISOString() });
           } catch (e) {
             // never let logging break the request, but don't lose the exception either
             diagnosticLog.push({ type: 'logger-error', message: e.message, timestamp: new Date().toISOString() });
           }
         });
+      } catch (e) {
+        // ignore - request proceeds normally either way
+      }
+    });
+  };
+
+  // Always-on (also without diagnostics mode): every error response (status
+  // 400 or higher) to the page load or cy.request() of the URL under test is
+  // logged with its headers as a '[RESPONSE-ERROR]' NDJSON line. Rate limits
+  // such as Wikipedia's 429 tend to hit full runs and then not reproduce in
+  // a small diagnostics run, so the evidence has to come from the regular
+  // run itself, e.g.:
+  //   grep '\[RESPONSE-ERROR\]' log | sed 's/^.*\[RESPONSE-ERROR\] //' | jq -s '.'
+  // Only error responses are recorded and sub-resources are not watched, so
+  // the cost for a passing link is zero. Never throws into the test.
+  let errorResponseLog = [];
+  const recordErrorResponse = (source, url, res) => {
+    try {
+      const status = res.statusCode ?? res.status;
+      if (!(status >= 400)) return;
+      errorResponseLog.push({ type: source, url, statusCode: status, ...errorResponseDetails(res), timestamp: new Date().toISOString() });
+    } catch (e) {
+      // logging must never break the request
+    }
+  };
+
+  // Passive: it only listens (no continue, no reply), so the request goes to
+  // the server exactly as without it. 'document' limits it to page loads.
+  const applyErrorResponseLogging = () => {
+    cy.intercept({ resourceType: 'document' }, (req) => {
+      try {
+        req.on('response', (res) => recordErrorResponse('page-load', req.url, res));
       } catch (e) {
         // ignore - request proceeds normally either way
       }
@@ -132,12 +184,18 @@ describe('Link and Routing Validation - Individual URL Checks', () => {
   // reaches a cy.visit(). Transparent pass-through (byte-for-byte
   // cy.request(options)) when diagnostics is off.
   const requestWithDiagnostics = (options) => {
-    if (!DIAGNOSTICS) return cy.request(options);
     const url = typeof options === 'string' ? options : options.url;
+    if (!DIAGNOSTICS) {
+      return cy.request(options).then((response) => {
+        recordErrorResponse('request', url, response);
+        return response;
+      });
+    }
     const start = Date.now();
     diagnosticLog.push({ type: 'request-start', url, timestamp: new Date().toISOString() });
     return cy.request(options).then((response) => {
-      diagnosticLog.push({ type: 'request-done', url, statusCode: response.status, ms: Date.now() - start, timestamp: new Date().toISOString() });
+      diagnosticLog.push({ type: 'request-done', url, statusCode: response.status, ms: Date.now() - start, ...errorResponseDetails(response), timestamp: new Date().toISOString() });
+      recordErrorResponse('request', url, response);
       return response;
     });
   };
@@ -270,6 +328,7 @@ describe('Link and Routing Validation - Individual URL Checks', () => {
       // over) the diagnostic logger, or diagnostics mode would silently
       // re-introduce hangs that are already fixed via config.cjs's resourceMocks.
       applyDiagnosticNetworkLogging();
+      applyErrorResponseLogging();
       applyKnownResourceMocks(url);
       const fragment = url.includes('#') ? url.split('#').slice(-1)[0] : null;
       const isTextFragment = fragment !== null && fragment.startsWith(':~:text=');
@@ -406,6 +465,12 @@ describe('Link and Routing Validation - Individual URL Checks', () => {
 
   afterEach(() => {
     cy.log(`Progress: ${completedTests}/${totalTests}`);
+    if (errorResponseLog.length) {
+      errorResponseLog.forEach((entry) => {
+        cy.task('log', `[RESPONSE-ERROR] ${JSON.stringify({ link: currentUrl, ...entry })}`);
+      });
+      errorResponseLog = [];
+    }
     if (diagnosticLog.length) {
       // One NDJSON line per entry, each tagged with the URL under test
       // (`link`) so entries can be grouped/filtered after the fact even
