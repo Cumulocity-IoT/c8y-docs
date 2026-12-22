@@ -32,7 +32,7 @@ api:
     title: Remove a specific managed object
 ---
 
-A SmartREST 2.0 template collection is a set of request and response templates that devices use to communicate with {{< product-c8y-iot >}}. Devices refer to a collection by its unique ID, the X-ID. For the templates themselves, see [SmartREST 2.0](/smartrest/smartrest-two/#template-collections).
+A SmartREST 2.0 template collection is a set of request and response templates that devices use to communicate with {{< product-c8y-iot >}}. Devices refer to a collection by its unique ID, the X-ID. For the templates themselves, see [Custom templates (SmartREST 2.0)](/smartrest/smartrest-two/#template-collections).
 
 A template collection consists of the following parts:
 
@@ -90,7 +90,7 @@ The examples use `<template_id>` for the ID of the managed object of the collect
 
     If the platform returns HTTP 409, another collection already has this X-ID. Find it as described in [To find a template collection by its X-ID](#to-find-a-template-collection-by-its-x-id). Do not delete or move the existing X-ID. Choose another X-ID, or use the existing collection.
 
-To add templates to the collection, use the Device Management application, see [To create a new SmartREST template](/device-management-application/smartrest-templates/#to-create-a-new-smartrest-template).
+To add templates to the collection, use the Device Management application, see [To create a new SmartREST template](/smartrest/managing-template-collections/#to-create-a-new-smartrest-template).
 
 ### To list all template collections {#to-list-all-template-collections}
 
@@ -128,7 +128,7 @@ The platform returns HTTP 200 and the collection. Keep only the following proper
 * `type`
 * `com_cumulocity_model_smartrest_csv_CsvSmartRestTemplate`
 
-The result has the format of the export and import in the Device Management application. You can import it there, see [To import an existing SmartREST template](/device-management-application/smartrest-templates/#to-import-an-existing-smartrest-template).
+The result has the format of the export and import in the Device Management application. You can import it there, see [To import an existing SmartREST template](/smartrest/managing-template-collections/#to-import-an-existing-smartrest-template).
 
 ### To delete a template collection {#to-delete-a-template-collection}
 

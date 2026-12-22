@@ -22,6 +22,7 @@ helpcontent:
 {{< c8y-admon-related >}}
 * [Device management & connectivity > Device integration > Interfacing devices](/device-integration/interfacing-devices/) for information on the concepts relevant for interfacing IoT devices and other IoT-related data sources with {{< product-c8y-iot >}}.
 * [Device management & connectivity > Device integration](/device-integration/) for a list of protocols, parameters and network connectivity options for devices.
+* [Device management & connectivity > SmartREST > Managing template collections](/smartrest/managing-template-collections/) for information on the **SmartREST templates** page in the **Device types** menu.
 {{< /c8y-admon-related >}}
 
 To process data from various device types, {{< product-c8y-iot >}} uses device protocols which are stored in a database.

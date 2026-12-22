@@ -1,14 +1,14 @@
 ---
-title: MQTT Static templates
+title: Static templates
 layout: bundle
 sector:
   - device_management
-weight: 60
+weight: 20
 ---
 
 To ease device integration {{< product-c8y-iot >}} already supports a number of static templates that can be used by any client without the need to create your own templates. These templates focus on the most commonly used messages for device management purposes.
 
-To use the templates listed below, you must publish the messages to the topic <kbd>s/us</kbd> (<kbd>t/us</kbd> for transient processing of published content, <kbd>q/us</kbd> for quiescent processing of published content or <kbd>c/us</kbd> for CEP processing of published content. Refer to [Processing mode](/smartrest/smartrest-one/#processing-mode) for further information.
+To use the templates listed below, publish the messages to the topic <kbd>s/us</kbd>. For other processing modes, publish to <kbd>t/us</kbd> (TRANSIENT), <kbd>q/us</kbd> (QUIESCENT), or <kbd>c/us</kbd> (CEP). For details, see [Processing modes](/smartrest/processing-modes/).
 
 You must subscribe to the topic <kbd>s/ds</kbd> to receive operations with the static templates.
 
@@ -109,7 +109,7 @@ If a parameter is in square brackets, it is optional.
 <li><a href="#532">532,serial,parameterPath1,parameterType1,parameterValue1[,path2,type2,value2,]...</a></li>
 </ul>
 
-<strong><a href="#platform-capabilites-templates">Platform capabilities templates</a></strong>
+<strong><a href="#platform-capabilities-templates">Platform capabilities templates</a></strong>
 <ul> 
 <li><a href="#600">600 (Retrieve the platform version, reply: "601, platformVersion")</a></li>
 <li><a href="#602">602 (Retrieve a list of valid SmartREST template IDs, reply: "603,comma-separated-list-of-SmartREST-template-IDs")</a></li>
@@ -118,7 +118,7 @@ If a parameter is in square brackets, it is optional.
 
 The client can receive the following templates when subscribing to <kbd>s/ds</kbd>.
 
-<strong><a href="#subscribe-inventory">Inventory templates</a></strong>
+<strong><a href="#inventory-templates-1xx">Inventory templates</a></strong>
 <ul>
 <li><a href="#106">106,child1,child2,…</a></li>
 <li><a href="#124">124,id</a></li>
@@ -147,7 +147,7 @@ The client can receive the following templates when subscribing to <kbd>s/ds</kb
 <li><a href="#532">532,serial,parameterKey1,type1,value1,...</a></li>
 </ul>
 
-<strong><a href="#subscribe-device-parameter">Device parameter templates</a></strong>
+<strong><a href="#subscribe-platform-capabilities">Platform capabilities templates</a></strong>
 <ul>
 <li><a href="#601">601, platformVersion</a></li>
 </ul>
@@ -178,7 +178,7 @@ Tailing commas is not required. The two lines below result in the same message.
 
 ### Publish templates {#publish-templates}
 
-The following templates can be used to publish data on the topics <kbd>s/us</kbd> as well as <kbd>t/us</kbd>. Refer to [Processing mode](/smartrest/smartrest-one/#processing-mode) for more information about the <kbd>t/</kbd> topic for transient data processing.
+Use the following templates to publish data on the topic <kbd>s/us</kbd> or on the topics of the other processing modes. For details, see [Processing modes](/smartrest/processing-modes/).
 
 #### Inventory templates (1xx) {#inventory-templates}
 

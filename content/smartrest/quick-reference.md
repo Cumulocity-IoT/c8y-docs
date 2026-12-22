@@ -3,7 +3,7 @@ title: MQTT quick reference
 layout: bundle
 sector:
   - device_management
-weight: 70
+weight: 58
 ---
 
 #### Connection {#connection}
@@ -35,7 +35,7 @@ Subscribe
 
 where:
 
-* `<protocol>` can be <kbd>s</kbd> (persistent), <kbd>t</kbd> (transient), <kbd>q</kbd> (quiescent) and <kbd>c</kbd> (CEP), see [Processing mode](/smartrest/smartrest-one/#processing-mode) for more information.
+* `<protocol>` can be <kbd>s</kbd> (persistent), <kbd>t</kbd> (transient), <kbd>q</kbd> (quiescent) and <kbd>c</kbd> (CEP), see [Processing modes](/smartrest/processing-modes/) for more information.
 * `<direction>` can be <kbd>u</kbd> (upstream from the device), <kbd>d</kbd> (downstream to the device) or <kbd>e</kbd> (error).
 * `<type>` can be <kbd>s</kbd> (static), <kbd>c</kbd> (custom, device-defined), <kbd>d</kbd> (default), <kbd>t</kbd> (template) or <kbd>cr</kbd> (credentials).
 
@@ -46,14 +46,14 @@ where:
 * <kbd>PUBLISH s/ucr</kbd>
 * <kbd>PUBLISH s/ucr</kbd>
 * <kbd>...</kbd>
-* <kbd>70,tenant,username,password<kbd>
+* <kbd>70,tenant,username,password</kbd>
 
 #### Template registration {#template-registration}
 
 * <kbd>PUBLISH s/ut/myCommon_10</kbd>
-* <kbd>10,999,POST,MEASUREMENT,,c8y_MyMeasurement;;c8y_MyMeasurement.M.value,NUMBER,...</kbd>
-  10,msgId,api,method,response,type,time,custom1.path,custom1,type,custom1.value
+* <kbd>10,999,POST,MEASUREMENT,,c8y_MyMeasurement,,c8y_MyMeasurement.M.value,NUMBER,...</kbd>
+  10,msgId,method,api,response,type,time,custom1.path,custom1.type,custom1.value
 
 #### Templates {#templates}
 
-See the [templates quick reference](/smartrest/mqtt-static-templates) for an overview of the available MQTT static templates.
+See the [templates quick reference](/smartrest/mqtt-static-templates/#templates-quick-reference) for an overview of the available static templates.

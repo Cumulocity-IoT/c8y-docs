@@ -1,6 +1,6 @@
 ---
-weight: 20
-title: SmartREST 2.0
+weight: 30
+title: Custom templates (SmartREST 2.0)
 layout: bundle
 skills:
   - manage-smartrest-templates
@@ -8,60 +8,25 @@ sector:
   - device_management
 ---
 
-This section describes the SmartREST 2.0 payload format that can be used with the {{< product-c8y-iot >}} MQTT implementation.
+Custom templates let you define SmartREST messages that the [static templates](/smartrest/mqtt-static-templates/) do not cover. You group request and response templates in a template collection that a unique X-ID identifies. For an introduction, see [Introduction](/smartrest/smartrest-introduction/). For a walkthrough, see [Getting started](/smartrest/getting-started/).
 
-SmartREST 2.0 was designed to make use of the MQTT protocol, so it may reduce the payload even more than the SmartREST 1.0 via HTTP.
+SmartREST 2.0 is available only over MQTT. It uses the following topics:
 
-SmartREST 2.0 is only available via MQTT and it offers the following MQTT topics for the main communication:
+|Topic|Purpose|
+|:---|:---|
+|<kbd>s/ut/&lt;X-ID></kbd>|Create a template collection or check whether it exists|
+|<kbd>s/dt</kbd>|Receive the status of a template collection|
+|<kbd>s/uc/&lt;X-ID></kbd>|Publish messages|
+|<kbd>s/dc/&lt;X-ID></kbd>|Receive responses and operations|
+|<kbd>s/ud</kbd> and <kbd>s/dd</kbd>|Publish and receive with the [default collection](#using-a-default-collection)|
 
-To publish messages:
+To publish in another processing mode, replace the prefix <kbd>s/</kbd> with <kbd>t/</kbd> (TRANSIENT), <kbd>q/</kbd> (QUIESCENT), or <kbd>c/</kbd> (CEP), for example, <kbd>t/uc/&lt;X-ID></kbd>. For details, see [Processing modes](/smartrest/processing-modes/).
 
-```http
-s/uc/<X-ID>
-```
-
-To publish messages in transient mode:
-
-```http
-t/uc/<X-ID>
-```
-
-To publish messages in quiescent mode:
-
-```http
-q/uc/<X-ID>
-```
-
-To publish messages in CEP mode:
-
-```http
-c/uc/<X-ID>
-```
-
-Refer to [Processing mode](/smartrest/smartrest-one/#processing-mode) for more information about transient, quiescent & CEP data processing.
-
-To subscribe for responses:
-
-```http
-s/dc/<X-ID>
-```
-
-The topics for creating templates are described in [Creating templates via MQTT](#creating-templates-via-mqtt).
-
+For the format and escaping of messages, see [Message format](/smartrest/message-format/).
 
 ### Changes from SmartREST 1.0 {#changes-from-smartrest-10}
 
-In its base, SmartREST 2.0 is like the previous version: a CSV-like payload format that is backed by previously created templates to finally create the targeted JSON structure.
-
-Several changes in the functionality have been made:
-
-* Templates no longer contain IDs of objects (instead, IDs will be resolved by, for example, MQTT ClientId)
-* Managed objects can be created and retrieved directly with external IDs
-* Creating request templates now uses JSON path (like response templates)
-* Support for lists in responses
-* Responses also return if only part of the patterns were found
-* Declaring a default X-ID for the connection
-
+For the differences between SmartREST 1.0 and SmartREST 2.0, see [Migrating to SmartREST 2.0](/smartrest/smartrest-one/#migrating-to-smartrest-two).
 
 ### Supported templates {#supported-templates}
 
@@ -79,11 +44,19 @@ Additionally, you can create templates to return certain values from responses a
 
 ### Template collections {#template-collections}
 
-A template collection is a set of request and response templates that specifies a device communication protocol. Each collection is referenced by a unique ID (called X-ID).
+A template collection is a set of request and response templates that specifies a device communication protocol. A unique ID, the X-ID, identifies each collection.
+
+#### Naming X-IDs {#naming-x-ids}
+
+An X-ID acts as a protocol identifier. Follow these recommendations:
+
+* Keep an X-ID immutable. It always identifies exactly the same template collection. If the template collection changes, change the X-ID too.
+* Make an X-ID globally unique. Select an X-ID that nobody else uses, for example, a reverse domain name such as `com.acme.gw801-v1`.
+* Add the protocol version as a suffix, for example, `com.acme.gw801-v1` and `com.acme.gw801-v2`.
 
 #### Creating templates via MQTT {#creating-templates-via-mqtt}
 
-Like in SmartREST 1.0, you must pass all templates in a collection in one message. After the creation of a template collection, it can no longer be modified through MQTT.
+Pass all templates of a collection in one message. After you create a template collection, you cannot modify it through MQTT. To change it, create a new collection with a new X-ID, or edit it in the Device Management application. For details, see [Managing template collections](/smartrest/managing-template-collections/).
 
 When creating templates, the client must publish to the following topic:
 
@@ -97,7 +70,7 @@ To verify if a template collection exists, the client can subscribe to the topic
 s/dt
 ```
 
-When subscribed, the client can send an empty message to the creation topic which will trigger a new message about the creation status of this X-ID.
+When subscribed, the client can send an empty message to the creation topic. The server then publishes the creation status of this X-ID on <kbd>s/dt</kbd>.
 
 **Examples**
 
@@ -183,13 +156,9 @@ A request template contains the following basic fields:
 A request template lists all the fragments in the object structure (mandatory and custom) that should be added when creating or updating the data.
 It can set fixed values in the template that will then be replaced by the server. If it does not set the value in the template, the value must be included in the publish message (this includes mandatoryValues).
 
-{{< c8y-admon-info >}}
-If the message rate limit per second is exceeded, the requests are delayed and kept in queue. If the queue limit number is exceeded, the client messages are rejected and the client is disconnected.
-{{< /c8y-admon-info >}}
-
 **Example**
 
-We create a template to create a measurement like this (measurements have two mandatory values: type and time)
+The following template creates a measurement. Measurements have two mandatory values: type and time.
 
 ```bash
 # 10,msgId,method,api,response,type,time,custom1.path,custom1.type,custom1.value
@@ -204,7 +173,7 @@ This template defines one additional custom property for the measurement. It lea
 999,,25
 ```
 
-The following sections will get into more detail of how to create and use different templates.
+The following sections describe how to create and use the different templates.
 
 ##### GET templates {#get-templates}
 
@@ -311,6 +280,7 @@ POST Inventory templates start with the value of the externalId after the msgId.
 ```bash
 # Creation:
 10,100,POST,INVENTORY,,c8y_MySerial
+10,101,POST,INVENTORY,,
 # Usage:
 # Create object with externalId c8y_MySerial/myImei
 100,myImei
@@ -326,13 +296,13 @@ PUT templates for inventory follow the same logic as the GET templates, and with
 
 ```bash
 # Creation:
-# 10,msgId,method,api,response,byId,externalIdTyoe,custom1.path,custom1.type,custom1.value
+# 10,msgId,method,api,response,byId,externalIdType,custom1.path,custom1.type,custom1.value
 10,999,PUT,INVENTORY,,false,c8y_Serial,c8y_MyCustomValue,STRING,
 # Usage:
 999,myDeviceImei,myValue
 ```
 
-The PUT template for alarms uses the type of the alarm to find the alarm to update. It will first check the ACTIVE alarms and, if there is no ACTIVE alarm, it will check the ACKNOWLEDGED alarms.
+The PUT template for alarms uses the type of the alarm to find the alarm to update. It checks the ACTIVE alarms first. If there is no ACTIVE alarm, it checks the ACKNOWLEDGED alarms.
 
 ```bash
 # Creation:
@@ -342,7 +312,7 @@ The PUT template for alarms uses the type of the alarm to find the alarm to upda
 999,CLEARED
 ```
 
-PUT templates for operations use the fragment of the operation to find the operation. It will first check the EXECUTING operations and, if there is no EXECUTING operation, it will check the PENDING operations.
+PUT templates for operations use the fragment of the operation to find the operation. They check the EXECUTING operations first. If there is no EXECUTING operation, they check the PENDING operations.
 
 ```bash
 # Creation:
@@ -382,7 +352,7 @@ Template for clearing an alarm with an additional custom property
 
 ```bash
 # Creation:
-10,999,PUT,ALARM,,c8y_MyCustomALarm,status,ALARMSTATUS,CLEARED,c8y_CustomFragment.reason,STRING,
+10,999,PUT,ALARM,,c8y_MyCustomAlarm,status,ALARMSTATUS,CLEARED,c8y_CustomFragment.reason,STRING,
 # Usage:
 999,Device resolved alarm on its own
 ```
@@ -407,7 +377,7 @@ Template for updating a property in the device
 
 #### Response templates {#response-templates}
 
-The SmartREST 2.0 response templates use the same structure as in SmartREST 1.0.
+A response template describes which values to extract from a JSON object and send to the device in CSV format. It uses [JSONPath](http://goessner.net/articles/JsonPath/) expressions. A response template has the following fields:
 
 |Field|Data type|Mandatory|Description|
 |:-------|:-------|:-------|:-------|
@@ -416,11 +386,11 @@ The SmartREST 2.0 response templates use the same structure as in SmartREST 1.0.
 |condition|String|N|A JsonPath that must exist in the object to use the pattern|
 |pattern|List&lt;String&gt;|Y|A list of JsonPath that will be extracted from the object and returned to the device|
 
-Response templates will be used for every operation and for any request template that defines the response field with true. In each case, the server will try every registered response template, so there might be multiple response lines for a single operation or request.
+The server applies response templates to every operation and to every request template that sets the response field to true. In each case, the server tries every registered response template, so a single operation or request can produce several response lines.
 
-SmartREST 2.0 will always return a response template if the condition is true (or no condition was defined). Patterns that did not resolve will be returned as empty string.
+SmartREST 2.0 always returns a response line if the condition is true or if the template defines no condition. Patterns that do not resolve are returned as empty strings.
 
-You should make use of the condition field to control when response templates should be returned.
+Use the condition field to control when the server returns a response template.
 
 In the examples below, you can see how to query data and parse custom operations.
 
@@ -538,10 +508,10 @@ Client receives:
 
 ### Using a default collection {#using-a-default-collection}
 
-Having the X-ID as part of the topic gives you the freedom to easily use multiple template collections, but adds additional bytes for every message.
-If anyway the device uses mostly (or completely) a single collection, it makes sense to specify this collection as your default collection.
+The X-ID in the topic lets you use several template collections, but adds bytes to every message.
+If the device uses mostly or only a single collection, specify this collection as your default collection.
 
-With a default collection specified, the client can use special topics which do not require the X-ID, and instead the server will use the X-ID previously specified. The topics are <kbd>s/ud</kbd> for publishing and <kbd>s/dd</kbd> for subscribing.
+With a default collection, the client uses topics without the X-ID, and the server uses the default X-ID instead. The topics are <kbd>s/ud</kbd> for publishing and <kbd>s/dd</kbd> for subscribing.
 
 You can specify one X-ID within your MQTT ClientId (see [MQTT implementation](/device-integration/mqtt/#mqtt-clientid)).
 
@@ -555,4 +525,4 @@ d:myDeviceSerial:myDefaultTemplateXID
 If you use a default X-ID, you must include in the **ClientId** the `d:` at the beginning to specify that the client is a device.
 {{< /c8y-admon-info >}}
 
-It is not required that the default template exists at the time of establishing the MQTT connection (it will be verified once the client uses it).
+The default collection does not need to exist when the client connects. The server verifies it when the client uses it.
