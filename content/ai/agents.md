@@ -75,6 +75,7 @@ You align a custom agent to your needs using the following tabs:
 - **Settings**: Set options like the maximum output tokens, the temperature, or the maximum number of steps.
 - **Test variables**: Set variable values for your test.
 - **System prompt**: The system prompt of the agent. You align it and then test the changes. The system prompt persists only when you save it.
+- **Code mode**: Let your agent run code against the APIs of your tenant, and set which runs require the approval of the user (see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents)). Only available for text agents.
 - **Tools**: Assign tools to your agent and set which tool calls require the approval of the user. Only available for text agents.
 - **Schema**: Define the JSON schema of the response. Only available for object agents.
 - **Model configuration**: Use a different provider, model, or API key for this agent than the one set in the control panel (see [Local providers](/ai/agents/#local-providers)).

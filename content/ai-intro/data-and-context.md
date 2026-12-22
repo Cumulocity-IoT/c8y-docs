@@ -22,7 +22,7 @@ Agents read and change the data of your tenant through tools, for example, devic
 
 AI Workbench provides code mode: an agent writes a short JavaScript function that finds and calls the APIs it needs, instead of calling a separate tool for each API operation. AI Workbench runs the function in an isolated sandbox and returns only the result to the agent. The sandbox provides the {{< product-c8y-iot >}} core REST API and the APIs of the services in your tenant that provide an OpenAPI specification or an MCP server.
 
-Agents of the AI Agent Manager use code mode through the `codemode` tool. When you assign the tool to an agent, the agent can work with the complete API of your tenant. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
+Agents of the AI Agent Manager use code mode through code modes that you add to the agent. Each code mode has its own selection of APIs and its own user approval. For example, an agent reads data without approval in one code mode and asks the user before it changes data in another. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 
 The code runs with the permissions of the user.
 

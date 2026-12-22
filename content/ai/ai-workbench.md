@@ -12,7 +12,7 @@ weight: 55
 
 AI Workbench is a microservice that provides code mode for AI agents. In code mode, an agent writes and runs code against the {{< product-c8y-iot >}} APIs instead of calling a separate tool for every API operation. AI Workbench runs this code in an isolated sandbox and only returns the result to the agent.
 
-AI Workbench is an MCP server with a single tool, `codemode`. You can assign this tool to agents in the AI Agent Manager or connect to AI Workbench from any MCP-capable client.
+AI Workbench is an MCP server with a single tool, `codemode`. In the AI Agent Manager, you add this tool to an agent as one or more [code modes](#using-code-mode-in-agents), each with its own selection of APIs and its own user approval. You can also connect to AI Workbench from any MCP-capable client.
 
 ![The codemode tool of AI Workbench on the Tools page](/images/agents/ai_workbench_codemode_tool.png)
 
@@ -88,16 +88,75 @@ The `ai-workbench` microservice must be available in your tenant. You can check 
 
 AI Workbench announces its MCP server in its microservice manifest. The AI Agent Manager discovers it automatically and lists it as the `ai-workbench` MCP server. No further configuration is required.
 
-To use code mode in an agent:
+An agent runs code through its code modes. A code mode is the `codemode` tool under its own name, with its own selection of APIs and its own user approval. A text agent can have up to five code modes. A typical agent has two: one that only reads data and runs without approval, and one with full access that asks the user before each run. The agent then reads data and prepares a change without interrupting the user, and the user approves only the run that changes data.
+
+When you add a code mode, you select one of the following types:
+
+| Type | APIs | User approval |
+|---|---|---|
+| **Read all** | The read (GET) operations of the {{< product-c8y-iot >}} core REST API and of the APIs of all microservices. | **Never** |
+| **Write all** | All operations of all APIs, including the tools of the MCP servers of microservices. | **Always** |
+| **Custom** | The APIs that you select. | The option that you select, by default **Always**. |
+
+**Read all** and **Write all** are made to work together:
+
+- **Read all** also describes the operations that create, change, or delete data, marked as not available. The agent looks them up without asking the user and then calls them in a code mode that offers them.
+- **Write all** asks the agent to describe each run and to rate its risk. The chat shows both when it asks the user to approve the run.
+
+A code mode covers the APIs of your tenant, so the agent usually doesn't need the individual built-in tools for the same data. You can still combine code modes with other tools.
+
+{{< c8y-admon-important >}}
+The selection of APIs is not an access restriction. It sets which APIs the agent sees in a code mode, and the agent always acts with the permissions of the user who uses it. For details, see [Security and limits](#security-and-limits).
+{{< /c8y-admon-important >}}
+
+#### To add a code mode to an agent {#adding-a-code-mode}
 
 1. Navigate to **AI Agent Manager** > **Agents** and open a custom text agent.
-2. Open the **Tools** tab.
-3. Search for `codemode` and select the tool.
-4. Click **Save**.
+2. Open the **Code mode** tab and click **Add code mode**.
+3. Select the type. For **Custom**, also enter the settings and select the APIs of the code mode.
 
-The `codemode` tool covers the complete API of your tenant, so the agent usually doesn't need the individual built-in tools for the same data. You can still combine it with other tools.
+The **Code mode** tab lists the code modes of the agent with their title, name, user approval, and type. To change a code mode, expand it. To remove a code mode, click **Remove** on its row.
 
-To try code mode without creating an agent, navigate to **AI Agent Manager** > **Tools**, select the `codemode` tool, and ask a question in the chat, for example, "How many devices are registered in my tenant?". Because the code can change data, you are asked to approve each run unless you select **Auto** below the message field.
+![The Code mode tab of an agent with two code modes and the settings of the second one](/images/agents/code_mode_tab.png)
+
+If the tenant is not subscribed to the `ai-workbench` microservice, the tab shows "Code mode is not available", and the runs of an agent with code modes fail.
+
+To try code mode without an agent, navigate to **AI Agent Manager** > **Tools**, select the `codemode` tool, and ask a question in the chat, for example, "How many devices are registered in my tenant?". Because the code can change data, you are asked to approve each run unless you select **Auto** below the message field.
+
+#### Settings of a code mode {#code-mode-settings}
+
+Each code mode has the following settings:
+
+- **Title**: Optional. The chat shows the title instead of the name, for example, when the agent uses the code mode or asks the user to approve a run.
+- **Name**: The name of the tool that the agent calls. The name is unique within the agent. It starts with a letter or an underscore and contains only letters, digits, underscores, and hyphens, with at most 64 characters.
+- **User approval**: Whether the chat user approves a run before it starts: **Never**, **Ask**, or **Always**. For the meaning of each option, see [Approval options](/ai/tools-mcp/#approval-options). If you select **Never** for a code mode that can change data, the tab shows a warning.
+- **Ask the agent to explain each call**: With **Description of what the code does** and **Risk level**, the agent adds a description and one of the risk levels low, medium, or high to each run. See [Runs of a code mode in the chat](#code-mode-runs-in-the-chat).
+- **Description**: Tells the agent what the code mode is for. The placeholder `{{defaultDescription}}` stands for the description of the `codemode` tool, which explains to the agent how to use code mode. If you remove the placeholder, the agent gets only your text. To see the result, click **Preview: what the agent gets**.
+
+#### Selecting the APIs of a code mode {#selecting-apis}
+
+For a **Custom** code mode, and for every code mode that you expand in the **Code mode** tab, you select the APIs in one of two views:
+
+- **Table**: The table lists the APIs that your tenant offers, grouped into **Cumulocity platform (c8y)** and **Microservices**. Select a whole group, an API such as `/alarm`, one of the columns **Read**, **Create**, **Update**, and **Delete**, or a single operation. For a microservice with an MCP server, select its tools.
+- **JSON**: Shows the selection as it is stored with the agent. Use this view for selections that the table cannot show. An empty object means that the code mode sees all APIs.
+
+The selection of **Read all** also covers the APIs that your tenant gets later. If you change it in the table, a fixed selection replaces it.
+
+To let the agent read about the operations that you leave out, select **Describe unselected API operations to the agent**. The search of the code mode then also finds these operations, marked as not available. The agent cannot call them in this code mode. Use this option when another code mode of the agent offers these operations. Tools of MCP servers that you leave out are never described.
+
+#### Runs of a code mode in the chat {#code-mode-runs-in-the-chat}
+
+A chat shows each run of a code mode as a row with the title of the code mode, or its name if it has no title. To see the code and its output, expand the row.
+
+When a run requires approval, the chat stops and shows the request with the buttons **Deny** and **Approve**. If the code mode asks the agent to explain each call, the request shows the description of the run and a tag with its risk level: low, medium, or high. This applies to all chats with agents, for example, the **Test** tab of an agent and the Assistant.
+
+![The Assistant in the Cockpit application asks for approval to acknowledge an alarm and shows the description, the risk level, and the code of the run](/images/assistant/assistant_tool_approval.png)
+
+In this example, the Assistant uses the two code modes **Read all** and **Write all**. It first reads the alarms of the device in **Read Cumulocity data** without asking. To acknowledge the alarm, it asks for approval in **Change Cumulocity data**, although the user selected **Auto** below the message field. The request shows the description of the run, the tag **Low risk**, and, because the row is expanded, the code of the run.
+
+{{< c8y-admon-important >}}
+The agent writes the description and the risk level itself, and nothing checks them against the code. They explain a run, but they do not prove that it is safe. Before you approve a run, expand the row and read the code.
+{{< /c8y-admon-important >}}
 
 ### Connecting MCP clients {#connecting-mcp-clients}
 
