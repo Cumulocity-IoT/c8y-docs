@@ -28,7 +28,7 @@ Text agents answer in a chat. Object agents return JSON that matches a schema th
 
 Use the AI Agent Manager to create agents for your own use cases, such as an agent that troubleshoots one device type.
 
-**Status**: Public Preview. For details, see [AI Agent Manager](/ai/aim-introduction/) and [Agents](/ai/agents/).
+For details, see [AI Agent Manager](/ai/aim-introduction/) and [Agents](/ai/agents/).
 
 ### Customize provided agents {#customize-agents}
 
@@ -36,7 +36,7 @@ Applications and plugins provide agents that appear as subscribed agents in the 
 
 Use this to adapt an agent to your domain, for example, with your own terminology or with a tool of an MCP server that connects your maintenance management system.
 
-**Status**: Public Preview. For details, see [Subscribed agents](/ai/agents/#what-are-subscribed-agents).
+For details, see [Subscribed agents](/ai/agents/#what-are-subscribed-agents).
 
 ### Tools and MCP servers {#tools-and-mcp-servers}
 
@@ -46,7 +46,7 @@ To connect other systems, add MCP servers. The Model Context Protocol (MCP) is a
 
 Use MCP servers to give agents access to systems such as an ERP or a maintenance management system, or to your own custom logic.
 
-**Status**: Public Preview. For details, see [Tools and MCP](/ai/tools-mcp/).
+For details, see [Tools and MCP](/ai/tools-mcp/).
 
 ### AI Agent Prompt block {#ai-agent-prompt-block}
 
@@ -56,7 +56,7 @@ Each time the block runs, it calls the agent and uses tokens of your LLM provide
 
 Use the block to add explanations or recommendations to events that an Analytics Builder model detects.
 
-**Status**: Public Preview. For details, see [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt).
+For details, see [AI Agent Prompt](/streaming-analytics/block-reference/#ai-agent-prompt).
 
 ### REST API {#rest-api}
 
@@ -64,7 +64,7 @@ The AI Agent Manager provides a REST API under `/service/ai/`. With the API, you
 
 Use the REST API to integrate agents into your own applications, [microservices](/microservice-sdk/microservice-sdk-introduction/), and workflows.
 
-**Status**: Public Preview. The OpenAPI specification of the API is available in each tenant at `/service/ai/api-json`. To browse it, install the **Api-doc** extension in **Administration** > **Ecosystem** > **Extensions** and open the **API documentation** application.
+The OpenAPI specification of the API is available in each tenant at `/service/ai/api-json`. To browse it, install the **Api-doc** extension in **Administration** > **Ecosystem** > **Extensions** and open the **API documentation** application.
 
 {{< c8y-admon-important >}}
 The built-in tools and code mode run with the permissions of the user who runs the agent, and they can add, change, or delete data. System prompts, variables, and block inputs are vulnerable to prompt injection. Validate the input that you pass to agents, and test agents in a testing environment.

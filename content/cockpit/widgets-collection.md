@@ -312,7 +312,7 @@ A simple example looks like this:
 In the **AI Code Assistant** section of the widget configuration, you describe the widget that you want in plain language, and an AI agent writes the code for you. You then refine the result with further messages or edit the code yourself.
 
 {{< c8y-admon-info >}}
-The **AI Code Assistant** section is only visible if the [AI Agent Manager](/ai/aim-introduction/) is available in your tenant, an administrator has configured a model, and your user has permission to use AI agents. The AI Agent Manager is in Public Preview. For details, see [Prerequisites](/ai-intro/ai-overview/#prerequisites).
+The **AI Code Assistant** section is only visible if the [AI Agent Manager](/ai/aim-introduction/) is available in your tenant, an administrator has configured a model, and your user has permission to use AI agents. For details, see [Prerequisites](/ai-intro/ai-overview/#prerequisites).
 {{< /c8y-admon-info >}}
 
 To create the code of the widget with AI:

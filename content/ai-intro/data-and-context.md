@@ -16,7 +16,7 @@ weight: 35
 
 Agents read and change the data of your tenant through tools, for example, devices, groups, measurements, alarms, and events. The built-in tools and code mode run with the permissions of the user who runs the agent, so an agent never accesses more data than this user. Tool approval decides which calls a user approves before they run.
 
-**Status**: Public Preview. For details, see [Tools and MCP servers](/ai-intro/agent-enablement/#tools-and-mcp-servers) and [Tool approval](/ai-intro/ai-governance/#tool-approval).
+For details, see [Tools and MCP servers](/ai-intro/agent-enablement/#tools-and-mcp-servers) and [Tool approval](/ai-intro/ai-governance/#tool-approval).
 
 ### AI Workbench (code mode) {#code-mode}
 
@@ -28,7 +28,7 @@ The code runs with the permissions of the user.
 
 Use code mode for tasks with many steps or large amounts of data, for example, to find all devices with a critical alarm that run an outdated firmware version. External agents, such as AI coding assistants, can also connect to AI Workbench and use code mode. For the connection details, see [Connecting MCP clients](/ai/ai-workbench/#connecting-mcp-clients).
 
-**Status**: Public Preview. For details, see [AI Workbench and code mode](/ai/ai-workbench/).
+For details, see [AI Workbench and code mode](/ai/ai-workbench/).
 
 ### Screen context {#screen-context}
 
@@ -36,19 +36,19 @@ The Assistant uses the screen that the user is on as context. With each message,
 
 Use the screen context to ask about the device, group, or dashboard that you look at without naming it.
 
-**Status**: Public Preview. For details, see [Context](/assistant/using-the-assistant/#context).
+For details, see [Context](/assistant/using-the-assistant/#context).
 
 ### Documentation {#documentation}
 
 Agents look up the {{< product-c8y-iot >}} documentation with the built-in tool `cumulocity-read-documentation`. If the current page has context help, the Assistant reads the documentation topic of this context help first.
 
-**Status**: Public Preview. For details, see [The Assistant agent](/assistant/administering-the-assistant/#the-assistant-agent).
+For details, see [The Assistant agent](/assistant/administering-the-assistant/#the-assistant-agent).
 
 ### Context for your own agents {#context-for-your-own-agents}
 
 Your own agents receive context through variables. Define variables in the system prompt with double curly brackets, for example, `{{deviceId}}`, and pass their values with each request.
 
-**Status**: Public Preview. For details, see [Variables](/ai/agents/#ai-agent-variables).
+For details, see [Variables](/ai/agents/#ai-agent-variables).
 
 {{< c8y-admon-important >}}
 The data that an agent reads goes to the LLM provider as part of the conversation. For details on data protection, see [AI aspects](/concepts/concepts-ai/).

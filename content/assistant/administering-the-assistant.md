@@ -24,11 +24,11 @@ ROLES & PERMISSIONS:
 
 The **Assistant** button appears in the header of an application only if all of the following conditions apply:
 
+- AI agent capabilities are activated for the tenant. For details, see [Availability](/ai-intro/ai-overview/#availability).
 - The application contains the Assistant plugin. The Cockpit application contains it by default.
 - The user has READ or ADMIN permission for the permission type "AI agent".
 - The tenant is subscribed to the [microservices](/microservice-sdk/microservice-sdk-introduction/) `ai` (AI Agent Manager) and `ai-workbench` (AI Workbench).
 - AI agents are turned on in the [control panel](/ai/control-panel/#ai-agent-availability).
-- The **AI Agent Manager** preview feature is active. To activate it, open the right drawer (by clicking your username initials) in the Administration application and select **Manage preview features**. Then activate the toggle next to **AI Agent Manager**.
 
 To answer questions, the Assistant also needs the following configuration:
 
