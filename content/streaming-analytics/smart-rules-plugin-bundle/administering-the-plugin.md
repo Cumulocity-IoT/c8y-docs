@@ -53,8 +53,6 @@ When you add the sample to the list again, it is shown again in the **Add rule**
 
 Smart rules (NEW) run in the Apama-ctrl microservice of your tenant, together with your Analytics Builder models and EPL apps. They share the CPU and memory of the microservice. For the available microservice variants, see [Microservice runtime and applications](/streaming-analytics/introduction-analytics/#microservice-and-applications).
 
-The smart rules (NEW) plugin requires a microservice variant with the Analytics Builder capability. The Apama-ctrl-smartrules and Apama-ctrl-smartrulesmt microservices do not support smart rules (NEW).
-
 Consider the following points when you plan the microservice resources for your rules:
 
 - **The number of active rules.** Each active rule is an active Analytics Builder model instance.
