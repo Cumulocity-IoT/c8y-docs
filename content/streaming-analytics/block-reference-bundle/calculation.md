@@ -1,5 +1,5 @@
 ---
-weight: 60
+weight: 55
 title: Calculation
 layout: redirect
 ---
@@ -18,11 +18,6 @@ This category contains the following blocks:
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><a href="#ai-agent-prompt">AI Agent Prompt</a></td>
-<td><span>This block queries an AI Agent manager agent using its inputs and produces the agent's text response as output.</span>
-</td>
-</tr>
 <tr>
 <td><a href="#crossing-counter">Crossing Counter</a></td>
 <td><span>Detects and counts the number of threshold crossings in the specified direction.</span>
@@ -64,11 +59,6 @@ This category contains the following blocks:
 </td>
 </tr>
 <tr>
-<td><a href="#onnx">ONNX</a></td>
-<td><span>Executes an ONNX model with named inputs and outputs.</span>
-</td>
-</tr>
-<tr>
 <td><a href="#range">Range</a></td>
 <td><span>Compares the input value against the defined lower and upper range values to detect whether the input is within or out of the range, or whether it crosses the range.</span>
 </td>
@@ -100,134 +90,6 @@ This category contains the following blocks:
 </tr>
 </tbody>
 </table>
-
-### AI Agent Prompt
-
-`apama.analyticsbuilder.blocks.AIAgent`
-
-<p>This block queries an AI Agent manager agent using its inputs and produces the agent's text response as output.</p>
-<p><b>Warning:</b> Be careful when using block inputs, as there is a risk of prompt injection attacks. Always validate and sanitize user-provided data before passing it to AI models.</p>
-<p><b>Note:</b> This block produces its output asynchronously after the input activation completes. If you wire this output alongside outputs from other blocks into the same downstream block, they will trigger that block in separate activations rather than being processed together.</p>
-<p><b>This block is currently in public preview and may be subject to change.</b></p>
-
-
-#### Parameters {#ai-agent-prompt-parameters}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 50%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-<col style="width: 10%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-<th scope="col">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Agent name</th>
-<td><span>The agent to use in the AI Agent manager.</span>
-</td>
-<td><span>string</span>
-</td>
-<td></td>
-</tr>
-<tr>
-<th scope="row">Prompt template</th>
-<td><span>The prompt template to use when querying the agent. The block inputs will be mapped into this template using variables like {{inputs[0]}}, {{inputs[1]}}, etc.</span>
-</td>
-<td><span>string</span>
-</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-
-#### Input Port Details {#ai-agent-prompt-inputs}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 60%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">inputs[0]</th>
-<td><span>The first input value. Accessed in the prompt template as {{inputs[0]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[1]</th>
-<td><span>The second input value. Accessed in the prompt template as {{inputs[1]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[2]</th>
-<td><span>The third input value. Accessed in the prompt template as {{inputs[2]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[3]</th>
-<td><span>The fourth input value. Accessed in the prompt template as {{inputs[3]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-<tr>
-<th scope="row">inputs[4]</th>
-<td><span>The fifth input value. Accessed in the prompt template as {{inputs[4]}}.</span>
-</td>
-<td><span>any</span>
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Output Port Details {#ai-agent-prompt-outputs}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 60%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Result</th>
-<td><span>The output value containing the AI agent's response.</span>
-</td>
-<td><span>string</span>
-</td>
-</tr>
-</tbody>
-</table>
-
 
 ### Crossing Counter
 
@@ -1094,99 +956,6 @@ This category contains the following blocks:
 </table>
 
 
-### ONNX
-
-`apama.analyticsbuilder.blocks.ONNX`
-
-<p>Executes an ONNX model with named inputs and outputs.</p>
-<p><b>This block is currently in public preview and may be subject to change.</b></p>
-<p>The input pulse must contain a properties dictionary where keys are the ONNX input names and values are scalars (float, integer, boolean, string) or tensors (nested sequences of those types).</p>
-<p>The output pulse contains a properties dictionary where keys are the ONNX output names and values are scalars or tensors matching the model's output schema.</p>
-<p>If the model execution fails, the output properties will contain a single "error" property with the error message.</p>
-
-
-#### Parameters {#onnx-parameters}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 50%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-<col style="width: 10%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-<th scope="col">Notes</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">ONNX model name</th>
-<td><span>The name of the ONNX model to run, which must include one of the following file extensions: <ul> <li><b>.onnx</b> - for a standalone ONNX model file (for example, <tt>MyModel.onnx</tt>).</li> <li><b>.zip</b> - for a zip archive containing an ONNX model of the same base name (for example, <tt>MyModel.zip</tt> containing <tt>MyModel.onnx</tt>). Useful when the model requires additional files alongside the <tt>.onnx</tt> file.</li> </ul> The model/zip must be deployed to the platform's Files repository under this name.</span>
-</td>
-<td><span>string</span>
-</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-
-#### Input Port Details {#onnx-inputs}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 60%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Model Inputs</th>
-<td><span>Input pulse containing properties dictionary with named ONNX inputs.</span>
-</td>
-<td><span>pulse</span>
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Output Port Details {#onnx-outputs}
-
-<table>
-<colgroup>
-<col style="width: 15%; text-align: start;">
-<col style="width: 60%; text-align: start;">
-<col style="width: 25%; text-align: start;">
-</colgroup>
-<thead>
-<tr>
-<th scope="col">Name</th>
-<th scope="col">Description</th>
-<th scope="col">Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Model Outputs</th>
-<td><span>Output pulse containing properties dictionary with named ONNX outputs. Each output property value is either a scalar (float, integer, boolean, string) or a tensor (nested sequences of those types). If the model execution fails, the output properties will contain a single "error" property with the error message.</span>
-</td>
-<td><span>pulse</span>
-</td>
-</tr>
-</tbody>
-</table>
-
-
 ### Range
 
 `apama.analyticsbuilder.blocks.Range`
@@ -1565,10 +1334,11 @@ This category contains the following blocks:
 `apama.analyticsbuilder.blocks.SmartFunction`
 
 <p>The Smart Function block allows you to write a custom JS/ECMAScript function to process up to ten inputs and produce up to ten outputs.</p>
-<p><b>This block is currently in public preview and may be subject to change.</b></p>
-<p>The Smart Function must export a function <tt>onInput(inputs, context)</tt> that returns a list of outputs.</p>
+<p>The Smart Function must export a function <tt>onInput(inputs, context)</tt>, declared with that name, that returns a list of outputs. Exporting a different function under that name, as in <tt>export { f as onInput }</tt>, is not supported.</p>
 <p>Argument details:</p><ul> <li><tt>inputs</tt> is a list of ten <tt>Value</tt> objects, with members <tt>value</tt>, <tt>properties</tt> and <tt>timestamp</tt> corresponding to the block inputs.</li>
-<li><tt>context</tt> is an object with the following members: <ul> <li><tt>params</tt> - List that contains the block parameters as specified in the block configuration.</li> <li><tt>getState(key, def = null)</tt> - Method that retrieves a value previously stored in the context under the given key. If no value is found, returns <tt>def</tt>.</li> <li><tt>setState(key, value)</tt> - Method that stores the given value in the context under the given key.</li> </ul> </li> </ul>
+<li><tt>context</tt> is an object with the following members: <ul> <li><tt>params</tt> - List that contains the block parameters as specified in the block configuration. Each device has its own copy, so changing it does not affect other devices. How long a change lasts is described below.</li> <li><tt>getState(key, def = null)</tt> - Method that retrieves a value previously stored in the context under the given key. If no value is found, returns <tt>def</tt>.</li> <li><tt>setState(key, value)</tt> - Method that stores the given value in the context under the given key.</li> </ul> Call these methods on <tt>context</tt>, as in <tt>context.setState("count", 1)</tt>. Copying a method into another variable, as in <tt>const { setState } = context</tt>, makes a call fail with a <tt>TypeError</tt>; use <tt>context.setState.bind(context)</tt> to keep a reference to it. Changes to <tt>params</tt>, and anything else that a function sets directly on <tt>context</tt>, last only for the call that made them, unless the device has stored state with <tt>setState</tt>: the <tt>context</tt> of a device with no stored state is discarded at the end of each call. The first call to use <tt>setState</tt> for a device keeps its <tt>context</tt>, with the changes made by that call, for later calls. </li> </ul>
+<p>The function is called whenever any connected input receives a new value. The <tt>inputs</tt> list holds the latest value of every input, and does not show which input triggered the call.</p>
+<p>The state stored with <tt>setState</tt> is kept separately for each device or other partition that the model processes. It is held in memory only: it is lost when the model is deactivated or changed, and when the microservice restarts. After a restart, the first call for each device sees no stored state, so <tt>getState</tt> returns <tt>def</tt>. The first <tt>setState</tt> for a device is kept only if it is made before <tt>onInput</tt> returns or, in an <tt>async</tt> function, before the promise it returns settles, so a write made later by a promise that <tt>onInput</tt> does not wait for is lost.</p>
 <p>In addition, the <tt>console</tt> object has <tt>log</tt>, <tt>warn</tt>, <tt>error</tt>, <tt>info</tt> and <tt>debug</tt> members that can be used to log messages to the microservice log. These all have the signature:</p>
 <pre>function log(...args: any[]): void</pre>
 <p>Logging is configured by the block's log level parameter and the model's shared logger category threshold; the effective level is whichever is stricter. By default, the block log level is set to <tt>WARN</tt>; only <tt>console.warn</tt> and <tt>console.error</tt> are written; <tt>console.log</tt>, <tt>console.info</tt> and <tt>console.debug</tt> are not. Raise the log level to <tt>INFO</tt> or <tt>DEBUG</tt> to see more, or set it to <tt>OFF</tt> to silence everything.</p>
@@ -1581,6 +1351,12 @@ This category contains the following blocks:
 <p>For example:</p>
 <pre> export function onInput(inputs, context) {<br/> &nbsp;&nbsp;console.log("Processing inputs");<br/> &nbsp;&nbsp;context.setState("count", context.getState("count", 0) + 1);<br/> &nbsp;&nbsp;if (inputs[0].value !== null && inputs[1].value !== context.params[0]) {<br/> &nbsp;&nbsp;&nbsp;&nbsp;return [<br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inputs[0].value - inputs[1].value, // outputs[0]<br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;value: inputs[0].value - inputs[1].value,<br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;properties: { ...inputs[0].properties, ...inputs[1].properties }<br/> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} // outputs[1]<br/> &nbsp;&nbsp;&nbsp;&nbsp;];<br/> &nbsp;&nbsp;}<br/> &nbsp;&nbsp;return null;<br/> }<br/> </pre>
 <p>Values are converted between the block and Javascript as follows. This matters mostly for <tt>properties</tt>, as numeric <tt>value</tt> and <tt>timestamp</tt> outputs are always floats.</p><ul> <li>Every Javascript number becomes a float, whatever its value or however it was calculated, so <tt>5</tt> becomes <tt>5.0</tt>. To return an integer in <tt>properties</tt>, return a <tt>BigInt</tt>, for example <tt>BigInt(n)</tt>. A <tt>BigInt</tt> returned as the <tt>value</tt> or <tt>timestamp</tt> still becomes a float. A <tt>BigInt</tt> outside the 64-bit integer range gives an error.</li> <li>Integers in the inputs reach your code as numbers, except those outside the range -2<sup>53</sup> to 2<sup>53</sup>, which a number cannot hold exactly. These reach your code as a <tt>BigInt</tt>, which cannot be mixed with numbers in arithmetic or passed to <tt>JSON.stringify</tt>. Use <tt>Number(x)</tt> if rounding is acceptable, or <tt>typeof x === "bigint"</tt> to handle both.</li> <li>Dictionaries with non-string keys reach your code as a <tt>Map</tt>. Integer keys become numbers, so they come back as float keys.</li> <li>A <tt>Date</tt> becomes a float of milliseconds since the epoch.</li> <li>Arrays and typed arrays become sequences. Plain objects, <tt>Map</tt>s and <tt>Set</tt>s become dictionaries; a <tt>Set</tt> maps each item to itself. Properties with symbol keys are skipped.</li> <li>Unpaired surrogates in strings are replaced with U+FFFD.</li> <li>The block reports an error, giving the path to the part that failed, if the result contains a value that contains itself, nesting more than 256 levels deep, an extremely large value, a string containing a NUL character, two keys that become the same key, or a value with no equivalent, such as a function, an <tt>Error</tt> or a <tt>Symbol</tt>.</li> </ul>
+<p><b>Errors</b></p>
+<p>The whole model fails, for all devices, and the model manager shows it as failed with the error message, if:</p><ul> <li>The function throws an error, or the code has a syntax error or does not export <tt>onInput</tt>.</li> <li>The function returns something other than a list, <tt>null</tt> or nothing, or returns a <tt>timestamp</tt> that is not a number, or a value that cannot be converted as described above.</li> <li>A call exceeds a limit described below.</li> </ul><p>A failed model processes no more data until you activate it again. To keep a model running when the input data is not what you expect, check the data in your code and return <tt>null</tt>.</p>
+<p><b>Limits</b></p><ul> <li>Time: each call of <tt>onInput</tt> can run for at most 1 second. The same limit applies to the code outside any function, which runs when the model is activated. A call that takes longer is stopped with the error <tt>InternalError: interrupted</tt>.</li> <li>Memory: by default, each Smart Function block can use at most 500,000 bytes of JavaScript memory. The limit covers the stored state of every device that has called <tt>setState</tt>, as well as the memory that a call uses while it runs. A device that never stores state uses none of it. A device that does uses about 0.4 KB, plus the state itself. So a model that stores state for many devices (about 900 at the default limit, if the state of each is an object with two numbers, which makes 0.55 KB), or a large state for each device, can reach the limit after it has run for some time. A call that exceeds the limit is stopped with an error, usually <tt>InternalError: out of memory</tt>. To change the limit for all Smart Function blocks of a tenant, set the tenant option <tt>smartFunction.memoryLimit</tt> in the category <tt>analytics.builder</tt> to a number of bytes, up to 10,000,000. When you change the limit, the models of the tenant restart with the new limit, and their stored state is lost.</li> </ul>
+<p><b>Supported JavaScript</b></p>
+<p>The code runs as a JavaScript module in a sandbox, with the ECMAScript 2025 language and standard library, except <tt>Atomics.waitAsync</tt>. As well as <tt>console</tt>, these globals are available: <tt>TextEncoder</tt>, <tt>TextDecoder</tt>, <tt>atob</tt>, <tt>btoa</tt> and <tt>performance</tt>.</p>
+<p>The following are not available:</p><ul> <li>Importing modules: an <tt>import</tt> of any module fails.</li> <li>Timers: there is no <tt>setTimeout</tt> or <tt>setInterval</tt>.</li> <li>Access to the network, files or the platform: there is no <tt>fetch</tt>, <tt>XMLHttpRequest</tt> or file API. Use input and output blocks to read and write data.</li> <li>Other browser and Node.js APIs, such as <tt>crypto</tt>, <tt>URL</tt> and <tt>Intl</tt>.</li> </ul>
 
 
 #### Parameters {#smart-function-parameters}

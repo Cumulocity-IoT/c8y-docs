@@ -1,5 +1,5 @@
 ---
-weight: 84
+weight: 88
 title: Flow Manipulation
 layout: redirect
 ---
@@ -210,9 +210,9 @@ This category contains the following blocks:
 <tr>
 <th scope="row">Null Value</th>
 <td><span>The value to use as output value when the gate is either disabled or closed.</span>
-<p>The exact type of the value depends on the Null Value Type parameter. If the Null Value Type parameter is specified then the string value is parsed as the specified type. If the Null Value Type parameter is not specified, and the value is parsable into a float or a boolean value then it is parsed into the corresponding value type, otherwise it is used as a string value.</p>
+<p>The exact type of the value depends on the Null Value Type parameter. If the Null Value Type parameter is specified then the text is parsed as the specified type. If the Null Value Type parameter is not specified, and the value is parsable into a float or a boolean value then it is parsed into the corresponding value type, otherwise it is used as a string value.</p>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td><span>Optional</span>
 </td>
@@ -552,7 +552,7 @@ This category contains the following blocks:
 <th scope="row">Input 1</th>
 <td><span>The output to be sent when the Input 1 port receives a <tt>true</tt> value.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td></td>
 </tr>
@@ -560,7 +560,7 @@ This category contains the following blocks:
 <th scope="row">Input 2</th>
 <td><span>The output to be sent when the Input 2 port receives a <tt>true</tt> value, but only if this is the port with the lowest number in its name.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td><span>Optional</span>
 </td>
@@ -569,7 +569,7 @@ This category contains the following blocks:
 <th scope="row">Input 3</th>
 <td><span>The output to be sent when the Input 3 port receives a <tt>true</tt> value, but only if this is the port with the lowest number in its name.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td><span>Optional</span>
 </td>
@@ -578,7 +578,7 @@ This category contains the following blocks:
 <th scope="row">Input 4</th>
 <td><span>The output to be sent when the Input 4 port receives a <tt>true</tt> value, but only if this is the port with the lowest number in its name.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td><span>Optional</span>
 </td>
@@ -587,7 +587,7 @@ This category contains the following blocks:
 <th scope="row">Input 5</th>
 <td><span>The output to be sent when the Input 5 port receives a <tt>true</tt> value, but only if this is the port with the lowest number in its name.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td><span>Optional</span>
 </td>
@@ -596,7 +596,7 @@ This category contains the following blocks:
 <th scope="row">No Input</th>
 <td><span>The output to be sent when there is no input which has a <tt>true</tt> value.</span>
 </td>
-<td><span>string</span>
+<td><span>text</span>
 </td>
 <td></td>
 </tr>
@@ -604,7 +604,7 @@ This category contains the following blocks:
 <th scope="row">Type</th>
 <td><span>How to interpret the parameter values and set the output type.</span>
 <p>If JSON is selected as the type, all input parameter values must be valid JSON values of the same type. This allows the Selector block to output properties which can be used, for example, with the Set Properties block to generate different sets of properties for the output blocks, depending on which input port of the Selector block is enabled.</p>
-<p>If the Type parameter remains unselected, the type of the output value is set based on the types of all input parameter values. If all values are either <tt>true</tt> or <tt>false</tt>, the output is a boolean value. If all values are numbers, the output is a float value. In all other cases, the output is a string value.</p>
+<p>If the Type parameter remains unselected, the type of the output value is inferred from the text of all the Input and No Input parameters. If all values are either <tt>true</tt> or <tt>false</tt>, the output is a boolean value. If all values are numbers, the output is a float value. In all other cases, the output is a string value.</p>
 </td>
 <td><span><p>Option - one of:</p>
 <ul>
