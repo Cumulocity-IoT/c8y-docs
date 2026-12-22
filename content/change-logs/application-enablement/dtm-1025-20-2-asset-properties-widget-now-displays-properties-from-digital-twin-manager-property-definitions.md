@@ -1,6 +1,6 @@
 ---
 date: ""
-title: "Asset properties widget now displays properties from Digital Twin Manager property definitions for devices."
+title: "Asset properties widget displays custom properties from Digital Twin Manager for devices"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-VSkj2iV9m"
