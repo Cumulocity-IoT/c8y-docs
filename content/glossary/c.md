@@ -80,7 +80,7 @@ In code mode, an [AI agent](#ai-agent) writes and runs a small JavaScript functi
 See also [AI Workbench and code mode](/ai/ai-workbench/) in the documentation.
 
 {{< c8y-details title="Developer details" >}}
-AI Workbench is an [MCP](#mcp) server with the single tool `codemode`. Assign this tool to an agent in the AI Agent Manager, or connect to AI Workbench from any MCP-capable client.
+AI Workbench is an [MCP](#mcp) server with the single tool `codemode`. Add this tool to an agent as one or more code modes in the AI Agent Manager, each with its own selection of APIs and its own user approval, or connect to AI Workbench from any MCP-capable client.
 {{< /c8y-details >}}
 
 

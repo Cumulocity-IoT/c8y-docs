@@ -57,15 +57,15 @@ The Assistant answers with the agent `c8y-assistant-agent`, a text agent with a 
 
 The main tools of `c8y-assistant-agent` are:
 
-- `codemode` of AI Workbench: Reads and changes the data of your tenant. For details, see [AI Workbench and code mode](/ai/ai-workbench/).
+- Two code modes of AI Workbench: `codemode_read`, shown in the chat as **Read Cumulocity data**, reads the data of your tenant. `codemode_write`, shown as **Change Cumulocity data**, changes it. For details, see [Using code mode in agents](/ai/ai-workbench/#using-code-mode-in-agents).
 - `cumulocity-read-documentation`: Reads the {{< product-c8y-iot >}} documentation.
 - `trigger-ui-action`: Reloads the current view or navigates to another page in the application of the user.
 
 ### Tool approval {#tool-approval}
 
-By default, `c8y-assistant-agent` asks for approval before each call of `codemode`, even if the user selects **Auto** below the message field. `codemode` does not declare whether it changes data, so its default approval option is **Always**. Reading the documentation and reloading or navigating the view require no approval.
+By default, `c8y-assistant-agent` reads the data of your tenant without approval: `codemode_read` calls only read (GET) operations, and its approval option is **Never**. The agent asks for approval before each run of `codemode_write`, even if the user selects **Auto** below the message field, because the approval option of this code mode is **Always**. The approval request shows a description and a risk level of the run, which the agent writes itself. Reading the documentation and reloading or navigating the view require no approval.
 
-To change these settings, override the agent as described in [To change the Assistant](#changing-the-assistant), and set the **User approval** of each tool in the **Tools** tab. For example, set `codemode` to **Ask** so that users who select **Auto** run code without approval. For details on the approval options, see [Approval options](/ai/tools-mcp/#approval-options).
+To change these settings, override the agent as described in [To change the Assistant](#changing-the-assistant). Set the **User approval** of each code mode in the **Code mode** tab and of each other tool in the **Tools** tab. For example, set `codemode_write` to **Ask** so that users who select **Auto** change data without approval. For details on the approval options, see [Approval options](/ai/tools-mcp/#approval-options).
 
 ### To change the Assistant {#changing-the-assistant}
 
@@ -73,7 +73,7 @@ Subscribed agents are read-only. To change the system prompt, the tools, the too
 
 1. Navigate to **AI Agent Manager** > **Agents** and click **Subscribed**.
 2. In the actions menu of `c8y-assistant-agent`, select **Clone**. The copy keeps the name of the agent and opens.
-3. Change the agent, for example, in the **System prompt**, **Tools**, or **Model configuration** tab.
+3. Change the agent, for example, in the **System prompt**, **Code mode**, **Tools**, or **Model configuration** tab.
 4. Click **Save**.
 
 From now on, the Assistant uses your custom agent.

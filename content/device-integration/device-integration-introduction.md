@@ -16,7 +16,7 @@ The integration approach depends on the device capabilities and use cases. For a
 ### Certified devices {#icertified-devices}
 
 Choosing pre-certified hardware from our device partner catalogue removes the overhead of custom integrations. Every listed device undergoes annual recertification testing against core platform capabilities to ensure full interoperability and complete transparency into integration depth.
-Each certified device is automatically added to our device partner catalogue and referenced as a preferred connectivity option. Visit the [device certification page](https://ecosystem.cumulocity.com/partner-program/device-certification-and-partner/) to learn more about the program and how the certification process works.
+Each certified device is automatically added to our device partner catalogue and referenced as a preferred connectivity option. Visit the [device certification page](https://www.cumulocity.com/ecosystem/partner-program/device-certification/) to learn more about the program and how the certification process works.
 
 
 
@@ -46,7 +46,7 @@ Alternatively, data can also be sent via a gateway. [Thin-edge.io](https://thin-
 ### Automation protocol integration {#automation-protocol-integration}
 
 Some devices communicate via protocols used on field or control level and do not directly connect to the internet. In such cases, IoT gateways act as intermediaries, collecting data from devices and forwarding it to {{< product-c8y-iot >}}. Several data integration options are available:
-* **Partner gateways**: Use pre-integrated partner gateways that bring support for the required protocol. Explore certified partner devices in the [Device Partner Portal](https://ecosystem.cumulocity.com/).
+* **Partner gateways**: Use pre-integrated partner gateways that bring support for the required protocol. Explore certified partner devices in the [Device Partner Portal]({{< link-certified-device-portal >}}).
 * **[OPC UA](/device-integration/opcua/)**: Deploy {{< product-c8y-iot >}}'s OPC UA gateway with [thin-edge.io](https://thin-edge.io/) to connect to PLCs, data historians or SCADA servers.
 * **[Protocol Gateway](/device-integration/protocol-gateway/):** Extend [thin-edge.io](https://thin-edge.io/) with the Protocol Gateway which supports 320+ device types and protocols like BACnet, EtherNet/IP or IEC 61850.
 * **[thin-edge.io](https://thin-edge.io/)** protocol drivers: Extend thin-edge.io with custom protocol support for proprietary or specialized device protocols.
