@@ -14,6 +14,6 @@ build_artifact:
 ticket: "CTM-3364"
 version: "1025.20.2"
 ---
-Previously, the Asset API rejected all requests from the management tenant, preventing access to endpoints for assets and definitions. This caused the 'Custom properties' tab in the management tenant to display an error instead of showing properties. The management tenant now has full access to the Asset API with the same user roles as other tenants, and it maintains its own definitions separately from subtenants. The setting  `definitions.multitenant.sharing.mode` of the management tenant is always reported as `disabled`.
+Previously, the Asset API rejected all requests from the {{< management-tenant >}}, preventing access to endpoints for assets and definitions. This caused the **Custom properties** tab in the {{< management-tenant >}} to display an error instead of showing properties. The {{< management-tenant >}} now has full access to the Asset API with the same user roles as other tenants, and it maintains its own definitions separately from subtenants. The setting  `definitions.multitenant.sharing.mode` of the {{< management-tenant >}} is always reported as `disabled`.
 
-This change enables management tenant users to manage custom properties, definitions, and assets without errors. Existing installations are not affected, as the management tenant previously had no access to these features.
+This change enables {{< management-tenant >}} users to manage custom properties, definitions, and assets without errors. Existing installations are not affected, as the {{< management-tenant >}} previously had no access to these features.
