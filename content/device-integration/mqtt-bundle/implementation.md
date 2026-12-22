@@ -172,6 +172,20 @@ In MQTT, the "last will" is a message that is specified at connection time and t
 The execution of the "last will" updates the device availability.
 {{< /c8y-admon-info >}}
 
+#### JWT token retrieval {#jwt-token-retrieval}
+
+A device that connects with an X.509 certificate can request a JWT session token over MQTT and use it for subsequent HTTP requests:
+
+1. Connect with the device certificate. The platform's first reply is always `CONNACK`.
+2. Subscribe to <kbd>s/dat</kbd>.
+3. Publish an empty message to <kbd>s/uat</kbd>. The platform publishes the token to <kbd>s/dat</kbd> as `71,<token>`.
+
+If the request to <kbd>s/uat</kbd> is published with QoS 1, the platform also sends a `PUBACK` for it. The `PUBACK` and the token message are independent of each other, and MQTT does not define which of them reaches the client first. Your client must handle both orders: treat the token message on <kbd>s/dat</kbd> as the response, with a timeout, and do not unsubscribe or disconnect when the `PUBACK` arrives.
+
+{{< c8y-admon-info >}}
+Retrieving a JWT session token over MQTT is still supported but will be deprecated. For devices using X.509 certificates, we recommend connecting over HTTP with the certificate directly. See [JWT session token retrieval](/device-integration/device-integration-rest/#jwt-session-token-retrieval).
+{{< /c8y-admon-info >}}
+
 ### MQTT return codes {#mqtt-return-codes}
 
 When there is an MQTT error, the platform responds with a `CONNACK` message with a non-zero return code.
