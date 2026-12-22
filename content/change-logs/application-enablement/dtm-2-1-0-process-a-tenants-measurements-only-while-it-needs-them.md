@@ -1,6 +1,6 @@
 ---
-date: ""
-title: "Process a tenant's measurements only while it needs them"
+date: 2026-10-21
+title: "Measurements are processed only while a tenant has linked data points"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-QHu1GdukP"

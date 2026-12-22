@@ -1,5 +1,5 @@
 ---
-date: ""
+date: 2026-10-21
 title: "DTM Data Service usage per tenant"
 product_area: "Application enablement & solutions"
 change_type:
