@@ -1,5 +1,5 @@
 ---
-date: ""
+date: 2026-11-13
 title: "Enabling or disabling the DTM Data Service takes effect within 30 seconds"
 product_area: "Application enablement & solutions"
 change_type:
