@@ -66,6 +66,17 @@ jobs:
       with:
         node-version: 20
 
+    - name: Lint llms.txt
+      if: ${{ github.event.pull_request.state != 'closed' }}
+      run: |
+        # Reads public/ from the build above. Release branches without llms.txt templates
+        # have nothing to lint.
+        if ls public/llms.txt >/dev/null 2>&1; then
+          node scripts/lint-llmstxt.mjs
+        else
+          echo "No public/llms.txt, skipping"
+        fi
+
     - run: npm install -g surge
       if: ${{ env.CAN_DEPLOY == 'true' }}
 
