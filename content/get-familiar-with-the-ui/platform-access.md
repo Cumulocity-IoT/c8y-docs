@@ -88,7 +88,7 @@ Finally, click **Login** to enter the {{< product-c8y-iot >}} platform. Initiall
 To explicitly logout, click the **User** button at the right of the top bar, then select **Logout** from the context menu.
 
 {{< c8y-admon-info >}}
-The maximum number of failed logins (due to invalid credentials), after which a user is locked, can be configured by the {{< management-tenant >}} on platform level. Contact your Operations team for further support. The default value is 100.
+The maximum number of failed logins (due to invalid credentials), after which a user is disabled, can be configured by the {{< management-tenant >}} on platform level. Contact your Operations team for further support. The default value is 100. An administrator must enable a disabled user again, see [To disable/enable a user](/standard-tenant/managing-users/#to-disableenable-a-user).
 {{< /c8y-admon-info >}}
 
 
