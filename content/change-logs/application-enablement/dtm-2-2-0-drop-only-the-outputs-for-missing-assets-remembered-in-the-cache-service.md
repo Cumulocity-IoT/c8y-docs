@@ -1,5 +1,5 @@
 ---
-date: 2026-12-21
+date: ""
 title: "Deleted assets no longer block measurement propagation to other assets"
 product_area: "Application enablement & solutions"
 change_type:

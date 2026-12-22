@@ -1,5 +1,5 @@
 ---
-date: 2026-12-21
+date: ""
 title: "Propagated measurements include the custom fragments of the device measurement"
 product_area: "Application enablement & solutions"
 change_type:
