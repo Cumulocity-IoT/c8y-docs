@@ -14,4 +14,4 @@ build_artifact:
 ticket: "CTM-3292"
 version: "2.1.0"
 ---
-The DTM Data Service now processes a tenant's measurements only while the tenant has data points linked to a source device. It turns on within seconds of the first link and turns off a few minutes after the last link is removed. Measurements received while it is off are not propagated later. Administrators can check the state and turn it on or off in the Data Points plugin, see [Managing the service](/dtm/dtm-data-service/#enable-measurement-propagation).
+The DTM Data Service now processes a tenant's measurements only while the tenant has data points linked to a source device. It turns on within seconds of the first link and turns off a few minutes after the last link is removed. Measurements received while it is off are not propagated later. Administrators can check the state and turn it on or off in the Data Points plugin. For details, see [To manage the DTM Data Service](/dtm/dtm-data-service/#enable-measurement-propagation).
