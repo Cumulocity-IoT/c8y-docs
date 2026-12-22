@@ -1,6 +1,6 @@
 ---
 date: 2026-10-05
-title: "Reliable measurement processing with multiple service instances"
+title: "Scalability and performance improvements"
 product_area: "Application enablement & solutions"
 change_type:
     - value: "change-2c7RdTdXo4"
@@ -14,4 +14,6 @@ build_artifact:
 ticket: "CTM-3183"
 version: "2.0.0"
 ---
-The DTM Data Service now runs as several instances. To share the work between them safely, each instance now connects to Notifications 2.0 under its own name. The platform assigns each device to one instance, so every device measurement is processed exactly once and the measurements of a device are processed in order. If an instance stops, another instance takes over its devices, and measurements that were not processed yet are delivered again, so no measurements are lost.
+The DTM Data Service includes improvements to scalability and performance, so it processes measurements reliably under higher load.
+
+The REST endpoints `/service/dtmdata/cache`, `/service/dtmdata/otel`, and `/service/dtmdata/functions` are disabled and return the status code 404. The endpoint `/service/dtmdata/reprocess/measurements` remains available.
