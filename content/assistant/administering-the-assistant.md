@@ -53,7 +53,9 @@ To remove the Assistant from an application, including the Cockpit application, 
 
 ### The Assistant agent {#the-assistant-agent}
 
-The Assistant answers with the agent `c8y-assistant-agent`, a text agent with a maximum of 80000 output tokens. The agent appears as a [subscribed agent](/ai/agents/#subscribed-agents) in the AI Agent Manager. To see it, navigate to **AI Agent Manager** > **Agents** and click **Subscribed**.
+By default, the Assistant answers with the agent `c8y-assistant-agent`, a text agent with a maximum of 80000 output tokens. The agent appears as a [subscribed agent](/ai/agents/#subscribed-agents) in the AI Agent Manager. To see it, navigate to **AI Agent Manager** > **Agents** and click **Subscribed**.
+
+You can select another agent that the Assistant runs, for the whole tenant or for each application. For details, see [Assistant](/ai/control-panel/#assistant) in the control panel.
 
 The main tools of `c8y-assistant-agent` are:
 
@@ -91,7 +93,7 @@ The AI circuit breaker, the **AI agent availability** switch in the control pane
 
 ### Observability {#observability}
 
-The runs of the Assistant appear on the [**Observability**](/ai/observability/) page with the agent name `c8y-assistant-agent`. The page shows who runs the agent, how long each run takes, how many tokens it uses, and which tools it calls.
+The runs of the Assistant appear on the [**Observability**](/ai/observability/) page with the name of the agent that the Assistant runs, by default `c8y-assistant-agent`. The page shows who runs the agent, how long each run takes, how many tokens it uses, and which tools it calls.
 
 ### Data sent to the LLM provider {#data-sent-to-the-llm-provider}
 
@@ -110,6 +112,6 @@ For details on data protection and the LLM providers, see [AI aspects](/concepts
 
 {{< c8y-admon-related >}}
 - [Using the Assistant](/assistant/using-the-assistant/) for the user view of the Assistant.
-- [Control panel](/ai/control-panel/) for the model configuration and the AI circuit breaker.
+- [Control panel](/ai/control-panel/) for the model configuration, the AI circuit breaker, and the default agent of the Assistant.
 - [Governance and safety](/ai-intro/ai-governance/) for the permissions, the tool approval, and the audit trail of all agents.
 {{< /c8y-admon-related >}}

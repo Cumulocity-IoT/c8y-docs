@@ -14,10 +14,11 @@ The control panel is the central place to manage the AI features of your tenant.
 
 ![The control panel with the availability switch, the model configuration, and the OpenTelemetry export](/images/agents/control_panel.png)
 
-The control panel has three sections:
+The control panel has four sections:
 
 - **AI agent availability**: The AI circuit breaker, which turns all AI agents in the tenant on or off.
 - **Model configuration**: The provider, model, and API key that all agents use by default, also called the global provider.
+- **Assistant**: The agent that the Assistant runs, for the whole tenant and for each application.
 - **OpenTelemetry export**: Export a trace of every agent run to your own OpenTelemetry collector.
 
 {{< c8y-admon-info >}}
@@ -94,6 +95,76 @@ The API key is stored securely inside the platform and is never shown again afte
 2. Confirm with **Delete**.
 
 Agents that do not define their own local provider cannot run until you configure a new model.
+
+### Assistant {#assistant}
+
+In the **Assistant** section, you select the agent that the [Assistant](/assistant/assistant-introduction/) runs. By default, the Assistant runs the agent `c8y-assistant-agent`. You can select another agent for the whole tenant and for each application, for example, an agent with a system prompt and tools for the tasks of one application.
+
+You can select `c8y-assistant-agent` and every text agent that you create in the AI Agent Manager. Subscribed agents of other applications are not listed.
+
+#### How the Assistant selects the agent {#how-the-assistant-selects-the-agent}
+
+In an application, the Assistant runs the first of the following agents that exists:
+
+1. The default agent that you set for the application.
+2. The default agent that the application sets itself.
+3. The default agent that you set for the tenant.
+4. The agent `c8y-assistant-agent`.
+
+If a selected agent does not exist, for example, because it was deleted, the Assistant runs the next agent in this order. The chat briefly shows an error before the Assistant switches to the next agent.
+
+If you turn off **Set a default agent per app**, the Assistant skips the first two agents and runs the default agent of the tenant in every application.
+
+#### To set the default agent of the tenant {#setting-the-default-agent-of-the-tenant}
+
+1. Navigate to **AI Agent Manager** > **Control panel**.
+2. In the **Assistant** section, under **Tenant**, select the **Default agent**.
+3. Click **Save assistant settings**.
+
+The Assistant runs the selected agent in all applications that have no default agent of their own. Users see the change after they reload the application.
+
+#### To set a default agent for an application {#setting-a-default-agent-for-an-application}
+
+The list under **Apps** shows one entry for each application that has a default agent. You can only add applications in which the Assistant plugin is installed. For details, see [To add the Assistant to other applications](/assistant/administering-the-assistant/#adding-the-assistant-to-other-applications).
+
+1. Navigate to **AI Agent Manager** > **Control panel**.
+2. In the **Assistant** section, under **Apps**, make sure that **Set a default agent per app** is turned on.
+3. Click **Add default for an app**.
+4. Select the application and the agent.
+5. Click **Save assistant settings**.
+
+The new entry shows the tag **custom**. **Save assistant settings** is only available when every entry has an application and an agent.
+
+To remove a default agent, click the remove button (minus sign) next to the entry and click **Save assistant settings**.
+
+#### Default agents that applications set {#default-agents-that-applications-set}
+
+An application can set its own default agent with the `aiAssistant` option of the Web SDK, in the `runTime` options of its *cumulocity.config.ts* file:
+
+```ts
+runTime: {
+  aiAssistant: { defaultAgent: 'data-prep-assistant' }
+}
+```
+
+If another application or plugin provides the agent, set `fromApp` to the context path of that application or plugin.
+
+The list under **Apps** shows these defaults with the tag **set by app**. You cannot change or remove them, but you can override them:
+
+1. Click **Override** next to the entry.
+2. Select the agent.
+3. Click **Save assistant settings**.
+
+The entry shows the tags **overrides** and **app default overridden**. To use the default agent of the application again, remove your entry and click **Save assistant settings**.
+
+#### To turn off the default agents per application {#turning-off-the-default-agents-per-application}
+
+1. In the **Assistant** section, under **Apps**, turn off **Set a default agent per app**.
+2. Click **Save assistant settings**.
+
+The Assistant runs the default agent of the tenant in every application, also in the applications that set their own default agent. The list of entries collapses, but your entries are kept. When you turn the switch on again, your entries apply again.
+
+You can also read and change these settings programmatically with `GET /service/ai/settings` and `PUT /service/ai/settings` and the `assistant` object, with the fields `defaultAgent`, `defaultAgentByApp`, and `allowAppDefaults`. `defaultAgentByApp` maps the context path of an application to the name of an agent.
 
 ### OpenTelemetry export {#opentelemetry-export}
 
