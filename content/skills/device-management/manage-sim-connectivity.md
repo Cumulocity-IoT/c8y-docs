@@ -16,12 +16,12 @@ api:
     title: Update a specific managed object
 ---
 
-The connectivity microservice connects {{< product-c8y-iot >}} to the platform of a SIM provider: Comarch, Ericsson, Jasper, or Kite. You manage SIM cards with the REST endpoints of the microservice at `/service/connectivity`. The microservice forwards each request to the SIM provider that is configured for the tenant. For the features and the setup of each provider, see [Connectivity](/device-management-application/connectivity/).
+The connectivity microservice connects {{< product-c8y-iot >}} to the platform of a SIM provider: Aeris IoT Accelerator, Cisco IoT Control Center, Comarch IoT Connect, or Telefónica Kite Platform. You manage SIM cards with the REST endpoints of the microservice at `/service/connectivity`. The microservice forwards each request to the SIM provider that is configured for the tenant. For the features and the setup of each provider, see [SIM management](/device-management-application/connectivity/).
 
 The microservice finds the SIM card of a device by the `c8y_Mobile` fragment of the device managed object:
 
-* Comarch and Jasper identify the SIM card by its ICCID.
-* Ericsson identifies the SIM card by its MSISDN.
+* Cisco and Comarch identify the SIM card by its ICCID.
+* Aeris identifies the SIM card by its MSISDN.
 * Kite needs both the ICCID and the MSISDN.
 
 Not every provider supports every function. For example, only Comarch supports disconnecting a SIM card from its current session.
@@ -61,7 +61,7 @@ If the microservice returns HTTP 404 with the message "No valid provider configu
     GET /service/connectivity/metadata/definitions
     ```
 
-    The microservice returns HTTP 200 and a JSON array of providers. Each provider has an `id`, a `displayName`, and a `schema`. The `id` is `jwireless` for Jasper, `comarch`, `ericsson`, or `kite`. The `schema` is the JSON schema of the properties that the provider needs, such as URLs and credentials.
+    The microservice returns HTTP 200 and a JSON array of providers. Each provider has an `id`, a `displayName`, and a `schema`. The `id` is `jwireless` for Cisco, `ericsson` for Aeris, `comarch` for Comarch, or `kite` for Kite. The `schema` is the JSON schema of the properties that the provider needs, such as URLs and credentials.
 
 2. Send a PUT request. Set `provider` to the `id` of the provider, `<provider_id>`, and add each property that its `schema` requires as `<property_name>` and `<property_value>`:
 
