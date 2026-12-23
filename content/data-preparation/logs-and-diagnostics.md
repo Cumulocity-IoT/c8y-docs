@@ -1,5 +1,5 @@
 ---
-weight: 52
+weight: 57
 title: Logs and diagnostics
 layout: bundle
 outputs:
