@@ -400,8 +400,8 @@ A tenant that is billed for resources can view the point in time when the micros
 
 Tenants should also be able to see the full application lifecyle in the application details. In the **Status** tab, you can see an **Events** section that is showing very low level stages of the application startup. Some of the most important are:
 
-  * `Pod "apama-ctrl-starter-scope-..." created.` - a new microservice instance has been scheduled to be started for the tenant. This means that the resource allocation has been successful but the application is not running yet (maps to the state "Scheduled").
-  * `Pulling image "apama-ctrl-starter-scope-..."` - the microservice initialization process has been started and the Docker image download is already in progress (state "Scheduled").
+  * `Pod "apama-ctrl-250mc-1g-scope-..." created.` - a new microservice instance has been scheduled to be started for the tenant. This means that the resource allocation has been successful but the application is not running yet (maps to the state "Scheduled").
+  * `Pulling image "apama-ctrl-250mc-1g-scope-..."` - the microservice initialization process has been started and the Docker image download is already in progress (state "Scheduled").
   * `Container created.` - the microservice container has been created but not started yet (state "Scheduled").
   * `Container started.` - the microservice container is started but not ready yet to handle incoming traffic (state "Not ready").
 

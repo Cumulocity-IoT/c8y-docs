@@ -12,12 +12,8 @@ Which pages are available also depends on the variant of the Apama-ctrl microser
 
 - If the microservice is not running, an error message is shown indicating that the microservice cannot be accessed,
 and only a card with information about smart rules is shown on the home screen.
-- If the Apama-ctrl-starter microservice is running, the **EPL Apps** page is not shown (and cannot be enabled)
-as the EPL apps functionality is not available in Apama-ctrl-starter.
 - If the Apama-ctrl-mt microservice is running, the **Analytics Builder** page is shown for all subscribed tenants. The **EPL Apps** page is shown 
 on the tenant that owns the microservice, but not shown (and cannot be enabled) on the subtenants.
-- If the Apama-ctrl-smartrules or Apama-ctrl-smartrulesmt microservice is running, neither the **Analytics Builder** nor the **EPL Apps** page is shown (and cannot be enabled).
-In this case, only the card with information about smart rules is shown on the home screen.
 - For other variants of the Apama-ctrl microservice, both the **Analytics Builder** and **EPL Apps** pages are shown by default.
 
 For an entire tenant, if a "feature application" named `feature-disable-analyticsbuilder` and/or `feature-disable-eplapps` is
