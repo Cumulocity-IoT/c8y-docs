@@ -16,7 +16,7 @@ Each model must either:
     A range of devices can include a {{< product-c8y-iot >}} group, an asset, or all input sources on the tenant. When a model uses a range of devices, the model acts on all devices referred to by the range, either directly or indirectly through members of the group that are themselves groups and have device members \(or even "grand-children" group members\). A device can be a member of zero, one or many groups. For more information, see [Grouping devices](/device-management-application/grouping-devices/) and [Managing assets](/cockpit/managing-assets/).
 
     {{< c8y-admon-info>}}
-A model that acts on a range of devices only determines the group membership when the model is activated. If the membership of a group changes while a model is running, the model will not behave any differently for any new or removed members of the group. If a group membership is changed, then models that refer to that group should be de-activated and re-activated.
+A model that acts on a range of devices follows changes to the group membership while it is running. For details, see [Support for dynamic changes to group and asset hierarchy](/streaming-analytics/analytics-builder/#dynamic-hierarchy-changes).
     {{< /c8y-admon-info>}}
 
 It is not possible to mix the two types of input blocks above \(but see [Broadcast devices](/streaming-analytics/analytics-builder/#broadcast-devices)\). However, data from a model processing specific devices can be sent to and received from other models, including models for ranges of devices, and vice versa \(see [Connections between models](/streaming-analytics/analytics-builder/#connections-between-models)\).
@@ -207,7 +207,8 @@ This is also applicable to the [smart rules (NEW) plugin](/streaming-analytics/s
 **Key behavior and limitations**
 
 - *Deletion of source/target*: If a specific device, group, or asset configured as an input or output in the model is deleted, the deployed model will automatically transition to a FAILED state.
-- *Empty groups*: If a monitored group becomes empty, the model remains in the ACTIVE state. It will resume processing data as soon as a new device, group, or asset is added to the group.
+- *Empty groups*: If a monitored group becomes empty, the model remains in the ACTIVE state. It will resume processing data as soon as a new device, group, or asset is added to the group. You can also activate a model for a group or smart group that has no devices.
+- *Smart groups*: {{< product-c8y-iot >}} does not report when a device starts or stops matching the query of a [smart group](/glossary/#smart-group). A model that uses a smart group therefore looks up its devices again at regular intervals, by default every 24 hours, using the current query of the smart group. Between the lookups, and when a lookup fails, the model continues to use the devices that it found last. To change the interval, set the `inventory.smartGroupRefreshSecs` tenant option. See [Other keys](/streaming-analytics/analytics-builder/#other-keys).
 - *Nested & cascaded deletions*: Dynamic detection does not support the deletion of nested groups or the cascaded deletion of devices. In these scenarios, the model must be undeployed and redeployed to recognize the updated hierarchy.
 
 To enable this behavior for custom blocks, refer to the [Analytics Builder Block SDK documentation](https://cumulocity-iot.github.io/apama-analytics-builder-block-sdk/).
