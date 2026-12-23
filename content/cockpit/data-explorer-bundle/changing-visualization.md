@@ -21,14 +21,14 @@ To change the time range on the x-axis, use one of the following options:
 - Align the zoom slider beneath the graph to select a different time range. You can drag the edges to zoom in or out or drag the whole slider to move the x-axis.
 
 {{< c8y-admon-info >}}
-Real-time updates will be switched off if you set a time range in the past.
+Realtime updating is switched off if you set a time range in the past.
 {{< /c8y-admon-info >}}
 
 ### Aggregation {#aggregation}
 
-You may aggregate the data being displayed to get an efficient overview over larger time periods.
+You can aggregate the data to get an overview of longer time periods.
 
-By default, aggregation is set to "None". This value may be changed in the **Aggregation** field in the top menu bar. Available values are "Minutely", "Hourly", "Daily", or "Auto", depending on the selected time range.
+By default, aggregation is set to "None". To change it, use the **Aggregation** field in the top menu bar. Available values are "Minutely", "Hourly", "Daily", or "Auto", depending on the selected time range.
 
 With "Auto", the aggregation interval is calculated automatically from the selected time range and the **Data points per chart** value (2 - 2000, default 300), so you always see a readable number of values regardless of the time range. When zooming into the chart, data is loaded at a finer interval to keep this number of data points. Disable **Keep loading data when zooming in** to reuse the already loaded data instead.
 
@@ -38,10 +38,10 @@ The "Auto" option is only available on tenants using [Enhanced time series suppo
 
 When aggregation is activated, the timestamp which is displayed in data graphs or data point tables changes slightly as follows to improve transparency:
 
-- If no aggregation is selected the date, hour, minute and second are shown:<br> 27 Jan 2020 17:26:55
-- If minutely aggregation is selected, the second indication will not be shown:<br> 27 Jan 2020 17:27-17:28
-- If hourly aggregation is selected, the minute and second indication will not be shown:<br> 27 Jan 2020 05:00-06:00
-- If daily aggregation is selected, only the day will be shown:<br> 27 Jan 2020-28 Jan 2020.
+- If no aggregation is selected, the date, hour, minute and second are shown:<br> 27 Jan 2020 17:26:55
+- If minutely aggregation is selected, seconds are not shown:<br> 27 Jan 2020 17:27-17:28
+- If hourly aggregation is selected, minutes and seconds are not shown:<br> 27 Jan 2020 05:00-06:00
+- If daily aggregation is selected, only the day is shown:<br> 27 Jan 2020-28 Jan 2020.
 
 ### Aggregation functions {#aggregation-functions}
 
@@ -59,21 +59,21 @@ If the aggregation interval is too coarse to differentiate the functions (all re
 
 ### Realtime updating {#realtime-updating}
 
-By default, realtime updating is enabled which means that the data being shown is updated as new data flows into the system from the connected devices.
+By default, realtime updating is enabled. The chart updates as new data comes in from the connected devices.
 
-To turn realtime updating on or off, click **Realtime** in the top menu bar. A green light indicates, that realtime updating is enabled.
+To turn realtime updating on or off, click **Realtime** in the top menu bar. A green light indicates that realtime updating is enabled.
 
 ### Data point visibility {#data-point-visibility}
 
-For each data point, its visibility can be switched on or off by using the toggle left from the data point name.
+To show or hide a data point, use the toggle to the left of its name.
 
-### Interactive legend (available only for the Data graph widget)
+### Interactive legend (available only for the Data graph widget) {#interactive-legend}
 
 The legend, located above the chart, provides quick control over what's visible in your chart. You can toggle visibility of individual data points or alarms/events by clicking their name.
 
 ### Changing the chart options {#changing-the-chart-options}
 
-You can customize the chart options to control how your data is visualized, including settings like line type, aggregation, and display preferences. These options can be adjusted directly in the data explorer (below the chart) or in the configuration of the "Data graph" widget.
+You can change these options below the chart in the data explorer, or in the configuration of the "Data graph" widget.
 
 | **Category**        | **Option**                                  | **Description**                                                                                                  |
 | ------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -87,5 +87,5 @@ You can customize the chart options to control how your data is visualized, incl
 
 ### Working with the data slider {#working-with-the-data-slider}
 
-The data slider, located at the bottom of the chart, provides an overview of a longer time range than the currently selected one - offering a summarized view to help navigate large datasets. For example, if "Last hour" is selected, the slider might display data from the past 24 hours.
-You can zoom into any portion of the slider and pan across the range to adjust the visible data in the main chart, making it easier to explore and focus on specific periods of interest.
+The data slider below the chart shows a longer time range than the selected one. For example, if "Last hour" is selected, the slider can show data from the past 24 hours.
+Zoom into a part of the slider or drag it to change the time range shown in the chart.
