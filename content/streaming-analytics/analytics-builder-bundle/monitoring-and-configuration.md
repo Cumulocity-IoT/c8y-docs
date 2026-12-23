@@ -437,6 +437,10 @@ After you have changed a tenant option using a REST request, the correlator will
 </thead>
 <tbody>
   <tr>
+    <td><code>inventory.smartGroupRefreshSecs</code></td>
+    <td>The time in seconds between the lookups of the devices of a smart group that a model uses as an input source. The default value is 86400 (24 hours). The minimum value is 10. Each lookup runs the query of the smart group, so a shorter time puts more load on the inventory. A change takes effect when the microservice restarts. See also <a href="/streaming-analytics/analytics-builder/#dynamic-hierarchy-changes">Support for dynamic changes to group and asset hierarchy</a>.</td>
+  </tr>
+  <tr>
     <td><code>numWorkerThreads</code></td>
     <td>The number of worker threads. The per-tenant microservice defaults to 1 AB worker per core. For example, the apama-ctrl-2c-8g variant will have 2 worker threads. The multi-tenant microservice defaults to 1 worker thread per tenant.See also <a href="/streaming-analytics/analytics-builder/#configuring-the-concurrency-level">Configuring the concurrency level</a>. Note that the number of worker threads cannot be changed for the microservice with multi-tenant support.</td>
   </tr>
