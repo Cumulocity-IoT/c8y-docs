@@ -8,6 +8,208 @@ skills:
 
 ### Introduction {#loriot-introduction}
 
+{{< product-c8y-iot >}} connects to the Loriot Network Server in two ways:
+
+* **MQTT connector (recommended)** - Loriot Network Server publishes the uplink messages of your LoRa devices to the {{< product-c8y-iot >}} [MQTT Service](/device-integration/mqtt-service/) through its MQTT output. [Data Preparation](/data-preparation/) maps the messages to {{< product-c8y-iot >}} measurements, events, and alarms. See [Connecting Loriot through the MQTT connector](#loriot-mqtt-connector).
+* **Loriot agent (legacy)** - The Loriot agent microservice manages the connection to Loriot Network Server, registers devices on both platforms, and decodes payloads with device protocols. See [Loriot agent (legacy)](#loriot-agent-legacy).
+
+Use the MQTT connector for new integrations. Data Preparation decodes payloads with JavaScript smart functions, while the device protocols of the Loriot agent only decode values at fixed byte positions.
+
+The MQTT connector has the following limitations:
+
+* Downlink messages are not supported. The MQTT output of Loriot Network Server forwards uplink messages only, so you cannot send operations from {{< product-c8y-iot >}} to the devices.
+* Device registration from {{< product-c8y-iot >}} is not supported. You set up each device in Loriot Network Server. {{< product-c8y-iot >}} creates the device automatically when its first uplink message arrives.
+
+### Connecting Loriot through the MQTT connector {#loriot-mqtt-connector}
+
+With the MQTT connector, you set up your LoRa devices and gateways in Loriot Network Server. Loriot Network Server connects to the MQTT Service as an MQTT client and publishes each uplink message as JSON. A Data Preparation rule converts the messages and creates the devices in {{< product-c8y-iot >}} when their first message arrives.
+
+{{< c8y-admon-preview >}}
+Data Preparation is currently in Public Preview. For details, see [Data Preparation](/data-preparation/).
+{{< /c8y-admon-preview >}}
+
+{{< c8y-admon-req >}}
+* Your tenant is subscribed to the MQTT Service, and Data Preparation is enabled. See [Prerequisites](/data-preparation/data-preparation-introduction/#permissions) for the permissions that you need to create and deploy rules.
+* Your LoRa devices and gateways are set up in an application of your Loriot Network Server account.
+{{< /c8y-admon-req >}}
+
+#### To create a user for the MQTT connection {#loriot-mqtt-to-create-a-user}
+
+1. In the Administration application, create a global role with ADMIN permission for the "Mqtt service" permission type.
+2. Create a user, for example "loriot-mqtt", and assign the role to it.
+3. Note your tenant ID. You find it in the right drawer, which opens when you click your user initials.
+
+Loriot Network Server uses this user to authenticate to the MQTT Service. For details, see [Authentication](/device-integration/mqtt-service/#authentication).
+
+#### To configure the MQTT output in Loriot Network Server {#loriot-mqtt-to-configure-the-output}
+
+1. In your Loriot Network Server account, open the application that contains your devices and select **Output** in the sidebar menu.
+2. Click **Add new output**, select **MQTT**, and click **Continue**.
+3. Enter the following settings:
+
+    | Setting | Value |
+    |---|---|
+    | **MQTT Broker host** | Your tenant domain, for example `<MY-TENANT>.cumulocity.com`. |
+    | **MQTT Broker port** | `9883` |
+    | **Client ID** | A unique ID of your choice, for example `loriot-app-1`. Don't change it later, because the external IDs of your devices in {{< product-c8y-iot >}} contain it. |
+    | **MQTT Topic** | `loriot/<cmd>/<DevEUI>`. Loriot Network Server replaces `<cmd>` with the message type and `<DevEUI>` with the EUI of the device. |
+    | **Credentials** | The username in the format `<tenantID>/<username>`, for example `t12345/loriot-mqtt`, and the password of the user. |
+    | **Enable TLS (MQTTs)** | Enabled. You don't need to upload a CA certificate, because {{< product-c8y-iot >}} uses certificates from public certificate authorities. |
+
+4. In the message settings of the output, set **Gateway Messages** to **Location Data** and **Rx Messages** to **Disabled**.
+
+Loriot Network Server now publishes a "gw" (gateway information) message to the topic `loriot/gw/<DevEUI>` for each uplink of a device. The "gw" message contains the uplink data and the list of gateways that received the uplink. The "rx" message contains the same uplink data without the gateway list, so forwarding both creates duplicates.
+
+The following example shows a "gw" message:
+
+```json
+{
+    "cmd"   : "gw",
+    "seqno" : 5,
+    "EUI"   : "0102030405060708",
+    "ts"    : 1690901303830,
+    "fcnt"  : 4,
+    "port"  : 1,
+    "freq"  : 868300000,
+    "toa"   : 1319,
+    "dr"    : "SF12 BW125 4/5",
+    "bat"   : 143,
+    "data"  : "0102AABB",
+    "gws"   : [
+        {
+            "rssi"  : -42,
+            "snr"   : 12,
+            "ts"    : 1690901303830,
+            "time"  : "2023-08-01T14:48:23.830Z",
+            "gweui" : "1020304080706050",
+            "ant"   : 0,
+            "lat"   : 25.281056,
+            "lon"   : 51.608056
+        }
+    ]
+}
+```
+
+#### To create the Data Preparation rule {#loriot-mqtt-to-create-the-rule}
+
+1. Open the Data Preparation application and click **Create rule**.
+2. Select "MQTT" as **Source transport** and enter `loriot/gw/*` as **Topic filter**.
+3. Optionally, click **Start live capture from device** and select a captured message as test data. Then click **Next**.
+4. Enter a name for the rule, for example "Loriot uplink decoder", and click **Create**.
+5. In the rule editor, replace the code with your smart function. See the example below. Alternatively, describe the payload format of your device to the AI assistant.
+6. Click **Run tests** and check that the output contains the expected measurements for the device.
+7. Click **Save and deploy**.
+
+The rule now processes the uplink messages. With the first message of a device, {{< product-c8y-iot >}} creates the device automatically with the name "Auto generated device for c8y_Serial/`<client ID>`:`<DevEUI>`". To find it, open the Device Management application and click **Devices** > **All devices**. For details, see [Device onboarding](/data-preparation/device-onboarding/) and [Getting started](/data-preparation/getting-started-dataprep/).
+
+The following smart function creates a signal strength measurement for each uplink. As an example of device-specific decoding, it also reads a temperature from the first two bytes of the payload. Replace this part with the payload format from the documentation of your device.
+
+```javascript
+export function onMessage(msg, context) {
+  const data = JSON.parse(new TextDecoder("utf-8").decode(msg.payload));
+
+  // Only process gateway information messages with a decrypted payload
+  if (data.cmd !== "gw" || !data.data) {
+    return [];
+  }
+
+  const device = [{ externalId: `${msg.clientID}:${data.EUI}`, type: "c8y_Serial" }];
+  const time = new Date(data.ts);
+  const bytes = Uint8Array.from(data.data.match(/.{2}/g), (b) => parseInt(b, 16));
+  const result = [];
+
+  // Signal strength at the gateway with the best reception (first entry of gws)
+  const best = (data.gws ?? [])[0];
+  if (best) {
+    result.push({
+      cumulocityType: "measurement",
+      payload: {
+        type: "c8y_SignalStrength",
+        time: time,
+        c8y_SignalStrength: {
+          rssi: { value: best.rssi, unit: "dBm" },
+          snr: { value: best.snr, unit: "dB" }
+        }
+      },
+      externalSource: device
+    });
+  }
+
+  // Device-specific decoding. Example: on port 1, bytes 0-1 contain the
+  // temperature in 0.1 °C as a signed 16-bit big-endian integer.
+  if (data.port === 1 && bytes.length >= 2) {
+    const view = new DataView(bytes.buffer);
+    result.push({
+      cumulocityType: "measurement",
+      payload: {
+        type: "c8y_Temperature",
+        time: time,
+        c8y_Temperature: { T: { value: view.getInt16(0, false) / 10, unit: "C" } }
+      },
+      externalSource: device
+    });
+  }
+
+  return result;
+}
+```
+
+For the example message above, the function creates a `c8y_SignalStrength` measurement and a `c8y_Temperature` measurement of 25.8 °C for the device with the external ID `loriot-app-1:0102030405060708`.
+
+{{< c8y-admon-important >}}
+Every external ID must contain `msg.clientID`, as in the example. With basic authentication, the MQTT Service does not check which user connects with which client ID. Only give the credentials of the MQTT user to Loriot Network Server. For details, see [External IDs must contain the client ID](/data-preparation/smart-functions/#external-ids).
+{{< /c8y-admon-important >}}
+
+#### Monitoring the LoRa network {#loriot-mqtt-monitoring-the-lora-network}
+
+Each "gw" message lists the gateways that received the uplink in `gws`, with the EUI, the signal quality, and the location of each gateway. Use this data to represent your gateways as devices in {{< product-c8y-iot >}} and to troubleshoot the LoRa network, for example to find a gateway that no longer forwards uplinks or that receives devices with a weak signal.
+
+Add the following code to the smart function before the `return result;` statement. It creates a measurement on a separate device for each gateway and updates the position of the gateway.
+
+```javascript
+  for (const gw of data.gws ?? []) {
+    const gateway = [{ externalId: `${msg.clientID}:gw:${gw.gweui}`, type: "c8y_Serial" }];
+
+    result.push({
+      cumulocityType: "measurement",
+      payload: {
+        type: "c8y_SignalStrength",
+        time: new Date(gw.ts),
+        c8y_SignalStrength: {
+          rssi: { value: gw.rssi, unit: "dBm" },
+          snr: { value: gw.snr, unit: "dB" }
+        }
+      },
+      externalSource: gateway
+    });
+
+    if (gw.lat !== undefined && gw.lon !== undefined) {
+      result.push({
+        cumulocityType: "managedObject",
+        payload: { c8y_Position: { lat: gw.lat, lng: gw.lon } },
+        externalSource: gateway
+      });
+    }
+  }
+```
+
+A gateway that is offline or has connection issues forwards no uplinks, so its device in {{< product-c8y-iot >}} receives no more measurements. To get an unavailability alarm in this case, set a required interval for the gateway device. For details, see [To monitor the connection of a particular device](/device-management-application/monitoring-and-controlling-devices/#to-monitor-the-connection-of-a-particular-device).
+
+### Loriot agent (legacy) {#loriot-agent-legacy}
+
+{{< c8y-admon-info >}}
+The Loriot agent is the legacy way to connect Loriot Network Server. For new integrations, use the [MQTT connector](#loriot-mqtt-connector).
+{{< /c8y-admon-info >}}
+
+The rest of this page applies to the Loriot agent only. It does not apply to the MQTT connector. The sections cover the following topics:
+
+* Registering devices, either [via uplink message](#device-registration-via-uplink-message) or [via the {{< product-c8y-iot >}} platform](#device-registration-via-the-platform).
+* [Assigning ADMIN permission for Loriot](#assigning-the-loriot-admin-role-permission) to the user that Loriot Network Server connects with.
+* [Creating device protocols](#loriot-creating-device-protocols) to decode the payload, and [assigning a device protocol](#assigning-the-loriot-lora-device-protocol) to a device.
+* [Sending operations](#loriot-sending-operations) to devices as downlink messages.
+* [Uplink message processing](#loriot-uplink-message-processing), which lists the data that the Loriot agent creates for each uplink message.
+* [Troubleshooting](#loriot-troubleshooting) the Loriot agent.
+
 {{< product-c8y-iot >}} can interface with the Loriot Network Server through the Loriot agent microservice. You can:
 
 * Register the device in two ways:
@@ -28,6 +230,10 @@ Your subscription must include this feature to be able to use it. If you do not 
 {{< /c8y-admon-info >}}
 
 ### Device registration via uplink message {#device-registration-via-uplink-message}
+
+{{< c8y-admon-info >}}
+Device registration via uplink message applies to the [Loriot agent](#loriot-agent-legacy) only. With the MQTT connector, you set up the devices in Loriot Network Server, and {{< product-c8y-iot >}} creates them automatically when their first uplink message arrives. See [Connecting Loriot through the MQTT connector](#loriot-mqtt-connector).
+{{< /c8y-admon-info >}}
 
 Before using LoRa devices with {{< product-c8y-iot >}}, you must configure the {{< product-c8y-iot >}} Loriot agent endpoint details in Loriot Network Server.
 
@@ -105,6 +311,10 @@ In order to be able to send downlink operations, the devices registered via upli
 
 
 ### Device registration via the {{< product-c8y-iot >}} platform {#device-registration-via-the-platform}
+
+{{< c8y-admon-info >}}
+Device registration via the {{< product-c8y-iot >}} platform applies to the [Loriot agent](#loriot-agent-legacy) only. With the MQTT connector, you set up the devices in Loriot Network Server, and {{< product-c8y-iot >}} creates them automatically when their first uplink message arrives. See [Connecting Loriot through the MQTT connector](#loriot-mqtt-connector).
+{{< /c8y-admon-info >}}
 
 #### Creating a Loriot LNS connection in {{< product-c8y-iot >}} {#creating-a-loriot-lns-connection-in-cumulocity}
 
@@ -192,6 +402,10 @@ In order to migrate the device from one LNS connection to another, the device mu
 
 ### Assigning ADMIN permission for Loriot {#assigning-the-loriot-admin-role-permission}
 
+{{< c8y-admon-info >}}
+The ADMIN permission for Loriot applies to the [Loriot agent](#loriot-agent-legacy) only. With the MQTT connector, the user that Loriot Network Server connects with needs ADMIN permission for the "Mqtt service" permission type, see [To create a user for the MQTT connection](#loriot-mqtt-to-create-a-user).
+{{< /c8y-admon-info >}}
+
 In the {{< product-c8y-iot >}} platform, assign the Loriot admin role permission to the user configured in the Loriot Network Server.
 
 In the Administration application, click **Roles** in the navigator and select the **ADMIN** checkbox for "Loriot".
@@ -200,6 +414,10 @@ In the Administration application, click **Roles** in the navigator and select t
 }
 
 ### Creating device protocols {#loriot-creating-device-protocols}
+
+{{< c8y-admon-info >}}
+Device protocols apply to the [Loriot agent](#loriot-agent-legacy) only. With the MQTT connector, a Data Preparation rule decodes the payload, see [To create the Data Preparation rule](#loriot-mqtt-to-create-the-rule).
+{{< /c8y-admon-info >}}
 
 To process data from LoRa devices, {{< product-c8y-iot >}} needs to understand the payload format of the devices. Mapping payload data to {{< product-c8y-iot >}} data can be done by creating a LoRa device protocol.
 
@@ -346,6 +564,10 @@ The Loriot agent also supports the decoding functionality by plugging in the cus
 
 ### Assigning the Loriot LoRa device protocol {#assigning-the-loriot-lora-device-protocol}
 
+{{< c8y-admon-info >}}
+Device protocols apply to the [Loriot agent](#loriot-agent-legacy) only. With the MQTT connector, a Data Preparation rule decodes the payload, see [To create the Data Preparation rule](#loriot-mqtt-to-create-the-rule).
+{{< /c8y-admon-info >}}
+
 Once the Loriot LoRa device is available in the {{< product-c8y-iot >}} platform, you must assign a device protocol from the **LPWAN** tab.
 
 ![Assign device protocol](/images/device-protocols/lora-loriot/loriot-device-protocol-assignment.png)
@@ -353,6 +575,10 @@ Once the Loriot LoRa device is available in the {{< product-c8y-iot >}} platform
 Select the respective protocol from the dropdown list and click **Apply**. If successfully applied, the message "Device protocol set" will show up.
 
 ### Sending operations {#loriot-sending-operations}
+
+{{< c8y-admon-info >}}
+Sending operations applies to the [Loriot agent](#loriot-agent-legacy) only. The MQTT connector does not support downlink messages.
+{{< /c8y-admon-info >}}
 
 If the device supports sending hexadecimal commands, you can send them using shell operations. Note that these commands are not serial monitor commands.
 
@@ -374,6 +600,10 @@ The status of the operation is set to SUCCESSFUL when the operation has successf
 
 ### Uplink message processing {#loriot-uplink-message-processing}
 
+{{< c8y-admon-info >}}
+This section describes the data that the [Loriot agent](#loriot-agent-legacy) creates. With the MQTT connector, your Data Preparation rule defines which measurements, events, and alarms {{< product-c8y-iot >}} creates, see [To create the Data Preparation rule](#loriot-mqtt-to-create-the-rule).
+{{< /c8y-admon-info >}}
+
 On receiving an uplink message, the {{< product-c8y-iot >}} platform creates the following measurements and events, and updates the corresponding device managed object.
 
 - **Unprocessed data** - An event of type <code>c8y_LoriotUplinkRequest</code> is created with the unprocessed data.
@@ -382,6 +612,10 @@ On receiving an uplink message, the {{< product-c8y-iot >}} platform creates the
 - **Signal strength** - A measurement is created with RSSI and SNR values of the device signal strength.
 
 ### Troubleshooting {#loriot-troubleshooting}
+
+{{< c8y-admon-info >}}
+This section applies to the [Loriot agent](#loriot-agent-legacy) only. To troubleshoot a Data Preparation rule of the MQTT connector, see [Logs and diagnostics](/data-preparation/logs-and-diagnostics/).
+{{< /c8y-admon-info >}}
 
 #### Device registration {#loriot-troubleshooting-device-registration}
 
