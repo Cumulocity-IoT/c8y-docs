@@ -53,10 +53,15 @@ Loriot Network Server uses this user to authenticate to the MQTT Service. For de
     | **MQTT Broker port** | `9883` |
     | **Client ID** | A unique ID of your choice, for example `loriot-app-1`. Don't change it later, because the external IDs of your devices in {{< product-c8y-iot >}} contain it. |
     | **MQTT Topic** | `loriot/<cmd>/<DevEUI>`. Loriot Network Server replaces `<cmd>` with the message type and `<DevEUI>` with the EUI of the device. |
+
+4. Click **Advanced settings** and enter the following settings:
+
+    | Setting | Value |
+    |---|---|
     | **Credentials** | The username in the format `<tenantID>/<username>`, for example `t12345/loriot-mqtt`, and the password of the user. |
     | **Enable TLS (MQTTs)** | Enabled. You don't need to upload a CA certificate, because {{< product-c8y-iot >}} uses certificates from public certificate authorities. |
 
-4. In the message settings of the output, set **Gateway Messages** to **Location Data** and **Rx Messages** to **Disabled**.
+5. In the message settings of the output, set **Gateway Messages** to **Location Data** and **Rx Messages** to **Disabled**.
 
 Loriot Network Server now publishes a "gw" (gateway information) message to the topic `loriot/gw/<DevEUI>` for each uplink of a device. The "gw" message contains the uplink data and the list of gateways that received the uplink. The "rx" message contains the same uplink data without the gateway list, so forwarding both creates duplicates.
 
