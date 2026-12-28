@@ -47,6 +47,9 @@ The quotas below are listed separately for the Standard Dedicated Environment (S
 | [Array size within document](/concepts/domain-model/#fragments)      | Soft |      1000 |      1000 |
 | [Children of an inventory object](/concepts/domain-model/#fragments) | Soft |      1000 |      1000 |
 | Property size                                                        | Soft |     32 KB |     32 KB |
+| Integer value                                                        | Hard |    64-bit |    64-bit |
+
+Integer values are stored as signed 64-bit integers, from -9223372036854775808 to 9223372036854775807. Requests that store an integer outside this range in a measurement, event, alarm, or managed object are rejected with the HTTP status code 422. If you need larger integers, for example unsigned 64-bit counters, store them as strings in an event, alarm, or managed object. Measurement series only accept numeric values.
 
 
 ### REST API
@@ -55,8 +58,11 @@ The quotas below are listed separately for the Standard Dedicated Environment (S
 | ------------------------ | ---- | --------: | --------: |
 | API request duration     | Hard | 5 minutes | 5 minutes |
 | Database query execution | Hard | 2 minutes | 2 minutes |
+| Page size                | Hard |      2000 |      2000 |
 
 The database query execution timeout applies to every individual database query triggered by an API request. This limit is independent of the API request duration timeout.
+
+If a request specifies a larger `pageSize`, no error is returned. The page size is reduced to 2000 instead. For details, see [REST implementation > REST usage > Query result paging](https://{{< domain-c8y >}}/api/core/#section/REST-implementation/REST-usage) in the {{< openapi >}}.
 
 ### Realtime APIs
 
