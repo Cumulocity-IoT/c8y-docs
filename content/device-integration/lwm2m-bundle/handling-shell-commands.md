@@ -123,13 +123,14 @@ In the next table you will see all available commands and a brief description of
 <tr>
 <td align="left">write /&lt;objectID&gt;/&lt;instanceID&gt;/&lt;resourceID&gt; &lt;value&gt;</td>
 <td align="center">1.0, 1.1</td>
-<td align="left">Writes value to a resource on the device.</td>
+<td align="left">Writes value to a resource on the device. For a resource of type Time, see <a href="#writing-time-values">Writing time values</a>.</td>
 </tr>
 <tr>
 <td align="left">cwrite /&lt;objectID&gt;/&lt;instanceID&gt;/&lt;resourceID&gt; &lt;value&gt; [/&lt;objectID&gt;/&lt;instanceID&gt;/&lt;resourceID&gt; &lt;value&gt;]</td>
 <td align="center">1.1</td>
 <td align="left">Composite writes facilitate the transmission of one or more values to LWM2M resources or resource instances on the device. The data will be written to the specified resource paths within a single request, adhering to the specified order.<br><br>
-Writing multiple resource instance values directly to the corresponding resource ID is not permitted; each resource instance ID must be defined with its respective value. When writing multiple resource instance values, the resource instances will be transmitted exactly as defined in the operation, without aggregation or sorting by the resource instance ID.</td>
+Writing multiple resource instance values directly to the corresponding resource ID is not permitted; each resource instance ID must be defined with its respective value. When writing multiple resource instance values, the resource instances will be transmitted exactly as defined in the operation, without aggregation or sorting by the resource instance ID.<br><br>
+For a resource of type Time, see <a href="#writing-time-values">Writing time values</a>.</td>
 </tr>
 <tr>
 <td align="left">writep /&lt;objectID&gt;/&lt;instanceID&gt;/&lt;resourceID&gt; &lt;value&gt;</td>
@@ -216,6 +217,25 @@ The CoAP response data is populated into the operation response. Note that {{< p
 {{< c8y-admon-info >}}
 A shell command can also be used to send multiple operations to a LWM2M device at once. To do that, simply enter all instructions with a line break between them. Make sure that the shell command does not carry any leading or trailing white spaces. The LWM2M agent then uses the line break to split a multi-line operation into separate LWM2M shell operations.
 {{< /c8y-admon-info >}}
+
+## Writing time values {#writing-time-values}
+
+The `write` and `cwrite` commands accept the following values for a resource of type Time:
+
+- **ISO 8601 timestamp with a time zone:** For example, `write /3/0/13 2026-10-21T11:12:01.000+02:00`. This is the format of the `timestamp` field that the `read` command returns.
+- **Number:** The time since January 1, 1970, 00:00:00 UTC. By default, the agent determines the unit from the size of the number. Numbers from 100000000000 on are milliseconds, smaller numbers are seconds. For negative numbers, the size without the sign counts. For example, `write /3/0/13 1792573921` and `write /3/0/13 1792573921000` write the same time.
+
+By default, you can therefore write back both the `time` value and the `timestamp` value that the `read` command returns.
+
+To set the unit of a number yourself, add one of the following words after the value:
+
+- `SECONDS`: The number is in seconds. For example, `write /3/0/13 1792573921 SECONDS`. Use this word for seconds values from 100000000000 on, such as `253402300799` for December 31, 9999. Without it, the agent reads them as milliseconds.
+- `MILLISECONDS`: The number is in milliseconds. For example, `write /3/0/13 5000 MILLISECONDS`.
+- `MAGNITUDE`: The agent determines the unit from the size of the number. This is the default.
+
+In a `cwrite` command, each value of type Time can have its own unit. For example, `cwrite /3/0/13 1792573921 SECONDS /1/0/1 300`. When you write a list of values with `write`, add the unit after the list. It applies to all values in the list.
+
+The unit does not change how an ISO 8601 timestamp is read.
 
 ## Shell command lifecycle {#shell-command-lifecycle}
 The handling of LWM2M shell commands follows the following lifecycle:
