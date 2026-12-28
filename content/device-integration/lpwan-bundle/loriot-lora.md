@@ -54,7 +54,7 @@ Loriot Network Server uses this user to authenticate to the MQTT Service. For de
     | **Client ID** | A unique ID of your choice, for example `loriot-app-1`. Don't change it later, because the external IDs of your devices in {{< product-c8y-iot >}} contain it. |
     | **MQTT Topic** | `loriot/<cmd>/<DevEUI>`. Loriot Network Server replaces `<cmd>` with the message type and `<DevEUI>` with the EUI of the device. |
 
-4. Click **Advanced settings** and enter the following settings:
+4. Click **Advanced** and enter the following settings:
 
     | Setting | Value |
     |---|---|
