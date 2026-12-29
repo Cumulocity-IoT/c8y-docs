@@ -231,11 +231,12 @@ To set the unit of a number yourself, add one of the following words after the v
 
 - `SECONDS`: The number is in seconds. For example, `write /3/0/13 1792573921 SECONDS`. Use this word for seconds values from 100000000000 on, such as `253402300799` for December 31, 9999. Without it, the agent reads them as milliseconds.
 - `MILLISECONDS`: The number is in milliseconds. For example, `write /3/0/13 5000 MILLISECONDS`.
-- `MAGNITUDE`: The agent determines the unit from the size of the number. This is the default.
 
 In a `cwrite` command, each value of type Time can have its own unit. For example, `cwrite /3/0/13 1792573921 SECONDS /1/0/1 300`. When you write a list of values with `write`, add the unit after the list. It applies to all values in the list.
 
 The unit does not change how an ISO 8601 timestamp is read.
+
+If you write a number without a unit, the operation result shows the unit that the agent used and the resulting date. For example: `CHANGED(204). No unit given: 1792573921 was read as SECONDS (2026-10-21T09:12:01Z)`.
 
 ## Shell command lifecycle {#shell-command-lifecycle}
 The handling of LWM2M shell commands follows the following lifecycle:
