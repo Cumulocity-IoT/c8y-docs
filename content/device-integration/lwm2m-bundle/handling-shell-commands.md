@@ -223,13 +223,13 @@ A shell command can also be used to send multiple operations to a LWM2M device a
 The `write` and `cwrite` commands accept the following values for a resource of type Time:
 
 - **ISO 8601 timestamp with a time zone:** For example, `write /3/0/13 2026-10-21T11:12:01.000+02:00`. This is the format of the `timestamp` field that the `read` command returns.
-- **Number:** The time since January 1, 1970, 00:00:00 UTC. By default, the agent determines the unit from the size of the number. Numbers from 100000000000 on are milliseconds, smaller numbers are seconds. For negative numbers, the size without the sign counts. For example, `write /3/0/13 1792573921` and `write /3/0/13 1792573921000` write the same time.
+- **Number:** The time since January 1, 1970, 00:00:00 UTC. By default, the agent determines the unit from the size of the number. Numbers from 253402300800 on are milliseconds, smaller numbers are seconds. Seconds therefore work for all dates up to December 31, 9999, and milliseconds for all dates from January 12, 1978. For negative numbers, the size without the sign counts. For example, `write /3/0/13 1792573921` and `write /3/0/13 1792573921000` write the same time.
 
-By default, you can therefore write back both the `time` value and the `timestamp` value that the `read` command returns.
+By default, you can write back both the `time` value and the `timestamp` value that the `read` command returns. For a `time` value before January 12, 1978, add `MILLISECONDS`, or write the `timestamp` value instead.
 
 To set the unit of a number yourself, add one of the following words after the value:
 
-- `SECONDS`: The number is in seconds. For example, `write /3/0/13 1792573921 SECONDS`. Use this word for seconds values from 100000000000 on, such as `253402300799` for December 31, 9999. Without it, the agent reads them as milliseconds.
+- `SECONDS`: The number is in seconds. For example, `write /3/0/13 1792573921 SECONDS`.
 - `MILLISECONDS`: The number is in milliseconds. For example, `write /3/0/13 5000 MILLISECONDS`.
 
 In a `cwrite` command, each value of type Time can have its own unit. For example, `cwrite /3/0/13 1792573921 SECONDS /1/0/1 300`. When you write a list of values with `write`, add the unit after the list. It applies to all values in the list.
