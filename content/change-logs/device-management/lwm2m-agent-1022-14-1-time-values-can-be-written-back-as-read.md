@@ -1,6 +1,6 @@
 ---
 date: ''
-title: Time values read from LWM2M devices can be written back unchanged
+title: LWM2M Time resources are written in the same unit as they are read
 product_area: Device management & connectivity
 change_type:
   - value: change-VSkj2iV9m
