@@ -8,6 +8,209 @@ skills:
 
 ### Introduction {#actility-introduction}
 
+{{< product-c8y-iot >}} connects to Actility ThingPark in two ways:
+
+* **MQTT connector (recommended)** - ThingPark publishes the uplink messages of your LoRa devices to the {{< product-c8y-iot >}} [MQTT Service](/device-integration/mqtt-service/) through a ThingPark MQTT connection. [Data Preparation](/data-preparation/) maps the messages to {{< product-c8y-iot >}} measurements, events, and alarms. See [Connecting ThingPark through the MQTT connector](#actility-mqtt-connector).
+* **Actility agent (legacy)** - The Actility agent microservice manages the connection to ThingPark, registers devices on both platforms, and decodes payloads with device protocols. See [Actility agent (legacy)](#actility-agent-legacy).
+
+Use the MQTT connector for new integrations. Data Preparation decodes payloads with JavaScript smart functions, while the device protocols of the Actility agent only decode values at fixed byte positions.
+
+The MQTT connector has the following limitations:
+
+* Downlink messages are not supported. {{< product-c8y-iot >}} does not send operations to the devices through the MQTT connection.
+* Device registration and deprovisioning from {{< product-c8y-iot >}} are not supported. You set up each device in ThingPark. {{< product-c8y-iot >}} creates the device automatically when its first uplink message arrives.
+
+### Connecting ThingPark through the MQTT connector {#actility-mqtt-connector}
+
+With the MQTT connector, you set up your LoRa devices and gateways in ThingPark. A ThingPark MQTT connection connects to the MQTT Service as an MQTT client and publishes each uplink message of the associated devices as JSON. A Data Preparation rule converts the messages and creates the devices in {{< product-c8y-iot >}} when their first message arrives.
+
+{{< c8y-admon-preview >}}
+Data Preparation is currently in Public Preview. For details, see [Data Preparation](/data-preparation/).
+{{< /c8y-admon-preview >}}
+
+{{< c8y-admon-req >}}
+* Your tenant is subscribed to the MQTT Service, and Data Preparation is enabled. See [Prerequisites](/data-preparation/data-preparation-introduction/#permissions) for the permissions that you need to create and deploy rules.
+* Your LoRa devices are set up in your ThingPark account, and gateways that cover the devices are connected to ThingPark.
+{{< /c8y-admon-req >}}
+
+#### To create a user for the MQTT connection {#actility-mqtt-to-create-a-user}
+
+1. In the Administration application, create a global role with ADMIN permission for the "Mqtt service" permission type.
+2. Create a user, for example "thingpark-mqtt", and assign the role to it.
+3. Note your tenant ID. You find it in the right drawer, which opens when you click your user initials.
+
+ThingPark uses this user to authenticate to the MQTT Service. For details, see [Authentication](/device-integration/mqtt-service/#authentication).
+
+#### To create the MQTT connection in ThingPark {#actility-mqtt-to-create-the-connection}
+
+1. In ThingPark, select **Connections** and click **Add connection**.
+2. Select **ThingPark X IoT Flow (TPX)**, then select **MQTT**.
+3. Enter a name for the connection, for example "Cumulocity MQTT Service", and the following settings:
+
+    | Setting | Value |
+    |---|---|
+    | **Hostname** | Your tenant domain with the port of the MQTT Service, for example `<MY-TENANT>.cumulocity.com:9883`. |
+    | **Protocol** | SSL |
+    | **MQTT username** | The username in the format `<tenantID>/<username>`, for example `t12345/thingpark-mqtt`. |
+    | **MQTT password** | The password of the user. |
+    | **CA certificate** | Leave empty. {{< product-c8y-iot >}} uses certificates from public certificate authorities. |
+    | **Uplink topic** | `mqtt/things/{DevEUI}/uplink` (default). ThingPark replaces `{DevEUI}` with the EUI of the device. |
+    | **Downlink topic** | `mqtt/things/{DevEUI}/downlink` (default) |
+
+4. Click **Create**.
+5. In the **Advanced Settings** of the connection, enter a **Client ID** of your choice, for example `thingpark-mqtt`. Don't change it later, because the external IDs of your devices in {{< product-c8y-iot >}} contain it.
+6. Under **Devices**, open each device and associate it with the new connection.
+
+ThingPark now publishes a `DevEUI_uplink` message to the topic `mqtt/things/<DevEUI>/uplink` for each uplink of an associated device. The message contains the payload of the device as `payload_hex` and metadata such as the port, the timestamp, and the signal quality.
+
+The following example shows a shortened `DevEUI_uplink` message:
+
+```json
+{
+    "DevEUI_uplink": {
+        "Time": "2024-12-17T09:16:55.911+00:00",
+        "DevEUI": "0018B20000000BEE",
+        "FPort": 1,
+        "FCntUp": 368,
+        "payload_hex": "0102aabb",
+        "LrrRSSI": -84.0,
+        "LrrSNR": 9.75,
+        "SpFact": 7,
+        "Lrrid": "10001273",
+        "LrrLAT": 47.934113,
+        "LrrLON": 1.196017,
+        "Lrrs": {
+            "Lrr": [
+                { "Lrrid": "10001273", "Chain": 0, "LrrRSSI": -84.0, "LrrSNR": 9.75, "LrrESP": -84.437256 }
+            ]
+        },
+        "DevLrrCnt": 1,
+        "CustomerID": "100002164"
+    }
+}
+```
+
+#### To create the Data Preparation rule {#actility-mqtt-to-create-the-rule}
+
+1. Open the Data Preparation application and click **Create rule**.
+2. Select "MQTT" as **Source transport** and enter `mqtt/things/*/uplink` as **Topic filter**.
+3. Optionally, click **Start live capture from device** and select a captured message as test data. Then click **Next**.
+4. Enter a name for the rule, for example "ThingPark uplink decoder", and click **Create**.
+5. In the rule editor, replace the code with your smart function. See the example below. Alternatively, describe the payload format of your device to the AI assistant.
+6. Click **Run tests** and check that the output contains the expected measurements for the device.
+7. Click **Save and deploy**.
+
+The rule now processes the uplink messages. With the first message of a device, {{< product-c8y-iot >}} creates the device automatically with the name "Auto generated device for c8y_Serial/`<client ID>`:`<DevEUI>`". To find it, open the Device Management application and click **Devices** > **All devices**. For details, see [Device onboarding](/data-preparation/device-onboarding/) and [Getting started](/data-preparation/getting-started-dataprep/).
+
+The following smart function creates a signal strength measurement for each uplink. As an example of device-specific decoding, it also reads a temperature from the first two bytes of the payload. Replace this part with the payload format from the documentation of your device.
+
+```javascript
+export function onMessage(msg, context) {
+  const data = JSON.parse(new TextDecoder("utf-8").decode(msg.payload));
+  const uplink = data.DevEUI_uplink;
+
+  // ThingPark also publishes other message types to the uplink topic.
+  // Only process uplink messages with a payload.
+  if (!uplink || !uplink.payload_hex) {
+    return [];
+  }
+
+  const device = [{ externalId: `${msg.clientID}:${uplink.DevEUI}`, type: "c8y_Serial" }];
+  const time = new Date(uplink.Time);
+  const bytes = Uint8Array.from(uplink.payload_hex.match(/.{2}/g), (b) => parseInt(b, 16));
+  const result = [];
+
+  // Signal strength at the gateway with the best reception
+  result.push({
+    cumulocityType: "measurement",
+    payload: {
+      type: "c8y_SignalStrength",
+      time: time,
+      c8y_SignalStrength: {
+        rssi: { value: uplink.LrrRSSI, unit: "dBm" },
+        snr: { value: uplink.LrrSNR, unit: "dB" }
+      }
+    },
+    externalSource: device
+  });
+
+  // Device-specific decoding. Example: on port 1, bytes 0-1 contain the
+  // temperature in 0.1 °C as a signed 16-bit big-endian integer.
+  if (uplink.FPort === 1 && bytes.length >= 2) {
+    const view = new DataView(bytes.buffer);
+    result.push({
+      cumulocityType: "measurement",
+      payload: {
+        type: "c8y_Temperature",
+        time: time,
+        c8y_Temperature: { T: { value: view.getInt16(0, false) / 10, unit: "C" } }
+      },
+      externalSource: device
+    });
+  }
+
+  return result;
+}
+```
+
+For the example message above, the function creates a `c8y_SignalStrength` measurement and a `c8y_Temperature` measurement of 25.8 °C for the device with the external ID `thingpark-mqtt:0018B20000000BEE`.
+
+For a complete example with a water meter, see [Connecting smart meters using LoRaWAN](https://community.cumulocity.com/t/connecting-smart-meters-using-lorawan/15343) in the Tech Community.
+
+{{< c8y-admon-important >}}
+Every external ID must contain `msg.clientID`, as in the example. With basic authentication, the MQTT Service does not check which user connects with which client ID. Only give the credentials of the MQTT user to ThingPark. For details, see [External IDs must contain the client ID](/data-preparation/smart-functions/#external-ids).
+{{< /c8y-admon-important >}}
+
+#### Monitoring the LoRa network {#actility-mqtt-monitoring-the-lora-network}
+
+Each `DevEUI_uplink` message lists the gateways that received the uplink in `Lrrs.Lrr`, with the ID and the signal quality of each gateway. `Lrrid`, `LrrLAT`, and `LrrLON` contain the ID and the location of the gateway with the best reception. Use this data to represent your gateways as devices in {{< product-c8y-iot >}} and to troubleshoot the LoRa network, for example to find a gateway that no longer forwards uplinks or that receives devices with a weak signal.
+
+Add the following code to the smart function before the `return result;` statement. It creates a measurement on a separate device for each gateway and updates the position of the gateway with the best reception.
+
+```javascript
+  for (const lrr of uplink.Lrrs?.Lrr ?? []) {
+    result.push({
+      cumulocityType: "measurement",
+      payload: {
+        type: "c8y_SignalStrength",
+        time: time,
+        c8y_SignalStrength: {
+          rssi: { value: lrr.LrrRSSI, unit: "dBm" },
+          snr: { value: lrr.LrrSNR, unit: "dB" }
+        }
+      },
+      externalSource: [{ externalId: `${msg.clientID}:gw:${lrr.Lrrid}`, type: "c8y_Serial" }]
+    });
+  }
+
+  if (uplink.Lrrid && uplink.LrrLAT !== undefined && uplink.LrrLON !== undefined) {
+    result.push({
+      cumulocityType: "managedObject",
+      payload: { c8y_Position: { lat: uplink.LrrLAT, lng: uplink.LrrLON } },
+      externalSource: [{ externalId: `${msg.clientID}:gw:${uplink.Lrrid}`, type: "c8y_Serial" }]
+    });
+  }
+```
+
+A gateway that is offline or has connection issues forwards no uplinks, so its device in {{< product-c8y-iot >}} receives no more measurements. To get an unavailability alarm in this case, set a required interval for the gateway device. For details, see [To monitor the connection of a particular device](/device-management-application/monitoring-and-controlling-devices/#to-monitor-the-connection-of-a-particular-device).
+
+ThingPark can also send the alarms of its base stations through the connection as `BS_alarm` messages. For the configuration and the message format, see [Alarm message](https://docs.thingpark.com/thingpark-x/latest/Message/alarm-message) in the ThingPark documentation.
+
+### Actility agent (legacy) {#actility-agent-legacy}
+
+{{< c8y-admon-info >}}
+The Actility agent is the legacy way to connect ThingPark. For new integrations, use the [MQTT connector](#actility-mqtt-connector).
+{{< /c8y-admon-info >}}
+
+The rest of this page applies to the Actility agent only. It does not apply to the MQTT connector. The sections cover the following topics:
+
+* [Configuring multiple ThingPark account connections](#configuring-multiple-thingpark-account-connections) in the Administration application.
+* [Creating device protocols](#actility-creating-device-protocols) to decode the payload.
+* [Registering](#registering-actility-lora-devices) and [deprovisioning](#deprovisioning-lora-devices) LoRa devices from {{< product-c8y-iot >}}.
+* [Sending operations](#actility-sending-operations) to devices as downlink messages.
+* [ThingPark API availability monitoring](#thingpark-api-availability-monitoring) and [uplink message processing](#actility-uplink-message-processing) by the Actility agent.
+* [Troubleshooting](#actility-troubleshooting) the Actility agent.
+
 {{< product-c8y-iot >}} can interface with LoRa devices through Actility's ThingPark Wireless, Enterprise or Community edition. You can:
 
 * Provision and deprovision LoRa devices easily using the {{< product-c8y-iot >}} Device Management application. No interaction in the ThingPark user interface is required.
@@ -25,6 +228,10 @@ Your subscription must include this feature. If you do not see the functionality
 {{< /c8y-admon-info >}}
 
 ### Configuring multiple ThingPark account connections {#configuring-multiple-thingpark-account-connections}
+
+{{< c8y-admon-info >}}
+ThingPark account connections apply to the [Actility agent](#actility-agent-legacy) only. With the MQTT connector, you create an MQTT connection in ThingPark instead, see [To create the MQTT connection in ThingPark](#actility-mqtt-to-create-the-connection).
+{{< /c8y-admon-info >}}
 
 Before using LoRa devices with {{< product-c8y-iot >}}, you must configure your ThingPark account details in the Administration application.
 
@@ -94,6 +301,10 @@ If there are devices associated with the connection, an error message will appea
 ![Delete connection](/images/device-protocols/lora-actility/lora-admin-settings-delete.png)
 
 ### Creating device protocols {#actility-creating-device-protocols}
+
+{{< c8y-admon-info >}}
+Device protocols apply to the [Actility agent](#actility-agent-legacy) only. With the MQTT connector, a Data Preparation rule decodes the payload, see [To create the Data Preparation rule](#actility-mqtt-to-create-the-rule).
+{{< /c8y-admon-info >}}
 
 To process data from LoRa devices, {{< product-c8y-iot >}} needs to understand the payload format of the devices. Mapping a payload data to {{< product-c8y-iot >}} data can be done by creating a LoRa device protocol.
 
@@ -244,6 +455,10 @@ The Actility agent also supports the decoding/encoding functionality by plugging
 
 ### Registering Actility LoRa devices {#registering-actility-lora-devices}
 
+{{< c8y-admon-info >}}
+Device registration in {{< product-c8y-iot >}} applies to the [Actility agent](#actility-agent-legacy) only. With the MQTT connector, you set up the devices in ThingPark, and {{< product-c8y-iot >}} creates them automatically when their first uplink message arrives. See [Connecting ThingPark through the MQTT connector](#actility-mqtt-connector).
+{{< /c8y-admon-info >}}
+
 To register a LoRa device in {{< product-c8y-iot >}} navigate to **Devices** > **Registration** in the Device Management application. Click **Register device** at the top right, and select **Single device registration** > **Actility LoRa** from the dropdown.
 
 ![Register devices](/images/device-protocols/lora-actility/lora-selection.png)
@@ -309,6 +524,10 @@ It is recommended to delete and re-register these devices using LoRa device regi
 
 ### Deprovisioning LoRa devices {#deprovisioning-lora-devices}
 
+{{< c8y-admon-info >}}
+Deprovisioning from {{< product-c8y-iot >}} applies to the [Actility agent](#actility-agent-legacy) only. With the MQTT connector, you manage the devices in ThingPark.
+{{< /c8y-admon-info >}}
+
 You can deprovision a LoRa device in the ThingPark platform. This means that the device is no longer connected to the network. Its history data is still available in {{< product-c8y-iot >}}, but the device is deleted in ThingPark.
 
 To deprovision a device, navigate to the respective device in the Device Management application under **All devices**. Click **More** in the top right and select **Deprovision device**.
@@ -320,6 +539,10 @@ After confirming the deprovisioning, the device will be deprovisioned in ThingPa
 To provision the device again, the device must be deleted and re-registered using LoRa device registration.
 
 ### Sending operations {#actility-sending-operations}
+
+{{< c8y-admon-info >}}
+Sending operations applies to the [Actility agent](#actility-agent-legacy) only. The MQTT connector does not support downlink messages.
+{{< /c8y-admon-info >}}
 
 If a LoRa device supports receiving hexadecimal commands, you can send them using shell operations. Note that these commands are not serial monitor commands.
 
@@ -341,11 +564,19 @@ The status of the operation is set to SUCCESSFUL when the operation has successf
 
 ### ThingPark API availability monitoring {#thingpark-api-availability-monitoring}
 
+{{< c8y-admon-info >}}
+ThingPark API availability monitoring applies to the [Actility agent](#actility-agent-legacy) only. The MQTT connector does not use the ThingPark API.
+{{< /c8y-admon-info >}}
+
 The ThingPark API is monitored, and if it is not reachable, an alarm is created to notify all subscribed tenants using this feature. The alarm is cleared right after the ThingPark API is reachable again.
 
 <img src="/images/device-protocols/lora-actility/lora-thingpark-api-monitor-alarm.png" alt="ThingPark API monitoring alarm" style="max-width: 100%">
 
 ### Uplink message processing {#actility-uplink-message-processing}
+
+{{< c8y-admon-info >}}
+This section describes the data that the [Actility agent](#actility-agent-legacy) creates. With the MQTT connector, your Data Preparation rule defines which measurements, events, and alarms {{< product-c8y-iot >}} creates, see [To create the Data Preparation rule](#actility-mqtt-to-create-the-rule).
+{{< /c8y-admon-info >}}
 
 On receiving an uplink message, the {{< product-c8y-iot >}} platform creates the following measurements and events, and updates the corresponding device managed object.
 
@@ -355,6 +586,10 @@ On receiving an uplink message, the {{< product-c8y-iot >}} platform creates the
 - **Signal strength** - A measurement is created with RSSI and SNR values of the device signal strength.
 
 ### Troubleshooting {#actility-troubleshooting}
+
+{{< c8y-admon-info >}}
+This section applies to the [Actility agent](#actility-agent-legacy) only. To troubleshoot a Data Preparation rule of the MQTT connector, see [Logs and diagnostics](/data-preparation/logs-and-diagnostics/).
+{{< /c8y-admon-info >}}
 
 #### Device registration {#actility-device-registration}
 
