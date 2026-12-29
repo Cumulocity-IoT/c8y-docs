@@ -159,6 +159,13 @@ The Assistant is a plugin of the **AI Plugins** extension package and answers wi
 {{< /c8y-details >}}
 
 
+### At-least-once delivery {#at-least-once-delivery}
+
+At-least-once delivery means that a service acknowledges a message only after it has processed the message, and the source of the message sends it again until the service acknowledges it. The service therefore processes each message at least once. If the service restarts after it has processed a message but before it has acknowledged it, the service processes the message twice. [Data Preparation](#data-preparation) delivers device messages to its rules at least once.
+
+See also [Message delivery](/data-preparation/smart-functions/#message-delivery) in the documentation.
+
+
 ### Audit log {#audit-log}
 
 An audit log is a record of a security-relevant action performed on the platform. Audit logs are a special type of [event](#event) that includes details about who performed an action (can be a human [user](#user), a [device](#device), a [microservice](#microservice) or the platform itself), the [application](#application) used, the activity itself, and the severity. They provide a chronological and immutable trail of [operations](#operation) for security analysis and compliance auditing.  
