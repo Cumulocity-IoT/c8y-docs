@@ -135,4 +135,6 @@ The user interface language is selected along the following criteria, in the ord
 
 Change the language in the **UI settings** section by selecting a language from the dropdown list. Reload the page to apply the new language setting.
 
-For the list of languages, see [Supported languages](/get-familiar-with-the-ui/ui-introduction/#supported-languages).
+You can also set the language with the URL parameter `lang`, for example, `/apps/cockpit/index.html?lang=en`. This also works for pages that are displayed before login, such as the login page and the password reset page. The browser stores this language and uses it again the next time the UI is opened, even if the URL does not contain the parameter.
+
+For the list of languages and their codes, see [Supported languages](/get-familiar-with-the-ui/ui-introduction/#supported-languages).
