@@ -27,7 +27,7 @@ This helps you find the cause of connectivity problems faster and manage your SI
 The {{< product-c8y-iot >}} platform integrates with the following SIM connectivity platforms:
 
 * Aeris IoT Accelerator (Aeris)
-* Cisco IoT Control Center (Cisco)
+* Cisco IoT Control Center (Jasper)
 * Comarch IoT Connect (Comarch)
 * Telefónica Kite Platform (Kite)
 
