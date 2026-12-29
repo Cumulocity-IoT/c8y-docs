@@ -12,7 +12,7 @@ build_artifact:
   - value: tc-ggH2M4hf3
     label: lwm2m-agent
 ticket: DM-7841
-version:
+version: 1022.14.1
 ---
 Previously, the LWM2M service returned the value of a resource of type Time in milliseconds, but the shell commands `write` and `cwrite` interpreted the number as seconds. If you wrote back a value that you had read, the device stored a date about 1000 times too late.
 
