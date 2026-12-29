@@ -125,4 +125,5 @@ Click **Save TFA settings** to apply your settings.
 {{< c8y-admon-important >}}
 - Each time you change the TFA method you will be forced to log out. User TFA settings are cleared and must be configured again.
 - Users with a "devices" role are excluded from TFA and TOTP. This is also true when TOTP is enforced for all users.
+- If the login mode is **Single sign-on redirect**, users with TFA who log in with a username and password must still enter the verification code. This also applies to REST API requests with Basic Auth. Logins through single sign-on do not require the code.
 {{< /c8y-admon-important >}}
