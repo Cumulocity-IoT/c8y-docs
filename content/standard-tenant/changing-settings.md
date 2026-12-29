@@ -16,4 +16,5 @@ From the **Settings** menu, administrators can manage various settings for the a
 - Change the [application settings](#application).
 - Provide [SMS provider credentials](#sms-provider).
 - Manage the [connectivity settings](#connectivity).
+- Specify the [contacts](#contacts) of your organization.
 - Change the [localization settings](#localization).
