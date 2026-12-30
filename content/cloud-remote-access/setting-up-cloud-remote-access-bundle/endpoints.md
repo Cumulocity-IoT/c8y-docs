@@ -49,7 +49,7 @@ The functionality has been tested on the following VNC servers:
 1. Enter the host (IP address or hostname) and the port of the server.
 2. Select a sign-in method.<br>
 
-	Username and password: If this method is selected, it is mandatory to enter a username and password.
+	Username and password: If this method is selected, it is mandatory to enter a username. Leave the password empty only if the SSH server on the device accepts an empty password for this user.
 
 	![SSH username and password sign in](/images/cra/cra-endpoint-ssh-username.png)
 
