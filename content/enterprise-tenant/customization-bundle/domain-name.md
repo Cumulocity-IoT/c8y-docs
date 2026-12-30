@@ -78,6 +78,8 @@ PKCS #12 keystore file (*out_keystore.p12*) that can be used with {{< product-c8
 openssl pkcs12 -export -out out_keystore.p12 -inkey privkey.pem -in cert.pem -certfile chain.pem
 ```
 
+When OpenSSL asks for an export password, leave it empty. The platform cannot use a PKCS #12 file that has an export password.
+
 ### DNS requirements for enterprise domains {#dns-requirements-for-enterprise-domains}
 
 The DNS entries for your custom domain must be configured in a way that all requests are routed to the {{< product-c8y-iot >}} platform.
@@ -121,6 +123,10 @@ activation. Note that your {{< management-tenant >}} domain name is static, for 
 {{< c8y-admon-info >}}
 After the activation is completed you will no longer be able to access your tenant with the {{< product-c8y-iot >}} domain name. Instead, use your custom domain name.
 {{< /c8y-admon-info >}}
+
+{{< c8y-admon-important >}}
+The custom domain applies to HTTPS only. MQTT connections continue to use the certificate of the {{< product-c8y-iot >}} environment, which is not valid for your custom domain. Configure your MQTT devices to connect to the {{< product-c8y-iot >}} domain, for example, *mqtt.{{< domain-c8y >}}*, instead of your custom domain. For more information, see [MQTT broker certificates](/device-integration/mqtt/#mqtt-broker-certificates).
+{{< /c8y-admon-important >}}
 
 ### To update your certificate {#to-update-your-certificate}
 
