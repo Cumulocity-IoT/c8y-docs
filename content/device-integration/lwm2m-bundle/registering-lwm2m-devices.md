@@ -260,8 +260,8 @@ The fields below must be contained to configure security modes for bootstrap and
 
 Each {{< product-c8y-iot >}} environment has its own LWM2M server.
 In the {{< product-c8y-iot >}} public cloud environments, its hostname is `lwm2m.<environment_domain>`, where `<environment_domain>` is the domain of the environment that hosts your tenant.
-For example, if your tenant is `mytenant.{{< domain-c8y >}}`, the hostname is `lwm2m.{{< domain-c8y >}}`.
-If your tenant is `mytenant.eu-latest.{{< domain-c8y >}}`, the hostname is `lwm2m.eu-latest.{{< domain-c8y >}}`.
+For example, if your tenant is `mytenant.cumulocity.com`, the hostname is `lwm2m.cumulocity.com`.
+If your tenant is `mytenant.eu-latest.cumulocity.com`, the hostname is `lwm2m.eu-latest.cumulocity.com`.
 On a dedicated instance, the hostname can be different. Ask the administrator of your instance for it.
 
 Configure the device with the hostname of the environment in which you register it.
@@ -303,7 +303,7 @@ See the table below for the full set of bootstrap fields you can add:
 <td style="text-align: left">LWM2M server URI</td>
 <td style="text-align: left">lwm2m server uri</td>
 <td style="text-align: left">String</td>
-<td style="text-align: left">The URI the server uses for bootstrap. The LWM2M bootstrap server is used to provision the LWM2M client with the information required to contact the LWM2M servers. If you use a {{< product-c8y-iot >}} public cloud environment, the hostname of the LWM2M server is "lwm2m.&lt;environment_domain&gt;", for example "lwm2m.{{< domain-c8y >}}" or "lwm2m.eu-latest.{{< domain-c8y >}}". Use the domain of the environment that hosts your tenant. The bootstrap ports are "5683" for unsecure bootstrap connections and "5684" for secure bootstrap connections. The LWM2M server ports are "5783" for unsecure server connections and "5784" for secure server connections. Note that these values can be different for other services.</td>
+<td style="text-align: left">The URI the server uses for bootstrap. The LWM2M bootstrap server is used to provision the LWM2M client with the information required to contact the LWM2M servers. If you use a {{< product-c8y-iot >}} public cloud environment, the hostname of the LWM2M server is "lwm2m.&lt;environment_domain&gt;", for example "lwm2m.cumulocity.com" or "lwm2m.eu-latest.cumulocity.com". Use the domain of the environment that hosts your tenant. The bootstrap ports are "5683" for unsecure bootstrap connections and "5684" for secure bootstrap connections. The LWM2M server ports are "5783" for unsecure server connections and "5784" for secure server connections. Note that these values can be different for other services.</td>
 <td style="text-align: left">Mandatory for LWM2M bootstrap</td>
 </tr>
 <tr>
