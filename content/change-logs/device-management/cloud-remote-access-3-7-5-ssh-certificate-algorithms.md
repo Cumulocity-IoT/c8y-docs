@@ -3,8 +3,8 @@ date: ''
 title: Cloud Remote Access supports ED25519, ECDSA, and SHA-2 RSA certificates for SSH
 product_area: Device management & connectivity
 change_type:
-  - value: change-VSkj2iV9m
-    label: Fix
+  - value: change-QHu1GdukP
+    label: Feature
 component:
   - value: component-KHZSGmQm0
     label: Cloud Remote Access
